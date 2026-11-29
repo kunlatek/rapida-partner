@@ -1,5 +1,17 @@
 # Changelog
 
+## 8.19.0
+
+### ✨ Novidades
+
+Tela de balcão (Fase 6 do PDV genérico). Mudança aditiva: interfaces e campos opcionais.
+
+- `src/interfaces/counter.interface.ts`: `TStoreSalesChannel` ("online" ou "counter"), `TCounterPaymentChoice` (dinheiro, Pix pela chave da loja, Pix na maquininha, crédito e débito), `IStoreOrderPayment` (pagamento da venda dividida), `ICounterDiscount` e `ICashSettings` (limite, aviso de sangria, conferência cega, formas e caixas).
+- `IStoreOrder`: `salesChannel`, `payments`, `changeGiven`, `cashShiftId` e `receivableAccountIds`; a venda do balcão entra no quadro em "Recebido", já paga.
+- `ICashShift`: `salesByMethod`, `salesCount`, `cancelledCount` e `countedByMethod` (fechamento por forma).
+- `IStoreSettings.pixCity`: cidade de quem recebe no QR do Pix do balcão.
+- `src/utils/counter.ts`: `counterDiscountOf`, `counterPaymentsOf` (só o dinheiro gera troco), `counterNetByMethod` e `closingDifferencesOf`.
+
 ## 8.18.0
 
 ### ✨ Novidades
