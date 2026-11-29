@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.18.0
+
+### ✨ Novidades
+
+Ficha técnica e custo (Fase 5.1 do PDV genérico). Mudança aditiva: interfaces e regras novas.
+
+- `src/interfaces/recipe.interface.ts`: `TMeasureUnit`, `IRecipeLine` (quantidade decimal e `inputUnit`, a unidade na receita), `IRecipeProduct` (`stockByRecipe`, "baixa pela ficha técnica"), `IStockCostEntry` e `TRecipeStockStage` (etapa da baixa dos insumos, para a 5.2).
+- `src/utils/recipe.ts`: `convertQuantity` (kg/g/mg e l/ml; famílias diferentes devolvem null), `weightedAverageCost` (custo médio ponderado das entradas), `recipeCostOf` (custo da ficha, com os insumos sem custo e os de unidade incompatível) e `marginOf` (margem em valor e percentual).
+
 ## 8.17.0
 
 ### ✨ Novidades
