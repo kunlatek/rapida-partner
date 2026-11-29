@@ -1,5 +1,16 @@
 # Changelog
 
+## 8.16.0
+
+### ✨ Novidades
+
+Caixa e turno (Fase 2 do PDV genérico). Mudança aditiva: campos novos opcionais.
+
+- `ICashShift` (turno de um caixa: fundo, vendas em dinheiro, movimentos, fechamento) e `ICashMovement` (suprimento ou sangria, com quem fez e, quando passa do limite, quem aprovou). `src/interfaces/cash.interface.ts`.
+- `cashShift` no módulo (`IModule.cashShift.approvalLimit`): acima deste valor, suprimento e sangria exigem login e senha de quem tem papel 'owner' ou 'manager'. Sem valor, sempre exigem.
+- `src/utils/cash.ts`: regras puras de abertura (um turno aberto por caixa), venda em dinheiro, movimento, esperado, diferença e fechamento (diferença exige justificativa; turno fechado não aceita movimento).
+- `store-settings.ref.json`: `cashApprovalLimit`.
+
 ## 8.15.0
 
 ### ✨ Novidades

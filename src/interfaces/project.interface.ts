@@ -253,6 +253,10 @@ export interface IModule {
   // Quadro de pedidos do vendedor (Fase 8): no módulo de pedidos da loja
   // (getStoreOrdersModule), o gerador cria as rotas e a tela do quadro.
   storeOrdersBoard?: IStoreOrdersBoard;
+  // Caixa e turno do balcão (Fase 2 do PDV): o gerador cria as rotas (abrir caixa, venda, suprimento e sangria,
+  // fechamento) no backend do vendedor. Exige flows.authentication e flows.permission. approvalLimit: acima deste
+  // valor, suprimento e sangria pedem login e senha de quem tem papel 'owner' ou 'manager' (sem valor, sempre pedem).
+  cashShift?: { approvalLimit?: number };
   components: IComponent[];
   businessRules?: IBusinessRule[];
   todo?: ITodo[];
