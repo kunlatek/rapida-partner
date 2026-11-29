@@ -4,11 +4,11 @@
 
 ### ✨ Novidades
 
-Ficha técnica, custo e baixa dos insumos (Fases 5.1 e 5.2 do PDV genérico). Mudança aditiva: interfaces, campos opcionais e regras novas.
+Ficha técnica, custo, baixa dos insumos e CMV (Fase 5 do PDV genérico). Mudança aditiva: interfaces, campos opcionais e regras novas.
 
 - `src/interfaces/recipe.interface.ts`: `TMeasureUnit`, `IRecipeLine` (quantidade decimal e `inputUnit`, a unidade na receita), `IRecipeProduct` (`stockByRecipe`, "baixa pela ficha técnica"), `IStockCostEntry` e `TRecipeStockStage` (etapa da baixa dos insumos, para a 5.2).
 - `src/utils/recipe.ts`: `convertQuantity` (kg/g/mg e l/ml; famílias diferentes devolvem null), `weightedAverageCost` (custo médio ponderado das entradas), `recipeCostOf` (custo da ficha, com os insumos sem custo e os de unidade incompatível) e `marginOf` (margem em valor e percentual).
-- `IStoreSettings.recipeStockStage` (etapa da baixa dos insumos: `received`, `preparing` ou `delivered`; padrão `preparing`) e `IStoreOrder.recipeStockOutIds` (saídas de estoque dos insumos do pedido).
+- `IStoreSettings.recipeStockStage` (etapa da baixa dos insumos: `received`, `preparing` ou `delivered`; padrão `preparing`) e `IStoreOrder.recipeStockOutIds` (saídas de estoque dos insumos do pedido); `IStoreOrder.itemCosts` e `costSnapshotAt` (foto do custo na entrega, para o relatório de CMV, 5.3).
 - `src/utils/recipe.ts` (5.2): `reachedRecipeStage`, `recipeConsumptionOf` (consumo do pedido por insumo, na unidade do insumo) e `recipeAvailabilityOf` (quantas unidades do produto preparado dá para fazer com o saldo).
 
 ## 8.17.0

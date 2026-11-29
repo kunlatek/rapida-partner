@@ -156,6 +156,10 @@ export interface IStoreOrder {
   receivableAccountId?: string;
   // Saídas de estoque dos insumos da ficha técnica (Fase 5.2 do PDV); cancelar ou voltar antes da etapa estorna.
   recipeStockOutIds?: string[];
+  // Foto do custo na entrega (Fase 5.3 do PDV): custo unitário de cada produto (ficha técnica ou custo médio de
+  // compra) na hora da entrega, usado pelo relatório de CMV. null quando o custo não era conhecido.
+  itemCosts?: { productId: string; unitCost: number | null }[];
+  costSnapshotAt?: string;
   changeFor?: number;
   paymentReceived?: boolean;
   // Meio do pagamento online (Fase 8.1); vazio no pagamento na entrega.
