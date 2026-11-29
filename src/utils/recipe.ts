@@ -1,4 +1,5 @@
 import type { IRecipeLine, IStockCostEntry, TMeasureUnit, TRecipeStockStage } from "../interfaces/recipe.interface";
+import type { TStoreOrderFulfillmentStatus } from "../interfaces/store-order.interface";
 
 export const RECIPE_STOCK_STAGES: TRecipeStockStage[] = ["received", "preparing", "delivered"];
 export const DEFAULT_RECIPE_STOCK_STAGE: TRecipeStockStage = "preparing";
@@ -65,3 +66,48 @@ export const marginOf = (price: number, cost: number): { amount: number; percent
   amount: round(price - cost, 2),
   percent: price > 0 ? round(((price - cost) / price) * 100, 2) : null,
 });
+
+// Ordem das etapas do pedido; "cancelled" fica fora: cancelar sempre estorna.
+const STAGE_ORDER: TStoreOrderFulfillmentStatus[] = ["received", "preparing", "shipped", "delivered"];
+
+/** O pedido já chegou (ou passou) da etapa em que a ficha técnica baixa os insumos. */
+export const reachedRecipeStage = (status: TStoreOrderFulfillmentStatus, stage: TRecipeStockStage): boolean =>
+  status !== "cancelled" && STAGE_ORDER.indexOf(status) >= STAGE_ORDER.indexOf(stage);
+
+export interface IRecipeInputUnit {
+  unit?: TMeasureUnit;
+}
+
+/**
+ * Quanto de cada insumo um pedido consome: Σ quantidade do item × quantidade da linha, convertida para a unidade
+ * do insumo. Linhas com unidade incompatível ficam de fora (a ficha precisa ser corrigida).
+ */
+export const recipeConsumptionOf = (
+  items: { productId: string; quantity: number }[],
+  recipes: Map<string, IRecipeLine[]>,
+  inputs: Map<string, IRecipeInputUnit>,
+): Map<string, number> => {
+  const consumption = new Map<string, number>();
+  for (const item of items) {
+    for (const line of recipes.get(item.productId) ?? []) {
+      const quantity = convertQuantity(Number(line.inputQuantity) || 0, line.inputUnit, inputs.get(line.productInputId)?.unit);
+      if (quantity === null || quantity <= 0) continue;
+      consumption.set(line.productInputId, round((consumption.get(line.productInputId) ?? 0) + quantity * item.quantity, 6));
+    }
+  }
+  return consumption;
+};
+
+/**
+ * Quantas unidades do produto preparado dá para fazer com o saldo dos insumos: o menor saldo ÷ consumo por unidade.
+ * Sem ficha válida, 0 (esgotado).
+ */
+export const recipeAvailabilityOf = (
+  lines: IRecipeLine[],
+  balances: Record<string, number>,
+  inputs: Map<string, IRecipeInputUnit>,
+): number => {
+  const perUnit = recipeConsumptionOf([{ productId: "_", quantity: 1 }], new Map([["_", lines]]), inputs);
+  if (perUnit.size === 0) return 0;
+  return Math.max(0, Math.min(...[...perUnit.entries()].map(([id, need]) => Math.floor(((balances[id] ?? 0) + 1e-9) / need))));
+};

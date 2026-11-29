@@ -154,6 +154,8 @@ export interface IStoreOrder {
   nsu?: string;
   // Conta a receber gerada quando o pedido foi entregue (Fase 3 do PDV); voltar da entrega ou cancelar a estorna.
   receivableAccountId?: string;
+  // Saídas de estoque dos insumos da ficha técnica (Fase 5.2 do PDV); cancelar ou voltar antes da etapa estorna.
+  recipeStockOutIds?: string[];
   changeFor?: number;
   paymentReceived?: boolean;
   // Meio do pagamento online (Fase 8.1); vazio no pagamento na entrega.
