@@ -156,6 +156,11 @@ export interface IStoreOrder {
   nsu?: string;
   // Conta a receber gerada quando o pedido foi entregue (Fase 3 do PDV); voltar da entrega ou cancelar a estorna.
   receivableAccountId?: string;
+  // Acerto do entregador no caixa: quando o caixa conferiu a forma e a maquininha e recebeu o dinheiro, em qual
+  // turno e por quem. Vazio enquanto o pedido pago na entrega ou na retirada não foi acertado.
+  deliverySettledAt?: string;
+  deliverySettledShiftId?: string;
+  deliverySettledBy?: string;
   // Saídas de estoque dos insumos da ficha técnica (Fase 5.2 do PDV); cancelar ou voltar antes da etapa estorna.
   recipeStockOutIds?: string[];
   // Venda do balcão (Fase 6): entra no quadro em "Recebido" e segue o mesmo fluxo, mas já paga. payments lista

@@ -171,6 +171,9 @@ export interface IStoreSettings extends Partial<Record<TStoreFeatureToggle, bool
   pixBankAccountId?: string;
   // Conta do dinheiro (tipo "cash", Fase 3 do PDV): o pedido entregue pago em dinheiro entra como recebido nela.
   cashBankAccountId?: string;
+  // Maquininha que sai com o entregador (acerto do entregador): o pedido pago no cartão na entrega usa esta,
+  // sem perguntar a quem está no quadro; o caixa corrige no acerto, se o entregador usou outra.
+  deliveryCardTerminalId?: string;
   // Etapa em que a ficha técnica baixa os insumos (Fase 5.2 do PDV). Padrão "preparing".
   recipeStockStage?: TRecipeStockStage;
   // Funcionalidade "stockReservation": por quantos minutos o pedido aguardando
