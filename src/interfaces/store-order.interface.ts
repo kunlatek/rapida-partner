@@ -149,6 +149,11 @@ export interface IStoreOrder {
   paymentChoice?: TStorePaymentChoice;
   // Destino na mesa (fase 1): vazio fora da mesa.
   consumptionMode?: TStoreConsumptionMode;
+  // Maquininha em que o pagamento passou, escolhida ao confirmar a entrega (Fase 3 do PDV), e o NSU do comprovante.
+  cardTerminalId?: string;
+  nsu?: string;
+  // Conta a receber gerada quando o pedido foi entregue (Fase 3 do PDV); voltar da entrega ou cancelar a estorna.
+  receivableAccountId?: string;
   changeFor?: number;
   paymentReceived?: boolean;
   // Meio do pagamento online (Fase 8.1); vazio no pagamento na entrega.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 8.17.0
+
+### ✨ Novidades
+
+Maquininhas e lançamento automático na conta a receber (Fase 3 do PDV genérico). Mudança aditiva: campos novos opcionais.
+
+- `ICardTerminal` (`src/interfaces/card-terminal.interface.ts`): maquininha com adquirente, conta de destino e taxa e prazo (D+N) por modalidade (débito, crédito à vista, Pix na maquininha). Uma loja pode ter várias.
+- `IStoreOrderReceivableFields`: campos novos da conta a receber gerada pelo pedido (origem, pedido, forma, maquininha, bruto, taxa, líquido, NSU).
+- `IModule.storeReceivables` (`IStoreReceivables`): liga o lançamento automático; `revenueCategoryName` é a categoria das contas geradas (padrão "Vendas da loja").
+- `IStoreOrder.cardTerminalId`, `nsu` e `receivableAccountId`; `IStoreSettings.pixBankAccountId` e `cashBankAccountId` (contas onde o Pix direto e o dinheiro entram como recebidos).
+- `src/utils/store-receivable.ts`: `needsCardTerminal`, `cardTerminalRateOf` e `storeReceivablePlanOf` (maquininha em aberto em D+N com taxa e líquido; Pix direto e dinheiro liquidados; dinheiro soma no turno aberto).
+
 ## 8.16.0
 
 ### ✨ Novidades
