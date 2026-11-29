@@ -1,3 +1,4 @@
+import type { IServiceSpot } from "./service-tab.interface";
 import type { IStoreOrderPayment, TStoreSalesChannel } from "./counter.interface";
 import type { TStoreOptionGroupKind } from "./store-option.interface";
 
@@ -165,6 +166,9 @@ export interface IStoreOrder {
   changeGiven?: number;
   cashShiftId?: string;
   receivableAccountIds?: string[];
+  // Pedido do atendente (Fase 7): a mesa ou comanda e a conta aberta que junta os pedidos até o pagamento.
+  serviceSpot?: IServiceSpot;
+  serviceTabId?: string;
   // Foto do custo na entrega (Fase 5.3 do PDV): custo unitário de cada produto (ficha técnica ou custo médio de
   // compra) na hora da entrega, usado pelo relatório de CMV. null quando o custo não era conhecido.
   itemCosts?: { productId: string; unitCost: number | null }[];

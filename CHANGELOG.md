@@ -1,5 +1,16 @@
 # Changelog
 
+## 8.20.0
+
+### ✨ Novidades
+
+Mesas e comandas (Fase 7 do PDV genérico). Mudança aditiva: interfaces e campos opcionais.
+
+- `src/interfaces/service-tab.interface.ts`: `TServiceSpotKind` (mesa ou comanda), `TServiceMode` (só mesas, só comandas ou as duas), `TServiceTabStatus` (aberta, conta pedida, fechada), `IServiceTab` (conta que junta os pedidos até o pagamento, sempre no turno de um caixa aberto) e `IServiceSpot`.
+- `ICashSettings`: `serviceMode`, `tables` e `tabs` (numeração).
+- `TStoreSalesChannel` ganha `"service"`; `IStoreOrder` ganha `serviceSpot` e `serviceTabId`.
+- `src/utils/service-tab.ts`: `serviceLabelsOfRange`, `mergeServiceLabels`, `serviceTabTotalOf` e `serviceTabPaymentOf` (pagamento parcial para dividir a conta; só o dinheiro dá troco).
+
 ## 8.19.0
 
 ### ✨ Novidades

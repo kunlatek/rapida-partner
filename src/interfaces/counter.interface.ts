@@ -1,7 +1,8 @@
+import type { TServiceMode } from "./service-tab.interface";
 import type { TStorePaymentChoice } from "./store-order.interface";
 
-/** Canal da venda: loja online (padrão) ou balcão (PDV, Fase 6). */
-export type TStoreSalesChannel = "online" | "counter";
+/** Canal da venda: loja online (padrão), balcão (PDV, Fase 6) ou atendente na mesa ou comanda (Fase 7). */
+export type TStoreSalesChannel = "online" | "counter" | "service";
 
 /** Formas aceitas no caixa do balcão: dinheiro, Pix pela chave da loja (QR), Pix na maquininha, crédito e débito. */
 export type TCounterPaymentChoice = Extract<TStorePaymentChoice, "cash" | "pixDirect" | "pixTerminal" | "creditCard" | "debitCard">;
@@ -35,4 +36,8 @@ export interface ICashSettings {
   blindClose?: boolean;
   paymentChoices?: TCounterPaymentChoice[];
   registers?: string[];
+  // Mesas e comandas (Fase 7): o modo da loja e a numeração de cada uma.
+  serviceMode?: TServiceMode;
+  tables?: string[];
+  tabs?: string[];
 }
