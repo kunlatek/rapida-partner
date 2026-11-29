@@ -30,8 +30,20 @@ export const storeDeliveryPaymentChoicesOf = (settings: Pick<IStoreSettings, "de
   return STORE_DELIVERY_PAYMENT_CHOICES.filter((choice) => enabled.has(choice));
 };
 
-/** Vale gravar a forma no pedido: ela precisa estar entre as formas aceitas pela loja. */
+/**
+ * Onde o pedido é pago: "counter" no balcão e na mesa (paymentChoices) e
+ * "delivery" na entrega (deliveryPaymentChoices).
+ */
+export type TStorePaymentContext = "counter" | "delivery";
+
+/**
+ * Vale gravar a forma no pedido: ela precisa estar entre as formas que a loja aceita
+ * onde o pedido é pago. No balcão e na mesa valem as de paymentChoices; na entrega,
+ * as de deliveryPaymentChoices.
+ */
 export const isStorePaymentChoiceAllowed = (
   choice: TStorePaymentChoice,
-  settings: Pick<IStoreSettings, "paymentChoices" | "pixKey">,
-): boolean => storePaymentChoicesOf(settings).includes(choice);
+  settings: Pick<IStoreSettings, "paymentChoices" | "deliveryPaymentChoices" | "pixKey">,
+  context: TStorePaymentContext,
+): boolean =>
+  (context === "delivery" ? storeDeliveryPaymentChoicesOf(settings) : storePaymentChoicesOf(settings)).includes(choice);
