@@ -30,6 +30,13 @@
         "required": ["segment"],
         "additionalProperties": false
       },
+      "cashShift": {
+        "type": "object",
+        "properties": {
+          "approvalLimit": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": false
+      },
       "components": {
         "type": "array",
         "items": {
