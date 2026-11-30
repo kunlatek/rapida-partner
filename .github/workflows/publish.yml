@@ -1,0 +1,58 @@
+name: Publish to npm
+
+# Publica no npm a versão do package.json sempre que ela chega à main e ainda
+# não está no registro. Usa Trusted Publishing (OIDC): não há token guardado no
+# repositório; o npm só aceita a publicação vinda deste workflow, configurado em
+# npmjs.com → rapida-partner → Settings → Trusted Publisher.
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Check if this version is already on npm
+        id: version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view "rapida-partner@$VERSION" version >/dev/null 2>&1; then
+            echo "rapida-partner@$VERSION já está no npm; nada a publicar."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: oven-sh/setup-bun@v2
+        if: steps.version.outputs.publish == 'true'
+
+      - name: Install and test
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          bun install
+          bun test
+
+      - name: Publish (Trusted Publishing, with provenance)
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          npm install -g npm@11.6.2
+          npm publish --access public
