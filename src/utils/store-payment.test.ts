@@ -1,5 +1,12 @@
 import { describe, expect, test } from "bun:test";
-import { isStorePaymentChoiceAllowed, storeDeliveryPaymentChoicesOf, storePaymentChoicesOf } from "./store-payment";
+import settingsSchema from "../schemas/store-settings.ref.json";
+import {
+  isStorePaymentChoiceAllowed,
+  STORE_DELIVERY_PAYMENT_CHOICES,
+  STORE_PAYMENT_CHOICES,
+  storeDeliveryPaymentChoicesOf,
+  storePaymentChoicesOf,
+} from "./store-payment";
 
 describe("storePaymentChoicesOf", () => {
   test("mostra só as formas ligadas, na ordem do balcão", () => {
@@ -31,10 +38,35 @@ describe("storeDeliveryPaymentChoicesOf", () => {
 });
 
 describe("isStorePaymentChoiceAllowed", () => {
-  test("aceita só forma ligada e com destino", () => {
+  test("no balcão e na mesa, aceita só forma ligada e com destino", () => {
     const settings = { paymentChoices: ["pixTerminal" as const, "pixDirect" as const] };
-    expect(isStorePaymentChoiceAllowed("pixTerminal", settings)).toBe(true);
-    expect(isStorePaymentChoiceAllowed("pixDirect", settings)).toBe(false);
-    expect(isStorePaymentChoiceAllowed("cash", settings)).toBe(false);
+    expect(isStorePaymentChoiceAllowed("pixTerminal", settings, "counter")).toBe(true);
+    expect(isStorePaymentChoiceAllowed("pixDirect", settings, "counter")).toBe(false);
+    expect(isStorePaymentChoiceAllowed("cash", settings, "counter")).toBe(false);
+  });
+
+  test("na entrega, vale deliveryPaymentChoices, não paymentChoices", () => {
+    const settings = { paymentChoices: ["debitCard" as const], deliveryPaymentChoices: ["cash" as const] };
+    expect(isStorePaymentChoiceAllowed("cash", settings, "delivery")).toBe(true);
+    expect(isStorePaymentChoiceAllowed("cash", settings, "counter")).toBe(false);
+    expect(isStorePaymentChoiceAllowed("debitCard", settings, "delivery")).toBe(false);
+  });
+
+  test("na entrega, Pix direto nunca vale, mesmo com chave da loja", () => {
+    const settings = { deliveryPaymentChoices: ["pixDirect" as never], pixKey: "11999999999" };
+    expect(isStorePaymentChoiceAllowed("pixDirect", settings, "delivery")).toBe(false);
+  });
+});
+
+describe("store-settings.ref.json", () => {
+  const enumOf = (property: "paymentChoices" | "deliveryPaymentChoices"): string[] =>
+    [...settingsSchema.properties[property].items.enum].sort();
+
+  test("o enum de paymentChoices tem as mesmas formas de STORE_PAYMENT_CHOICES", () => {
+    expect(enumOf("paymentChoices")).toEqual([...STORE_PAYMENT_CHOICES].sort());
+  });
+
+  test("o enum de deliveryPaymentChoices tem as mesmas formas de STORE_DELIVERY_PAYMENT_CHOICES", () => {
+    expect(enumOf("deliveryPaymentChoices")).toEqual([...STORE_DELIVERY_PAYMENT_CHOICES].sort());
   });
 });
