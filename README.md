@@ -84,6 +84,10 @@ A validação é feita através do módulo `src/utils/json.ts`, que utiliza as 
 4. Exibe os erros de validação caso o projeto não esteja em conformidade.
     
 
+## Publicação no npm
+
+A publicação é automática: quando um merge na `main` muda a `version` do `package.json` para uma versão que ainda não está no npm, o workflow `.github/workflows/publish.yml` roda `bun test` e publica com `npm publish` (Trusted Publishing, com provenance). Não é preciso rodar `npm publish` à mão nem guardar token. Para publicar uma versão nova, basta subir a `version` (e o `CHANGELOG.md`) no PR. Se for preciso, dá para disparar o workflow manualmente em *Actions → Publish to npm → Run workflow*; versão já publicada é ignorada.
+
 ## Problemas Conhecidos
 
 - No atributo `contracts[n].request.fields[n]`, se o `dataType` for `"array"`, é necessário inserir um campo `elements` para descrever melhor a estrutura do array no contrato.
