@@ -1,3 +1,4 @@
+import type { TRecipeStockStage } from "./recipe.interface";
 import type { TStorePaymentChoice } from "./store-order.interface";
 
 /**
@@ -168,6 +169,8 @@ export interface IStoreSettings extends Partial<Record<TStoreFeatureToggle, bool
   pixBankAccountId?: string;
   // Conta do dinheiro (tipo "cash", Fase 3 do PDV): o pedido entregue pago em dinheiro entra como recebido nela.
   cashBankAccountId?: string;
+  // Etapa em que a ficha técnica baixa os insumos (Fase 5.2 do PDV). Padrão "preparing".
+  recipeStockStage?: TRecipeStockStage;
   // Funcionalidade "stockReservation": por quantos minutos o pedido aguardando
   // pagamento segura o estoque (de 5 a 60). Vencido o prazo, o pedido é
   // cancelado, o link de pagamento expira e a quantidade volta. Sem o campo,
