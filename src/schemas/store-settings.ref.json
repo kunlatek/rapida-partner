@@ -91,6 +91,8 @@
       "items": { "enum": ["debitCard", "creditCard", "pixTerminal", "cash"] }
     },
     "pixKey": { "type": "string" },
+    "pixBankAccountId": { "type": "string" },
+    "cashBankAccountId": { "type": "string" },
     "reservationMinutes": { "type": "integer", "minimum": 5, "maximum": 60 },
     "ordersPaused": { "type": "boolean" },
     "aboutText": { "type": "string" },

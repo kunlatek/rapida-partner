@@ -37,6 +37,13 @@
         },
         "additionalProperties": false
       },
+      "storeReceivables": {
+        "type": "object",
+        "properties": {
+          "revenueCategoryName": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
       "components": {
         "type": "array",
         "items": {

@@ -1,3 +1,4 @@
+import type { IStoreReceivables } from "./card-terminal.interface";
 import type { IAiAgentConfig } from "./ai-agent.interface";
 import type { IDataCard } from "./data-card.interface";
 import type { IDataChart } from "./data-chart.interface";
@@ -257,6 +258,9 @@ export interface IModule {
   // fechamento) no backend do vendedor. Exige flows.authentication e flows.permission. approvalLimit: acima deste
   // valor, suprimento e sangria pedem login e senha de quem tem papel 'owner' ou 'manager' (sem valor, sempre pedem).
   cashShift?: { approvalLimit?: number };
+  // Maquininhas e lançamento automático na conta a receber (Fase 3 do PDV), declarado no módulo das maquininhas:
+  // pedido entregue vira conta a receber (maquininha em D+N com taxa; Pix direto e dinheiro liquidados).
+  storeReceivables?: IStoreReceivables;
   components: IComponent[];
   businessRules?: IBusinessRule[];
   todo?: ITodo[];

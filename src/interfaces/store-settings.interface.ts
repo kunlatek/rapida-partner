@@ -164,6 +164,10 @@ export interface IStoreSettings extends Partial<Record<TStoreFeatureToggle, bool
   deliveryPaymentChoices?: TStorePaymentChoice[];
   // Chave Pix da loja, usada pela forma "pixDirect" (sem taxa, com confirmação manual pelo vendedor).
   pixKey?: string;
+  // Conta bancária da chave Pix (Fase 3 do PDV): a conta a receber do Pix direto nasce liquidada nela.
+  pixBankAccountId?: string;
+  // Conta do dinheiro (tipo "cash", Fase 3 do PDV): o pedido entregue pago em dinheiro entra como recebido nela.
+  cashBankAccountId?: string;
   // Funcionalidade "stockReservation": por quantos minutos o pedido aguardando
   // pagamento segura o estoque (de 5 a 60). Vencido o prazo, o pedido é
   // cancelado, o link de pagamento expira e a quantidade volta. Sem o campo,
