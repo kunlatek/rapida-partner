@@ -94,6 +94,7 @@
     "pixCity": { "type": "string" },
     "pixBankAccountId": { "type": "string" },
     "cashBankAccountId": { "type": "string" },
+    "deliveryCardTerminalId": { "type": "string" },
     "recipeStockStage": { "enum": ["received", "preparing", "delivered"] },
     "reservationMinutes": { "type": "integer", "minimum": 5, "maximum": 60 },
     "ordersPaused": { "type": "boolean" },

@@ -1,3 +1,4 @@
+import type { IServiceSpot } from "./service-tab.interface";
 import type { IStoreOrderPayment, TStoreSalesChannel } from "./counter.interface";
 import type { TStoreOptionGroupKind } from "./store-option.interface";
 
@@ -155,6 +156,11 @@ export interface IStoreOrder {
   nsu?: string;
   // Conta a receber gerada quando o pedido foi entregue (Fase 3 do PDV); voltar da entrega ou cancelar a estorna.
   receivableAccountId?: string;
+  // Acerto do entregador no caixa: quando o caixa conferiu a forma e a maquininha e recebeu o dinheiro, em qual
+  // turno e por quem. Vazio enquanto o pedido pago na entrega ou na retirada não foi acertado.
+  deliverySettledAt?: string;
+  deliverySettledShiftId?: string;
+  deliverySettledBy?: string;
   // Saídas de estoque dos insumos da ficha técnica (Fase 5.2 do PDV); cancelar ou voltar antes da etapa estorna.
   recipeStockOutIds?: string[];
   // Venda do balcão (Fase 6): entra no quadro em "Recebido" e segue o mesmo fluxo, mas já paga. payments lista
@@ -165,6 +171,9 @@ export interface IStoreOrder {
   changeGiven?: number;
   cashShiftId?: string;
   receivableAccountIds?: string[];
+  // Pedido do atendente (Fase 7): a mesa ou comanda e a conta aberta que junta os pedidos até o pagamento.
+  serviceSpot?: IServiceSpot;
+  serviceTabId?: string;
   // Foto do custo na entrega (Fase 5.3 do PDV): custo unitário de cada produto (ficha técnica ou custo médio de
   // compra) na hora da entrega, usado pelo relatório de CMV. null quando o custo não era conhecido.
   itemCosts?: { productId: string; unitCost: number | null }[];
