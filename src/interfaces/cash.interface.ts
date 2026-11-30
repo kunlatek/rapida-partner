@@ -1,3 +1,5 @@
+import type { TCounterPaymentChoice } from "./counter.interface";
+
 /** Suprimento (entra dinheiro no caixa) ou sangria (sai dinheiro do caixa). */
 export type TCashMovementKind = "supply" | "withdrawal";
 
@@ -28,4 +30,10 @@ export interface ICashShift {
   closedAt?: string;
   countedAmount?: number;
   justification?: string;
+  // Balcão (Fase 6): vendas por forma de pagamento (já sem o troco), número de vendas e de cancelamentos,
+  // e o que o operador contou de cada forma no fechamento (conferência por forma).
+  salesByMethod?: Partial<Record<TCounterPaymentChoice, number>>;
+  salesCount?: number;
+  cancelledCount?: number;
+  countedByMethod?: Partial<Record<TCounterPaymentChoice, number>>;
 }

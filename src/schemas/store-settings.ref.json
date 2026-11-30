@@ -91,6 +91,7 @@
       "items": { "enum": ["debitCard", "creditCard", "pixTerminal", "cash"] }
     },
     "pixKey": { "type": "string" },
+    "pixCity": { "type": "string" },
     "pixBankAccountId": { "type": "string" },
     "cashBankAccountId": { "type": "string" },
     "recipeStockStage": { "enum": ["received", "preparing", "delivered"] },

@@ -1,3 +1,4 @@
+import type { IStoreOrderPayment, TStoreSalesChannel } from "./counter.interface";
 import type { TStoreOptionGroupKind } from "./store-option.interface";
 
 /**
@@ -156,6 +157,14 @@ export interface IStoreOrder {
   receivableAccountId?: string;
   // Saídas de estoque dos insumos da ficha técnica (Fase 5.2 do PDV); cancelar ou voltar antes da etapa estorna.
   recipeStockOutIds?: string[];
+  // Venda do balcão (Fase 6): entra no quadro em "Recebido" e segue o mesmo fluxo, mas já paga. payments lista
+  // as formas (venda dividida), changeGiven o troco, discount o desconto aplicado, cashShiftId o turno do caixa
+  // e receivableAccountIds as contas a receber (uma por pagamento); cancelar estorna.
+  salesChannel?: TStoreSalesChannel;
+  payments?: IStoreOrderPayment[];
+  changeGiven?: number;
+  cashShiftId?: string;
+  receivableAccountIds?: string[];
   // Foto do custo na entrega (Fase 5.3 do PDV): custo unitário de cada produto (ficha técnica ou custo médio de
   // compra) na hora da entrega, usado pelo relatório de CMV. null quando o custo não era conhecido.
   itemCosts?: { productId: string; unitCost: number | null }[];
