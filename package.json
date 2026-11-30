@@ -1,6 +1,10 @@
 {
   "name": "rapida-partner",
   "version": "8.20.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kunlatek/rapida-partner.git"
+  },
   "main": "dist/index.js",
   "module": "index.ts",
   "files": [
