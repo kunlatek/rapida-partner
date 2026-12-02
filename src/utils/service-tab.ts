@@ -36,3 +36,22 @@ export const serviceTabPaymentOf = (
   const applied = cents(Math.min(paid, rest));
   return { ok: true, applied, change: cents(paid - applied), closes: applied + 0.001 >= cents(rest) };
 };
+
+/**
+ * Valores da conta da mesa ou comanda com a taxa de serviço (opcional para o cliente) e a divisão por pessoa.
+ * A taxa é sobre os itens, em %, e some quando o cliente recusa. O que falta pagar já conta a taxa.
+ */
+export const serviceTabBillOf = (input: {
+  total: number;
+  paid: number;
+  serviceFeePercent?: number;
+  serviceFeeWaived?: boolean;
+  people?: number;
+}): { subtotal: number; serviceFee: number; total: number; rest: number; perPerson: number | null } => {
+  const subtotal = cents(input.total);
+  const percent = input.serviceFeeWaived ? 0 : Math.max(0, Number(input.serviceFeePercent) || 0);
+  const serviceFee = cents((subtotal * percent) / 100);
+  const total = cents(subtotal + serviceFee);
+  const people = Math.trunc(Number(input.people) || 0);
+  return { subtotal, serviceFee, total, rest: cents(total - input.paid), perPerson: people > 1 ? cents(total / people) : null };
+};

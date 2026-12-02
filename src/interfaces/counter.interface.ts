@@ -40,4 +40,9 @@ export interface ICashSettings {
   serviceMode?: TServiceMode;
   tables?: string[];
   tabs?: string[];
+  /**
+   * Taxa de serviço das mesas e comandas, em % sobre os itens (ex.: 10). Sem valor ou 0: a loja não cobra.
+   * É opcional para o cliente: o caixa pode tirar a taxa da conta antes de cobrar.
+   */
+  serviceFeePercent?: number;
 }

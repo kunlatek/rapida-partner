@@ -1,5 +1,15 @@
 # Changelog
 
+## 8.21.0
+
+### ✨ Novidades
+
+Conta da mesa e da comanda mais completa: taxa de serviço opcional e divisão por pessoa. Mudança aditiva: campos opcionais e uma regra nova.
+
+- `ICashSettings.serviceFeePercent`: taxa de serviço das mesas e comandas, em % sobre os itens. Sem valor ou 0, a loja não cobra.
+- `IServiceTab`: `people` (quantas pessoas, informado ao pedir a conta), `serviceFeePercent` (guardado ao pedir a conta), `serviceFeeWaived` (o cliente recusou a taxa) e `serviceFee` (valor cobrado, guardado ao fechar).
+- `src/utils/service-tab.ts`: `serviceTabBillOf` (subtotal, taxa, total com a taxa, quanto falta e valor por pessoa).
+
 ## 8.20.0
 
 ### ✨ Novidades

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mergeServiceLabels, serviceLabelsOfRange, serviceTabPaymentOf, serviceTabTotalOf } from "./service-tab";
+import { mergeServiceLabels, serviceLabelsOfRange, serviceTabBillOf, serviceTabPaymentOf, serviceTabTotalOf } from "./service-tab";
 
 describe("numeração das mesas e comandas", () => {
   test("faixa e nomes avulsos, sem repetir", () => {
@@ -20,5 +20,16 @@ describe("conta da mesa", () => {
     expect(serviceTabPaymentOf(32.5, [{ paymentChoice: "cash", amount: 50 }])).toEqual({ ok: true, applied: 32.5, change: 17.5, closes: true });
     expect(serviceTabPaymentOf(32.5, [{ paymentChoice: "pixDirect", amount: 40 }])).toEqual({ ok: false, reason: "overpaidWithoutCash" });
     expect(serviceTabPaymentOf(0, [{ paymentChoice: "cash", amount: 5 }])).toEqual({ ok: false, reason: "alreadyPaid" });
+  });
+});
+
+describe("taxa de serviço e divisão por pessoa", () => {
+  test("a taxa entra no total e no que falta; recusada, some", () => {
+    expect(serviceTabBillOf({ total: 133, paid: 0, serviceFeePercent: 10, people: 2 })).toEqual({ subtotal: 133, serviceFee: 13.3, total: 146.3, rest: 146.3, perPerson: 73.15 });
+    expect(serviceTabBillOf({ total: 133, paid: 50, serviceFeePercent: 10, serviceFeeWaived: true })).toEqual({ subtotal: 133, serviceFee: 0, total: 133, rest: 83, perPerson: null });
+  });
+
+  test("sem taxa configurada e uma pessoa só: nada de taxa nem valor por pessoa", () => {
+    expect(serviceTabBillOf({ total: 59.9, paid: 0, people: 1 })).toEqual({ subtotal: 59.9, serviceFee: 0, total: 59.9, rest: 59.9, perPerson: null });
   });
 });

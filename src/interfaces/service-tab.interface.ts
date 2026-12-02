@@ -28,6 +28,14 @@ export interface IServiceTab {
   openedBy: string;
   openedAt: string;
   closedAt?: string;
+  /** Quantas pessoas dividem a conta, informado pelo atendente ao pedir a conta (valor por pessoa no cupom). */
+  people?: number;
+  /** % da taxa de serviço guardado ao pedir a conta, para o cupom e a cobrança baterem mesmo se a loja mudar a taxa. */
+  serviceFeePercent?: number;
+  /** O cliente recusou a taxa de serviço (ela é opcional): a conta passa a cobrar só os itens. */
+  serviceFeeWaived?: boolean;
+  /** Valor da taxa de serviço cobrada, guardado quando a conta fecha. */
+  serviceFee?: number;
 }
 
 /** Mesa ou comanda do pedido lançado pelo atendente (aparece no quadro, por exemplo "Mesa 7"). */
