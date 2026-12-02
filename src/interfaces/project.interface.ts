@@ -15,6 +15,7 @@ import type { IE2e } from "./e2e.interface";
 import type { IFlowChart } from "./form-flowchart.interface";
 import type { IForm } from "./form.interface";
 import type { IKanban } from "./kanban.interface";
+import type { IStageBoard } from "./stage-board.interface";
 import type { TLanguage } from "./language.interface";
 import type { IPanel } from "./layout-panel.interface";
 import type { IList } from "./list.interface";
@@ -285,6 +286,7 @@ export type IComponent =
   | IForm
   | IList
   | IKanban
+  | IStageBoard
   | IDataTable
   | IDataCard
   | IDataGrid

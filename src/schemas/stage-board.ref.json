@@ -1,0 +1,226 @@
+{
+  "$id": "stage-board.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Quadro de etapas genérico (IStageBoard), no modelo do quadro de pedidos da loja.",
+  "type": "object",
+  "properties": {
+    "componentType": {
+      "const": "stageBoard"
+    },
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "$ref": "translatable.ref.json"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "relatedFormId": {
+      "type": "string",
+      "description": "Form da entidade do quadro (contrato, endpoint e campos)."
+    },
+    "stage": {
+      "type": "object",
+      "properties": {
+        "property": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "$ref": "translatable.ref.json"
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              "isDisabled": {
+                "type": "boolean"
+              },
+              "isSelected": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "optionsApi": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string"
+            },
+            "labelField": {
+              "type": "string"
+            },
+            "valueField": {
+              "type": "string"
+            },
+            "orderField": {
+              "type": "string"
+            },
+            "defaults": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "order": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "label",
+                  "order"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "endpoint",
+            "labelField"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "property"
+      ],
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "property": {
+          "type": "string"
+        },
+        "openValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reopenValue": {
+          "type": "string"
+        },
+        "closed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "$ref": "translatable.ref.json"
+              },
+              "tone": {
+                "enum": [
+                  "success",
+                  "danger",
+                  "neutral"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "label",
+              "tone"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "recentDays": {
+          "type": "number",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "property",
+        "openValues",
+        "reopenValue",
+        "closed"
+      ],
+      "additionalProperties": false
+    },
+    "owner": {
+      "type": "object",
+      "properties": {
+        "property": {
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "profile",
+            "user"
+          ]
+        }
+      },
+      "required": [
+        "property",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "card": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "amount": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "staleAfterDays": {
+      "type": "number",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "componentType",
+    "id",
+    "title",
+    "relatedFormId",
+    "stage",
+    "card"
+  ],
+  "additionalProperties": false
+}

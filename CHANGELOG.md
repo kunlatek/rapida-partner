@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.21.0
+
+### ✨ Novidades
+
+Quadro de etapas genérico, no modelo do quadro de pedidos da loja. Mudança aditiva: um componente novo.
+
+- `src/interfaces/stage-board.interface.ts`: `IStageBoard` (`componentType: "stageBoard"`), declarado nos componentes de um módulo. Colunas a partir das etapas (`stage`: opções fixas ou cadastro ordenado, com etapas padrão criadas no workspace vazio), desfechos fechados recolhidos no fim (`outcome`), botão "Somente as minhas" pelo responsável (`owner`), campos do cartão (`card`) e dias para o cartão ficar parado (`staleAfterDays`).
+- `IComponent` passa a aceitar `IStageBoard`.
+
 ## 8.20.0
 
 ### ✨ Novidades

@@ -77,6 +77,9 @@
             },
             {
               "$ref": "data-stat.ref.json"
+            },
+            {
+              "$ref": "stage-board.ref.json"
             }
           ]
         }
