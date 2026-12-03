@@ -8,7 +8,9 @@ Conta da mesa e da comanda mais completa: taxa de serviço opcional e divisão p
 
 - `ICashSettings.serviceFeePercent`: taxa de serviço das mesas e comandas, em % sobre os itens. Sem valor ou 0, a loja não cobra.
 - `IServiceTab`: `people` (quantas pessoas, informado ao pedir a conta), `serviceFeePercent` (guardado ao pedir a conta), `serviceFeeWaived` (o cliente recusou a taxa) e `serviceFee` (valor cobrado, guardado ao fechar).
-- `src/utils/service-tab.ts`: `serviceTabBillOf` (subtotal, taxa, total com a taxa, quanto falta e valor por pessoa).
+- `src/utils/service-tab.ts`: `serviceTabBillOf` (subtotal, taxa, total com a taxa, quanto falta e as parcelas de cada pessoa em `shares`) e `serviceTabSharesOf`.
+  - A taxa é calculada em centavos inteiros e o meio centavo arredonda para cima (R$ 10,05 a 10% = R$ 1,01).
+  - Divisão por pessoa: todos pagam a parte inteira em centavos e os centavos que sobram vão um para cada uma das primeiras pessoas (R$ 100,00 entre 3 = R$ 33,34 + R$ 33,33 + R$ 33,33). A soma das parcelas é sempre o total, então pagar cada parcela fecha a conta.
 
 ## 8.20.0
 

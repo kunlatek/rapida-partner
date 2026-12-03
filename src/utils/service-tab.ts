@@ -37,9 +37,35 @@ export const serviceTabPaymentOf = (
   return { ok: true, applied, change: cents(paid - applied), closes: applied + 0.001 >= cents(rest) };
 };
 
+/** Reais para centavos inteiros (corrige o erro binário, ex.: 10.05 * 100 = 1004.9999…). */
+const toCents = (value: number): number => Math.round((Number(value) || 0) * 100);
+
+/**
+ * Taxa em centavos, só com inteiros: o percentual vai a milésimos (ex.: 12,5% = 12500) e o meio centavo arredonda
+ * para cima. R$ 10,05 a 10% = R$ 1,005, que vira R$ 1,01.
+ */
+const serviceFeeCentsOf = (subtotalCents: number, percent: number): number => {
+  const percentMilli = Math.round(percent * 1000);
+  return Math.floor((subtotalCents * percentMilli + 50_000) / 100_000);
+};
+
+/**
+ * Parcelas da divisão por pessoa, em reais, somando exatamente o total: todos pagam a parte inteira em centavos e os
+ * centavos que sobram vão um para cada uma das primeiras pessoas. R$ 100,00 entre 3 = [33,34, 33,33, 33,33];
+ * R$ 10,00 entre 6 = [1,67, 1,67, 1,67, 1,67, 1,66, 1,66].
+ */
+export const serviceTabSharesOf = (total: number, people: number): number[] => {
+  const count = Math.max(1, Math.trunc(Number(people) || 0));
+  const totalCents = toCents(total);
+  const base = Math.floor(totalCents / count);
+  const remainder = totalCents - base * count;
+  return Array.from({ length: count }, (_, index) => (base + (index < remainder ? 1 : 0)) / 100);
+};
+
 /**
  * Valores da conta da mesa ou comanda com a taxa de serviço (opcional para o cliente) e a divisão por pessoa.
  * A taxa é sobre os itens, em %, e some quando o cliente recusa. O que falta pagar já conta a taxa.
+ * `shares` traz o valor de cada pessoa (ver `serviceTabSharesOf`): a soma fecha o total, sem sobrar nem faltar centavo.
  */
 export const serviceTabBillOf = (input: {
   total: number;
@@ -47,11 +73,17 @@ export const serviceTabBillOf = (input: {
   serviceFeePercent?: number;
   serviceFeeWaived?: boolean;
   people?: number;
-}): { subtotal: number; serviceFee: number; total: number; rest: number; perPerson: number | null } => {
-  const subtotal = cents(input.total);
+}): { subtotal: number; serviceFee: number; total: number; rest: number; shares: number[] | null } => {
+  const subtotalCents = toCents(input.total);
   const percent = input.serviceFeeWaived ? 0 : Math.max(0, Number(input.serviceFeePercent) || 0);
-  const serviceFee = cents((subtotal * percent) / 100);
-  const total = cents(subtotal + serviceFee);
+  const feeCents = serviceFeeCentsOf(subtotalCents, percent);
+  const totalCents = subtotalCents + feeCents;
   const people = Math.trunc(Number(input.people) || 0);
-  return { subtotal, serviceFee, total, rest: cents(total - input.paid), perPerson: people > 1 ? cents(total / people) : null };
+  return {
+    subtotal: subtotalCents / 100,
+    serviceFee: feeCents / 100,
+    total: totalCents / 100,
+    rest: (totalCents - toCents(input.paid)) / 100,
+    shares: people > 1 ? serviceTabSharesOf(totalCents / 100, people) : null,
+  };
 };
