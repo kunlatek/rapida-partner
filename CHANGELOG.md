@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.22.0
+
+### ✨ Novidades
+
+Caixa de entrada do WhatsApp, ligada por declaração. Mudança aditiva: quem não declara continua igual.
+
+- `src/interfaces/whatsapp-inbox.interface.ts`: `IWhatsappInbox` (`autoReplies`, `pix`), em `IModule.whatsappInbox`, no módulo do WhatsApp. O gerador cria a caixa de entrada (conversas, resposta pelo CRM, pausa da automação, janela de 24h), as respostas automáticas por workspace e a cobrança Pix na conversa.
+
 ## 8.21.0
 
 ### ✨ Novidades

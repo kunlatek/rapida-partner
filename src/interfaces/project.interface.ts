@@ -16,6 +16,7 @@ import type { IFlowChart } from "./form-flowchart.interface";
 import type { IForm } from "./form.interface";
 import type { IKanban } from "./kanban.interface";
 import type { IStageBoard } from "./stage-board.interface";
+import type { IWhatsappInbox } from "./whatsapp-inbox.interface";
 import type { TLanguage } from "./language.interface";
 import type { IPanel } from "./layout-panel.interface";
 import type { IList } from "./list.interface";
@@ -255,6 +256,8 @@ export interface IModule {
   // Quadro de pedidos do vendedor (Fase 8): no módulo de pedidos da loja
   // (getStoreOrdersModule), o gerador cria as rotas e a tela do quadro.
   storeOrdersBoard?: IStoreOrdersBoard;
+  // Caixa de entrada do WhatsApp (conversas, respostas automáticas e Pix), no módulo do WhatsApp.
+  whatsappInbox?: IWhatsappInbox;
   // Caixa e turno do balcão (Fase 2 do PDV): o gerador cria as rotas (abrir caixa, venda, suprimento e sangria,
   // fechamento) no backend do vendedor. Exige flows.authentication e flows.permission. approvalLimit: acima deste
   // valor, suprimento e sangria pedem login e senha de quem tem papel 'owner' ou 'manager' (sem valor, sempre pedem).

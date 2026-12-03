@@ -21,6 +21,14 @@
         "type": "string",
         "enum": ["section", "flat"]
       },
+      "whatsappInbox": {
+        "type": "object",
+        "properties": {
+          "autoReplies": { "type": "boolean" },
+          "pix": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      },
       "storeOrdersBoard": {
         "type": "object",
         "properties": {
