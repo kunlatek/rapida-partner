@@ -8,4 +8,7 @@ export interface IWhatsappInbox {
   autoReplies?: boolean;
   // Cobrança Pix pela conversa, com ligação opcional à conta a receber do contato.
   pix?: boolean;
+  // id de um stageBoard do projeto: a conversa mostra o registro dele ligado ao contato (pela pessoa ou empresa)
+  // num painel ao lado, com a etapa, o valor e as ações do quadro, e a lista mostra a etapa de cada conversa.
+  stageBoardId?: string;
 }

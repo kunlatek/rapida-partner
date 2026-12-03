@@ -7,6 +7,7 @@
 Caixa de entrada do WhatsApp, ligada por declaração. Mudança aditiva: quem não declara continua igual.
 
 - `src/interfaces/whatsapp-inbox.interface.ts`: `IWhatsappInbox` (`autoReplies`, `pix`), em `IModule.whatsappInbox`, no módulo do WhatsApp. O gerador cria a caixa de entrada (conversas, resposta pelo CRM, pausa da automação, janela de 24h), as respostas automáticas por workspace e a cobrança Pix na conversa.
+- `IWhatsappInbox.stageBoardId`: liga a conversa a um quadro de etapas. O registro do contato (pela pessoa ou empresa) aparece num painel ao lado da conversa, com etapa, valor e as ações do quadro, e a etapa aparece na lista de conversas.
 
 ## 8.21.0
 

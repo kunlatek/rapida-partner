@@ -25,7 +25,8 @@
         "type": "object",
         "properties": {
           "autoReplies": { "type": "boolean" },
-          "pix": { "type": "boolean" }
+          "pix": { "type": "boolean" },
+          "stageBoardId": { "type": "string" }
         },
         "additionalProperties": false
       },
