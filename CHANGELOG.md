@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.21.0
+
+### ✨ Novidades
+
+Escolha obrigatória por produto. Mudança aditiva: campos opcionais.
+
+- `IProductOptionLink`: `isGroupRequired`, `groupMinChoices` e `groupMaxChoices`, as regras do grupo da opção naquele produto (o mesmo grupo pode ser obrigatório num produto e não em outro). Entre as opções do mesmo grupo no produto, basta uma marcada para o grupo ser obrigatório, vale o maior mínimo e o menor máximo preenchidos; vazio, vale o padrão do grupo.
+- `IStoreOptionGroup.isRequired` fica obsoleto: sai do form do grupo, mas grupos antigos com `true` continuam obrigatórios em todos os produtos.
+
 ## 8.20.0
 
 ### ✨ Novidades
