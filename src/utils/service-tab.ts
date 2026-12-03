@@ -41,12 +41,26 @@ export const serviceTabPaymentOf = (
 const toCents = (value: number): number => Math.round((Number(value) || 0) * 100);
 
 /**
- * Taxa em centavos, só com inteiros: o percentual vai a milésimos (ex.: 12,5% = 12500) e o meio centavo arredonda
- * para cima. R$ 10,05 a 10% = R$ 1,005, que vira R$ 1,01.
+ * Número como fração decimal exata, a partir da forma escrita dele: 10.1239 = 101239 / 10^4; 1e-7 = 1 / 10^7.
+ * Não perde casas, então o percentual aceito entra no cálculo como foi configurado.
+ */
+const exactDecimalOf = (value: number): { digits: bigint; scale: number } => {
+  const [mantissa, exponent = "0"] = String(value).toLowerCase().split("e");
+  const [whole, fraction = ""] = mantissa.split(".");
+  const scale = fraction.length - Number(exponent);
+  const digits = BigInt(whole + fraction);
+  return scale >= 0 ? { digits, scale } : { digits: digits * 10n ** BigInt(-scale), scale: 0 };
+};
+
+/**
+ * Taxa em centavos, com o percentual exato (sem arredondar antes) e um só arredondamento no fim, meio centavo para
+ * cima: R$ 10,05 a 10% = R$ 1,005, que vira R$ 1,01; R$ 125,00 a 10,1239% = R$ 12,654875, que vira R$ 12,65.
  */
 const serviceFeeCentsOf = (subtotalCents: number, percent: number): number => {
-  const percentMilli = Math.round(percent * 1000);
-  return Math.floor((subtotalCents * percentMilli + 50_000) / 100_000);
+  if (!(subtotalCents > 0) || !(percent > 0) || !Number.isFinite(percent)) return 0;
+  const { digits, scale } = exactDecimalOf(percent);
+  const divisor = 100n * 10n ** BigInt(scale);
+  return Number((2n * BigInt(subtotalCents) * digits + divisor) / (2n * divisor));
 };
 
 /**

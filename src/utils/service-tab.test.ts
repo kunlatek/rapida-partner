@@ -39,6 +39,13 @@ describe("taxa de serviço e divisão por pessoa", () => {
     expect(serviceTabBillOf({ total: 80, paid: 0, serviceFeePercent: 12.5 }).serviceFee).toBe(10);
   });
 
+  test("o percentual entra com todas as casas e só o valor final arredonda", () => {
+    expect(serviceTabBillOf({ total: 125, paid: 0, serviceFeePercent: 10.1239 })).toEqual({ subtotal: 125, serviceFee: 12.65, total: 137.65, rest: 137.65, shares: null });
+    expect(serviceTabBillOf({ total: 100, paid: 0, serviceFeePercent: 0.0049 }).serviceFee).toBe(0);
+    expect(serviceTabBillOf({ total: 100, paid: 0, serviceFeePercent: 0.005 }).serviceFee).toBe(0.01);
+    expect(serviceTabBillOf({ total: 1_000_000, paid: 0, serviceFeePercent: 1e-7 }).serviceFee).toBe(0);
+  });
+
   test("os centavos que sobram da divisão vão para as primeiras pessoas e a soma fecha o total", () => {
     expect(serviceTabSharesOf(100, 3)).toEqual([33.34, 33.33, 33.33]);
     expect(serviceTabSharesOf(10, 6)).toEqual([1.67, 1.67, 1.67, 1.67, 1.66, 1.66]);
