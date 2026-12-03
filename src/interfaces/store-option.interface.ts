@@ -21,13 +21,18 @@ export type TStoreOptionGroupKind = "option" | "remove" | "preparation" | "addon
  */
 export interface IStoreOptionGroup {
   name: string;
-  // Com isRequired, o cliente precisa escolher pelo menos uma unidade (ou minChoices).
+  /**
+   * @deprecated A escolha obrigatória é de cada produto
+   * (IProductOptionLink.isGroupRequired), porque o mesmo grupo pode ser
+   * obrigatório num produto e não em outro. Saiu do form; grupos antigos com
+   * true continuam obrigatórios em todos os produtos.
+   */
   isRequired?: boolean;
-  // Mínimo de unidades escolhidas no grupo; "bacon ×2" conta 2. Vazio: 1 com
-  // isRequired, 0 sem.
+  // Mínimo padrão de unidades escolhidas no grupo; "bacon ×2" conta 2. Vazio: 1
+  // se obrigatório, 0 se não. O produto pode trocar (groupMinChoices).
   minChoices?: number;
-  // Máximo de unidades escolhidas no grupo. 1 é escolha única (ex.: ponto da
-  // carne); 0 ou vazio, sem limite.
+  // Máximo padrão de unidades escolhidas no grupo. 1 é escolha única (ex.: ponto
+  // da carne); 0 ou vazio, sem limite. O produto pode trocar (groupMaxChoices).
   maxChoices?: number;
   displayOrder?: number;
   isActive?: boolean;
@@ -72,4 +77,12 @@ export interface IStoreOption {
 export interface IProductOptionLink {
   storeOptionId: string;
   price?: number;
+  // Regras do grupo da opção neste produto. Valem para o grupo inteiro: entre as
+  // opções do mesmo grupo no produto, basta uma marcada para o grupo ser
+  // obrigatório, vale o maior mínimo e o menor máximo preenchidos. Vazio, vale o
+  // padrão do grupo (IStoreOptionGroup).
+  isGroupRequired?: boolean;
+  groupMinChoices?: number;
+  // 0 é sem limite.
+  groupMaxChoices?: number;
 }
