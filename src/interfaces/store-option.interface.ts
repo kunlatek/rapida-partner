@@ -23,16 +23,16 @@ export interface IStoreOptionGroup {
   name: string;
   /**
    * @deprecated A escolha obrigatória é de cada produto
-   * (IProductOptionLink.isGroupRequired), porque o mesmo grupo pode ser
+   * (IProductOptionGroupLink.isRequired), porque o mesmo grupo pode ser
    * obrigatório num produto e não em outro. Saiu do form; grupos antigos com
    * true continuam obrigatórios em todos os produtos.
    */
   isRequired?: boolean;
   // Mínimo padrão de unidades escolhidas no grupo; "bacon ×2" conta 2. Vazio: 1
-  // se obrigatório, 0 se não. O produto pode trocar (groupMinChoices).
+  // se obrigatório, 0 se não. O produto pode trocar (IProductOptionGroupLink).
   minChoices?: number;
   // Máximo padrão de unidades escolhidas no grupo. 1 é escolha única (ex.: ponto
-  // da carne); 0 ou vazio, sem limite. O produto pode trocar (groupMaxChoices).
+  // da carne); 0 ou vazio, sem limite. O produto pode trocar (IProductOptionGroupLink).
   maxChoices?: number;
   displayOrder?: number;
   isActive?: boolean;
@@ -77,12 +77,21 @@ export interface IStoreOption {
 export interface IProductOptionLink {
   storeOptionId: string;
   price?: number;
-  // Regras do grupo da opção neste produto. Valem para o grupo inteiro: entre as
-  // opções do mesmo grupo no produto, basta uma marcada para o grupo ser
-  // obrigatório, vale o maior mínimo e o menor máximo preenchidos. Vazio, vale o
-  // padrão do grupo (IStoreOptionGroup).
-  isGroupRequired?: boolean;
-  groupMinChoices?: number;
-  // 0 é sem limite.
-  groupMaxChoices?: number;
+}
+
+/**
+ * Regras de um grupo de opções num produto, no campo productOptionGroups da
+ * configuração de venda (ao lado de productOptions). O mesmo grupo pode ser
+ * obrigatório num produto e não em outro. Vale para as opções do grupo listadas
+ * em productOptions; grupo sem linha aqui usa o padrão do grupo
+ * (IStoreOptionGroup). Com o grupo repetido, vale a primeira linha.
+ */
+export interface IProductOptionGroupLink {
+  storeOptionGroupId: string;
+  // O cliente precisa escolher no grupo antes de pôr o produto no carrinho.
+  isRequired?: boolean;
+  // Vazio usa o mínimo do grupo.
+  minChoices?: number;
+  // Vazio usa o máximo do grupo; 0 é sem limite.
+  maxChoices?: number;
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.22.0
+
+### 💥 Mudança
+
+Regras do grupo por produto saem da linha de opção e vão para uma lista de grupos na configuração de venda.
+
+- Novo `IProductOptionGroupLink` (campo `productOptionGroups` da configuração de venda): `storeOptionGroupId`, `isRequired`, `minChoices` e `maxChoices` do grupo naquele produto. Grupo sem linha usa o padrão do grupo; com o grupo repetido, vale a primeira linha.
+- `IProductOptionLink` perde `isGroupRequired`, `groupMinChoices` e `groupMaxChoices` (vindos na 8.21.0 e ainda sem uso fora da branch de rapida-projects).
+
 ## 8.21.0
 
 ### ✨ Novidades
