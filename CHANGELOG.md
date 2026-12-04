@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.23.0
+
+### ✨ Novidades
+
+Sublista agrupada nos formulários. Mudança aditiva: campo opcional.
+
+- `IFormArray.showInside` (`IFormArrayShowInside`): o array aparece dentro de cada item de outro array e continua gravado na raiz do registro. Usado em "Adicionais e opções deste produto", dentro de cada grupo de opções na configuração de venda.
+
 ## 8.22.0
 
 ### 💥 Mudança
