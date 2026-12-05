@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.24.0
+
+### ✨ Novidades
+
+Primeiros passos no painel. Mudança aditiva.
+
+- `IDashboardOnboarding` (`componentType: "onboarding"`) em `IProject.dashboard`: fases e passos, próximo passo, dependências, "Esconder por agora" e estado de conclusão. Cada passo é concluído por registros existentes, campos preenchidos ou rota visitada.
+
 ## 8.23.0
 
 ### ✨ Novidades
