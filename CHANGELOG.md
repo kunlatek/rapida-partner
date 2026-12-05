@@ -7,6 +7,7 @@
 Sublista agrupada nos formulários. Mudança aditiva: campo opcional.
 
 - `IFormArray.showInside` (`IFormArrayShowInside`): o array aparece dentro de cada item de outro array e continua gravado na raiz do registro. Usado em "Adicionais e opções deste produto", dentro de cada grupo de opções na configuração de venda.
+- Schema de `showInside` em `form-array.ref.json`: campos obrigatórios, tipos e chaves desconhecidas são validados na montagem do projeto.
 
 ## 8.22.0
 

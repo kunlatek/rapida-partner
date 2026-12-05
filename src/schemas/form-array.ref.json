@@ -34,6 +34,53 @@
     },
     "itemLabel": {
       "$ref": "translatable.ref.json"
+    },
+    "showInside": {
+      "type": "object",
+      "properties": {
+        "arrayName": {
+          "type": "string"
+        },
+        "parentFieldName": {
+          "type": "string"
+        },
+        "itemFieldName": {
+          "type": "string"
+        },
+        "relationProperty": {
+          "type": "string"
+        },
+        "sortProperty": {
+          "type": "string"
+        },
+        "fillMissingLabel": {
+          "$ref": "translatable.ref.json"
+        },
+        "hint": {
+          "type": "object",
+          "properties": {
+            "property": {
+              "type": "string"
+            },
+            "label": {
+              "$ref": "translatable.ref.json"
+            }
+          },
+          "required": [
+            "property",
+            "label"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "arrayName",
+        "parentFieldName",
+        "itemFieldName",
+        "relationProperty",
+        "fillMissingLabel"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

@@ -28,7 +28,8 @@ export interface IFormArray {
  * pai, entram todos os registros relacionados; trocar a escolha troca os itens.
  * Ao abrir um registro salvo, a tela mostra só o que foi salvo, e item cujo pai
  * não está na lista cria o item do pai. O mesmo registro não pode ser escolhido
- * em dois itens do pai. O endpoint de busca é o do optionsApi de itemFieldName.
+ * em dois itens do pai. parentFieldName e itemFieldName precisam ser
+ * autocomplete com optionsApi; o endpoint de busca dos itens é o de itemFieldName.
  */
 export interface IFormArrayShowInside {
   // name do array pai, na raiz do form.
