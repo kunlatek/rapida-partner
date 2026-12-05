@@ -1,0 +1,24 @@
+{
+  "$id": "storefront-preview.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "title": { "type": "string" },
+    "skeleton": {
+      "type": "string",
+      "enum": ["ecommerce", "marketplace"]
+    },
+    "store": { "$ref": "project-store.ref.json" },
+    "styles": {
+      "type": "array",
+      "items": { "$ref": "project-style.ref.json" }
+    },
+    "logoPath": { "type": "string" },
+    "hasAccount": { "type": "boolean" },
+    "productsEndpoint": { "type": "string" },
+    "sellingSettingsEndpoint": { "type": "string" },
+    "categoriesEndpoint": { "type": "string" }
+  },
+  "required": ["title"],
+  "additionalProperties": false
+}

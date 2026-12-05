@@ -33,6 +33,9 @@
           },
           "conditions": {
             "$ref": "condition.ref.json"
+          },
+          "storefrontPreview": {
+            "$ref": "storefront-preview.ref.json"
           }
         },
         "required": [
