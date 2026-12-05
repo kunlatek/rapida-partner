@@ -6,6 +6,7 @@ import type { IDataDetail } from "./data-detail.interface";
 import type { IDataStat } from "./data-stat.interface";
 import type {
   IDashboardBudgetMonitor,
+  IDashboardOnboarding,
   IDashboardQuickCreate,
   IQuickCreateItem,
 } from "./dashboard-widget.interface";
@@ -295,9 +296,10 @@ export type IComponent =
 
 /**
  * Item de IProject.dashboard: qualquer IComponent ou um widget que só existe
- * no painel (budgetMonitor, quickCreate).
+ * no painel (budgetMonitor, onboarding, quickCreate).
  */
 export type TDashboardItem =
   | IComponent
   | IDashboardBudgetMonitor
+  | IDashboardOnboarding
   | IDashboardQuickCreate;
