@@ -1,3 +1,4 @@
+import type { IStyle } from "./project-style.interface";
 import type { TRecipeStockStage } from "./recipe.interface";
 import type { TStorePaymentChoice } from "./store-order.interface";
 
@@ -260,4 +261,28 @@ export interface IProjectStore {
   // vendedor, para o form só mostrar o liga e desliga do que a loja tem.
   features?: TStoreFeature[];
   defaults?: IStoreSettings;
+}
+
+/**
+ * Prévia da loja dentro de uma aba do form de configuração (IFormTab.tabs[].storefrontPreview).
+ * Descreve a loja que lê aquela configuração, para a prévia partir dos mesmos
+ * valores iniciais, cores, textos e funcionalidades que a loja real.
+ */
+export interface IStorefrontPreview {
+  // Título do projeto da loja: nome mostrado enquanto "name" não é preenchido.
+  title: string;
+  skeleton?: "ecommerce" | "marketplace";
+  // O mesmo IProject.store e IProject.styles do projeto da loja.
+  store?: IProjectStore;
+  styles?: IStyle[];
+  // Arquivo da logo da loja (o mesmo de IFrontend.logoPath dela), usado sem logo enviada.
+  logoPath?: string;
+  // A loja tem login: mostra "Minha conta" e "Meus pedidos". Padrão true.
+  hasAccount?: boolean;
+  // APIs do backoffice do vendedor de onde a prévia lê os produtos cadastrados.
+  // Padrões: "/products" e "/product-selling-settings".
+  productsEndpoint?: string;
+  sellingSettingsEndpoint?: string;
+  // Sem ele, o menu da prévia não mostra categorias.
+  categoriesEndpoint?: string;
 }

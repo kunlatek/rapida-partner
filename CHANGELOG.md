@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.25.0
+
+### ✨ Novidades
+
+Prévia da loja na configuração. Mudança aditiva: interface e campo opcional.
+
+- `IStorefrontPreview` descreve a loja que lê uma configuração (título, `IProject.store`, cores, logo e APIs de produtos e categorias).
+- `IFormTab.tabs[].storefrontPreview`: mostra a prévia da loja ao lado dos campos da aba, atualizada enquanto o form é editado.
+
 ## 8.24.0
 
 ### ✨ Novidades
