@@ -1,0 +1,255 @@
+{
+  "$id": "dashboard-onboarding.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Cartão \"Primeiros passos\" no topo do painel.",
+  "properties": {
+    "componentType": {
+      "const": "onboarding"
+    },
+    "id": {
+      "type": "string"
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "$ref": "translatable.ref.json"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "$ref": "translatable.ref.json"
+                },
+                "description": {
+                  "$ref": "translatable.ref.json"
+                },
+                "ctaLabel": {
+                  "$ref": "translatable.ref.json"
+                },
+                "route": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "requires": {
+                  "type": "string"
+                },
+                "done": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "records"
+                        },
+                        "dataSource": {
+                          "$ref": "form-common-api-request.ref.json"
+                        },
+                        "filters": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string"
+                              },
+                              "comparisonOperator": {
+                                "enum": [
+                                  "===",
+                                  ">",
+                                  ">=",
+                                  "in",
+                                  "<",
+                                  "<=",
+                                  "!==",
+                                  "nin"
+                                ]
+                              },
+                              "value": {
+                                "description": "Valor comparado. Aceita as datas relativas \"$now\", \"$today\", \"$tomorrow\", \"$startOfMonth\", \"$startOfNextMonth\", \"$startOfYear\" e \"$startOfNextYear\"; \"in\"/\"nin\" recebem uma lista."
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "comparisonOperator",
+                              "value"
+                            ],
+                            "additionalProperties": false,
+                            "if": {
+                              "properties": {
+                                "comparisonOperator": {
+                                  "enum": [
+                                    "in",
+                                    "nin"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "array"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "minimum": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "dataSource"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "filledFields"
+                        },
+                        "dataSource": {
+                          "$ref": "form-common-api-request.ref.json"
+                        },
+                        "fields": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "minItems": 1
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "dataSource",
+                        "fields"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "visited"
+                        },
+                        "route": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "description",
+                "ctaLabel",
+                "route",
+                "done"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "steps"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "completed": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "translatable.ref.json"
+        },
+        "description": {
+          "$ref": "translatable.ref.json"
+        },
+        "action": {
+          "allOf": [
+            {
+              "$ref": "dashboard-link-action.ref.json"
+            }
+          ],
+          "type": "object",
+          "properties": {
+            "label": {
+              "$ref": "translatable.ref.json"
+            },
+            "route": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "translatable.ref.json"
+        },
+        "action": {
+          "allOf": [
+            {
+              "$ref": "dashboard-link-action.ref.json"
+            }
+          ],
+          "type": "object",
+          "properties": {
+            "label": {
+              "$ref": "translatable.ref.json"
+            },
+            "route": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "text",
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "componentType",
+    "id",
+    "phases",
+    "completed"
+  ],
+  "additionalProperties": false
+}
