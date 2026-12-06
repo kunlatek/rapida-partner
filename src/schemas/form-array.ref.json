@@ -81,6 +81,39 @@
         "fillMissingLabel"
       ],
       "additionalProperties": false
+    },
+    "quantityHint": {
+      "type": "object",
+      "properties": {
+        "recordFieldName": {
+          "type": "string"
+        },
+        "unitProperty": {
+          "type": "string"
+        },
+        "quantityFieldName": {
+          "type": "string"
+        },
+        "lineUnitFieldName": {
+          "type": "string"
+        },
+        "warnAbove": {
+          "type": "object",
+          "propertyNames": {
+            "enum": ["unit", "kg", "g", "mg", "m", "cm", "mm", "l", "ml", "m2", "m3"]
+          },
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "required": [
+        "recordFieldName",
+        "unitProperty",
+        "quantityFieldName"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

@@ -2,6 +2,7 @@ import type { TTranslatable } from "./translatable.interface";
 import type { IFormCondition } from "./condition.interface";
 import type { IFormElement } from "./form.interface";
 import type { IBusinessRule } from "./project.interface";
+import type { TMeasureUnit } from "./recipe.interface";
 
 export interface IFormArray {
   type: "array";
@@ -20,6 +21,28 @@ export interface IFormArray {
   // Só na tela: este array aparece dentro de cada item de outro array do mesmo
   // form. Continua gravado na raiz do registro, com o name dele.
   showInside?: IFormArrayShowInside;
+  // Só na tela: em cada item, a unidade da quantidade, a conversão (ex.: 0,15 kg = 150 g) e um aviso quando a
+  // quantidade parece grande demais. Só em array da raiz dos dados (não dentro de outro array).
+  quantityHint?: IFormArrayQuantityHint;
+}
+
+/**
+ * Ajuda da quantidade de cada item: a unidade vem do registro escolhido no autocomplete do item (ex.: o insumo
+ * em kg). A quantidade é digitada nessa unidade; a tela mostra o equivalente (kg ↔ g, l ↔ ml, mg → g) para o
+ * usuário conferir a conta e avisa quando ela passa do limite da unidade.
+ */
+export interface IFormArrayQuantityHint {
+  // name do autocomplete do item (com optionsApi); o registro escolhido nele traz a unidade.
+  recordFieldName: string;
+  // Propriedade do registro com a unidade (TMeasureUnit), ex.: "saleMeasure".
+  unitProperty: string;
+  // name do campo com a quantidade.
+  quantityFieldName: string;
+  // name de um campo da linha com a unidade dela, de registros antigos (pode ser isHidden). Preenchido, a
+  // quantidade está nessa unidade e a tela mostra a conversão para a unidade do registro.
+  lineUnitFieldName?: string;
+  // Aviso quando a quantidade, na unidade do registro, passa deste valor. Ex.: { kg: 5, l: 5 }.
+  warnAbove?: Partial<Record<TMeasureUnit, number>>;
 }
 
 /**

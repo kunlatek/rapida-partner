@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.26.0
+
+### ✨ Novidades
+
+Ajuda da quantidade nos itens de um array. Mudança aditiva: campo opcional.
+
+- `IFormArray.quantityHint` (`IFormArrayQuantityHint`): em cada item, a unidade da quantidade (vinda do registro escolhido no autocomplete), a conversão para conferir a conta (ex.: 0,15 kg = 150 g) e um aviso quando a quantidade passa do limite da unidade (`warnAbove`). Usado na aba "Insumos" do produto, que deixa de pedir a unidade da receita.
+- Schema de `quantityHint` em `form-array.ref.json`.
+
 ## 8.25.0
 
 ### ✨ Novidades
