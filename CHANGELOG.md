@@ -7,7 +7,16 @@
 Ajuda da quantidade nos itens de um array. Mudança aditiva: campo opcional.
 
 - `IFormArray.quantityHint` (`IFormArrayQuantityHint`): em cada item, a unidade da quantidade (vinda do registro escolhido no autocomplete), a conversão para conferir a conta (ex.: 0,15 kg = 150 g) e um aviso quando a quantidade passa do limite da unidade (`warnAbove`). Usado na aba "Insumos" do produto, que deixa de pedir a unidade da receita.
+- `quantityHint.unitRecord`: a unidade pode vir de outro registro apontado pelo escolhido (a opção aponta o insumo). `isRequired` torna a quantidade obrigatória quando o item tem unidade, e `withoutUnitLabel` é o texto do item sem esse registro (opção sem insumo). Vale também no array mostrado dentro de outro (`showInside`).
 - Schema de `quantityHint` em `form-array.ref.json`.
+
+### 💥 Mudança
+
+Quantidade do insumo da opção por produto, baixada na etapa da ficha técnica.
+
+- `IProductOptionLink.supplyQuantity`: quanto do insumo da opção sai a cada escolha neste produto, decimal e na unidade do insumo. Obrigatório quando a opção tem insumo; sem ele, a opção fica indisponível no produto.
+- `IStoreOption.supplyQuantity` fica obsoleto e é ignorado (saiu do cadastro da opção).
+- `IStoreOrderSelectionLine.supplyProductId` e `supplyQuantity`: o insumo de cada escolha vai com o pedido para o vendedor, que o baixa na mesma etapa da ficha técnica (antes, a loja e o balcão baixavam na venda).
 
 ## 8.25.0
 

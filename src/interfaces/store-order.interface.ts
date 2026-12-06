@@ -65,6 +65,10 @@ export interface IStoreOrderSelectionLine {
   option: string;
   kind?: TStoreOptionGroupKind;
   quantity?: number;
+  // Insumo da opção e quanto sai por unidade escolhida, como estavam na venda (IProductOptionLink.supplyQuantity).
+  // O backend do vendedor baixa supplyQuantity × quantity × quantidade da linha na etapa da ficha técnica.
+  supplyProductId?: string;
+  supplyQuantity?: number;
 }
 
 /** Titular de um ingresso (events) ou participante de um passeio (services), Fase 5.3. */
