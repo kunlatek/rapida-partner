@@ -8,6 +8,7 @@ import type {
   IDashboardBudgetMonitor,
   IDashboardOnboarding,
   IDashboardQuickCreate,
+  IDashboardStockAlert,
   IQuickCreateItem,
 } from "./dashboard-widget.interface";
 import type { IDataGrid } from "./data-grid.interface";
@@ -296,10 +297,11 @@ export type IComponent =
 
 /**
  * Item de IProject.dashboard: qualquer IComponent ou um widget que só existe
- * no painel (budgetMonitor, onboarding, quickCreate).
+ * no painel (budgetMonitor, onboarding, quickCreate, stockAlert).
  */
 export type TDashboardItem =
   | IComponent
   | IDashboardBudgetMonitor
   | IDashboardOnboarding
-  | IDashboardQuickCreate;
+  | IDashboardQuickCreate
+  | IDashboardStockAlert;
