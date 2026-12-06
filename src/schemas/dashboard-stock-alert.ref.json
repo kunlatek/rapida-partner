@@ -1,0 +1,23 @@
+{
+  "$id": "dashboard-stock-alert.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Card de estoque baixo no painel: insumos que acabaram ou estão abaixo do mínimo (minimumStock do produto). Requer /products, /stock-ins e /stock-outs.",
+  "properties": {
+    "componentType": {
+      "const": "stockAlert"
+    },
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "$ref": "translatable.ref.json"
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": ["componentType", "id"],
+  "additionalProperties": false
+}

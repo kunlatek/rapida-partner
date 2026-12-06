@@ -5,8 +5,9 @@
 export type TMeasureUnit = "unit" | "kg" | "g" | "mg" | "m" | "cm" | "mm" | "l" | "ml" | "m2" | "m3";
 
 /**
- * Linha da ficha técnica (aba "Insumos" do produto, productsInputs). inputQuantity aceita decimal (Fase 5 do PDV);
- * inputUnit é a unidade da receita (ex.: 150 g de um insumo comprado em kg). Sem inputUnit, vale a unidade do insumo.
+ * Linha da ficha técnica (aba "Insumos" do produto, productsInputs). inputQuantity aceita decimal e é digitada na
+ * unidade do insumo (150 g de um insumo em kg é 0,15). inputUnit não aparece mais na tela: só linhas antigas o têm
+ * (ex.: 150 + "g"), e nelas a quantidade continua convertida para a unidade do insumo. Sem inputUnit, vale a do insumo.
  */
 export interface IRecipeLine {
   productInputId: string;

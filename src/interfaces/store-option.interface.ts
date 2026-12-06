@@ -62,7 +62,10 @@ export interface IStoreOption {
   isAvailable?: boolean;
   // Insumo baixado do estoque a cada unidade escolhida (um produto do vendedor).
   supplyProductId?: string;
-  // Quanto do insumo sai por unidade escolhida (padrão 1, quando vazio).
+  /**
+   * @deprecated A quantidade do insumo é de cada produto (IProductOptionLink.supplyQuantity), porque a mesma opção
+   * gasta quantidades diferentes em produtos diferentes. Saiu do form e é ignorada.
+   */
   supplyQuantity?: number;
   displayOrder?: number;
 }
@@ -77,6 +80,10 @@ export interface IStoreOption {
 export interface IProductOptionLink {
   storeOptionId: string;
   price?: number;
+  // Quanto do insumo da opção (IStoreOption.supplyProductId) sai a cada unidade escolhida neste produto, na unidade
+  // do insumo (decimal: 30 g de um insumo em kg é 0,03). Obrigatório quando a opção tem insumo; sem ele, a opção
+  // fica indisponível neste produto. Opção sem insumo (ex.: modo de preparo) não usa.
+  supplyQuantity?: number;
 }
 
 /**

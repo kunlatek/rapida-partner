@@ -38,6 +38,26 @@ export interface IDashboardQuickCreate {
 }
 
 /**
+ * Card "Estoque baixo" no painel: os insumos com estoque mínimo cadastrado
+ * (campo `minimumStock` do produto) que acabaram ou estão abaixo do mínimo,
+ * os que acabaram primeiro. Cada linha mostra saldo e mínimo na unidade do
+ * insumo, o que ele afeta (produtos com ficha técnica e opções) e o botão
+ * "Registrar entrada". Só aparece para quem vê as entradas de estoque e
+ * quando há pelo menos um insumo em alerta.
+ *
+ * Requer os forms de produtos (/products, com o campo `minimumStock`),
+ * entradas (/stock-ins) e saídas (/stock-outs). Só em IProject.dashboard, no
+ * máximo um.
+ */
+export interface IDashboardStockAlert {
+  componentType: "stockAlert";
+  id: string;
+  title?: TTranslatable;
+  // Quantos insumos aparecem antes do "Ver todos" (padrão 5).
+  limit?: number;
+}
+
+/**
  * Link de ação de um card do painel (ex.: "Abrir quadro", "Resolver agora").
  * `route` é uma rota interna, como em `action.link.route` de IDataCard.
  */
