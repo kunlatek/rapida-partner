@@ -44,6 +44,9 @@
     "elementDescription": {
       "type": "string"
     },
+    "defaultValue": {
+      "type": "boolean"
+    },
     "recordTimestamp": {
       "type": "boolean"
     }

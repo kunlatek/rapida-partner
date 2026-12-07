@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.27.0
+
+### ✨ Novidades
+
+Switch que começa ligado. Mudança aditiva: campo opcional.
+
+- `IFormSwitch.defaultValue` (`boolean`): valor inicial do switch num registro novo (ausente continua `false`). O rapida-code-generator já usava esse campo no form e no default do schema do banco, mas a interface não o declarava; quem precisava contornava com `Object.assign`.
+- Schema de `defaultValue` em `form-switch.ref.json`.
+
 ## 8.26.0
 
 ### ✨ Novidades
