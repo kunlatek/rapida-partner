@@ -204,6 +204,10 @@ export interface IStoreOrder {
   externalRequest?: IStoreOrderExternalRequest;
   // Último aviso ao app que falhou (ex.: "pronto" recusado), para o quadro mostrar "Tentar de novo".
   externalSyncError?: IStoreOrderExternalSyncError;
+  // Dinheiro em espécie que o entregador do app adiantou à loja (pedido em dinheiro com entregador do app) e quando
+  // a loja confirmou o recebimento (entra no turno aberto do caixa).
+  cashAdvance?: number;
+  cashAdvanceConfirmedAt?: string;
   payments?: IStoreOrderPayment[];
   changeGiven?: number;
   cashShiftId?: string;
