@@ -37,6 +37,20 @@
         },
         "additionalProperties": false
       },
+      "salesChannels": {
+        "type": "object",
+        "properties": {
+          "food99": {
+            "type": "object",
+            "properties": {
+              "autoAccept": { "type": "boolean" },
+              "pollSeconds": { "type": "integer", "minimum": 5 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
       "storeReceivables": {
         "type": "object",
         "properties": {

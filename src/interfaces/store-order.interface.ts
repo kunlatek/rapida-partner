@@ -9,6 +9,27 @@ import type { TStoreOptionGroupKind } from "./store-option.interface";
  */
 export type TStoreOrderFulfillmentStatus = "received" | "preparing" | "shipped" | "delivered" | "cancelled";
 
+/** Quem leva o pedido de app de entrega: o entregador do app ("platform") ou o da loja ("store"). */
+export type TStoreOrderCourier = "platform" | "store";
+
+/** Pedido do cliente feito no app de entrega, esperando a loja aprovar ou recusar. */
+export interface IStoreOrderExternalRequest {
+  kind: "cancel" | "refund";
+  // Id do pedido no app (texto, 64 bits).
+  applyId: string;
+  reason?: string;
+  // Motivos que o app aceita na recusa.
+  refuseReasons?: { id: string; text: string }[];
+  requestedAt: string;
+}
+
+/** Aviso ao app de entrega que falhou: qual (ex.: "ready", "cancel") e a mensagem do app. */
+export interface IStoreOrderExternalSyncError {
+  action: string;
+  message: string;
+  at: string;
+}
+
 /** Como o cliente recebe o pedido: entrega no endereço ou retirada na loja. */
 export type TStoreDeliveryMethod = "delivery" | "pickup";
 
@@ -171,6 +192,18 @@ export interface IStoreOrder {
   // as formas (venda dividida), changeGiven o troco, discount o desconto aplicado, cashShiftId o turno do caixa
   // e receivableAccountIds as contas a receber (uma por pagamento); cancelar estorna.
   salesChannel?: TStoreSalesChannel;
+  // Pedido de app de entrega (salesChannel "food99"): o id do pedido no app (texto: a 99 usa números de 64 bits),
+  // o número do dia no app, o código que o entregador do app informa na retirada e quem entrega.
+  externalOrderId?: string;
+  externalOrderIndex?: number;
+  pickupCode?: string;
+  courier?: TStoreOrderCourier;
+  // Quando o pedido foi aceito no app (sozinho ou pelo atendente); vazio = esperando aceite.
+  externalAcceptedAt?: string;
+  // Pedido do cliente no app ainda sem resposta da loja (cancelamento ou reembolso).
+  externalRequest?: IStoreOrderExternalRequest;
+  // Último aviso ao app que falhou (ex.: "pronto" recusado), para o quadro mostrar "Tentar de novo".
+  externalSyncError?: IStoreOrderExternalSyncError;
   payments?: IStoreOrderPayment[];
   changeGiven?: number;
   cashShiftId?: string;

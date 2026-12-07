@@ -89,6 +89,16 @@
         "whatsappVerifyToken": { "type": "string" }
       }
     },
+    "food99": {
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "minLength": 1 },
+        "appSecret": { "type": "string", "minLength": 1 },
+        "baseUrl": { "type": "string" }
+      },
+      "required": ["appId", "appSecret"],
+      "additionalProperties": false
+    },
     "aiAgentWhatsapp": {
       "type": "object",
       "properties": {
