@@ -65,8 +65,34 @@
             },
             "companyProfile": {
               "$ref": "form.ref.json"
+            },
+            "ownerProfile": {
+              "type": "string",
+              "enum": ["personProfile", "companyProfile"]
+            },
+            "invitedProfile": {
+              "type": "string",
+              "enum": ["personProfile", "companyProfile"]
             }
-          }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "ownerProfile": { "const": "personProfile" } }, "required": ["ownerProfile"] },
+              "then": { "required": ["personProfile"] }
+            },
+            {
+              "if": { "properties": { "ownerProfile": { "const": "companyProfile" } }, "required": ["ownerProfile"] },
+              "then": { "required": ["companyProfile"] }
+            },
+            {
+              "if": { "properties": { "invitedProfile": { "const": "personProfile" } }, "required": ["invitedProfile"] },
+              "then": { "required": ["personProfile"] }
+            },
+            {
+              "if": { "properties": { "invitedProfile": { "const": "companyProfile" } }, "required": ["invitedProfile"] },
+              "then": { "required": ["companyProfile"] }
+            }
+          ]
         },
         "registrationMethod": {
           "type": "string",

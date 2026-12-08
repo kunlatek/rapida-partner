@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.28.0
+
+### ✨ Novidades
+
+Tipo de perfil fixado pela origem do usuário. Mudança aditiva: campos opcionais.
+
+- `IProject.flows.profiles.ownerProfile` e `invitedProfile` (`TProfileType`: `"personProfile"` ou `"companyProfile"`): opt-in que fixa o perfil de quem é dono de um workspace (`mainUserEmail` ou cadastro aberto) e de quem entrou por convite para o time de outro workspace. Ausentes, o usuário continua escolhendo entre os perfis declarados.
+- O schema reprova o valor que aponta para um perfil não declarado em `flows.profiles`.
+
 ## 8.27.0
 
 ### ✨ Novidades
