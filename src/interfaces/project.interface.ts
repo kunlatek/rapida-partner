@@ -27,6 +27,7 @@ import type { IStyle } from "./project-style.interface";
 import type { TTranslatable } from "./translatable.interface";
 import type { IProjectStore, TStoreSegment } from "./store-settings.interface";
 import type { IReferralCuration } from "./referral-curation.interface";
+import type { ISalesChannels } from "./sales-channel.interface";
 
 export interface IProject {
   id: string;
@@ -263,6 +264,10 @@ export interface IModule {
   // Maquininhas e lançamento automático na conta a receber (Fase 3 do PDV), declarado no módulo das maquininhas:
   // pedido entregue vira conta a receber (maquininha em D+N com taxa; Pix direto e dinheiro liquidados).
   storeReceivables?: IStoreReceivables;
+  // Canais de venda externos (apps de entrega): o módulo ganha o item "Canais de venda" no menu, e os pedidos do
+  // canal entram no quadro de pedidos da loja. Exige flows.authentication, flows.permission e as credenciais do
+  // canal no backend (ex.: backend.food99).
+  salesChannels?: ISalesChannels;
   components: IComponent[];
   businessRules?: IBusinessRule[];
   todo?: ITodo[];

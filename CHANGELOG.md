@@ -1,5 +1,18 @@
 # Changelog
 
+## 8.27.0
+
+### ✨ Novidades
+
+Integração com a 99Food e com o iFood, juntas ou separadas. Mudança aditiva: campos opcionais.
+
+- `IModule.salesChannels.food99` (`ISalesChannels`, `IFood99Channel`): liga o canal 99Food no módulo do quadro de pedidos. `autoAccept` aceita sozinho os pedidos que chegam (a 99 cancela o que não for aceito em 5 minutos) e `pollSeconds` é o intervalo da consulta de pedidos (mínimo 5).
+- `IBackend.food99` (`IFood99Credentials`): `appId`, `appSecret` e `baseUrl` do integrador na 99. São da empresa que integra, não de cada loja: vão para o `.env` do backend. O token de cada loja nasce no sistema, quando a loja autoriza.
+- `TStoreSalesChannel` ganha `"food99"`.
+- Campos do pedido de app de entrega em `IStoreOrder`: `externalOrderId` (texto, a 99 usa números de 64 bits), `externalOrderIndex`, `pickupCode` (código que o entregador informa na retirada), `courier` (`TStoreOrderCourier`: `"platform"` ou `"store"`), `externalAcceptedAt`, `externalRequest` (`IStoreOrderExternalRequest`: cancelamento ou reembolso pedido pelo cliente), `externalSyncError` (`IStoreOrderExternalSyncError`), `cashAdvance` (dinheiro adiantado pelo entregador do app) e `cashAdvanceConfirmedAt`.
+- Schemas de `salesChannels` em `module.ref.json` e de `food99` em `backend.ref.json`.
+- iFood: `IModule.salesChannels.ifood` (`IIfoodChannel`), `IBackend.ifood` (`IIfoodCredentials`, `TIfoodAppType`), `"ifood"` em `TStoreSalesChannel`, os campos `externalDisplayId`, `externalDispute` (`IStoreOrderExternalDispute`, `IStoreOrderDisputeAlternative`), `externalBenefits` (`IStoreOrderExternalBenefit`), `externalCancelRequestedAt`, `externalConfirmBy`, `externalTest`, `customerDocument`, `cardBrand` e `scheduledWindow` (`IStoreOrderScheduledWindow`) em `IStoreOrder`, e os schemas correspondentes.
+
 ## 8.26.0
 
 ### ✨ Novidades

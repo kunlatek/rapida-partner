@@ -9,6 +9,70 @@ import type { TStoreOptionGroupKind } from "./store-option.interface";
  */
 export type TStoreOrderFulfillmentStatus = "received" | "preparing" | "shipped" | "delivered" | "cancelled";
 
+/** Quem leva o pedido de app de entrega: o entregador do app ("platform") ou o da loja ("store"). */
+export type TStoreOrderCourier = "platform" | "store";
+
+/** Pedido do cliente feito no app de entrega, esperando a loja aprovar ou recusar. */
+export interface IStoreOrderExternalRequest {
+  kind: "cancel" | "refund";
+  // Id do pedido no app (texto, 64 bits).
+  applyId: string;
+  reason?: string;
+  // Motivos que o app aceita na recusa.
+  refuseReasons?: { id: string; text: string }[];
+  requestedAt: string;
+}
+
+/** Aviso ao app de entrega que falhou: qual (ex.: "ready", "cancel") e a mensagem do app. */
+export interface IStoreOrderExternalSyncError {
+  action: string;
+  message: string;
+  at: string;
+}
+
+/**
+ * Negociação aberta pelo cliente no iFood (HANDSHAKE_DISPUTE): a loja aceita, recusa ou faz uma contraproposta
+ * até expiresAt; sem resposta, vale timeoutAction. result chega quando o app encerra a negociação.
+ */
+export interface IStoreOrderExternalDispute {
+  disputeId: string;
+  // Ex.: "CANCELLATION", "PARTIAL_CANCELLATION", "PROPOSED_AMOUNT_REFUND", "PROPOSED_ADDITIONAL_TIME".
+  action: string;
+  message?: string;
+  expiresAt: string;
+  timeoutAction?: string;
+  // Fotos enviadas pelo cliente (endereços no app, que exigem autenticação).
+  evidences?: string[];
+  alternatives?: IStoreOrderDisputeAlternative[];
+  // Motivos que o app aceita para a loja concordar com o cancelamento (cancelamento por atraso).
+  acceptReasons?: string[];
+  // Preenchidos quando a loja responde e quando o app encerra.
+  answeredAt?: string;
+  result?: string;
+}
+
+/** Contraproposta que o app oferece: reembolso de um valor ou mais prazo. */
+export interface IStoreOrderDisputeAlternative {
+  id: string;
+  type: string;
+  amount?: number;
+  // Prazos a mais que a loja pode oferecer, em minutos.
+  minutes?: number[];
+  reasons?: string[];
+}
+
+/** Cupom do app de entrega: o valor e quem paga o desconto. */
+export interface IStoreOrderExternalBenefit {
+  value: number;
+  sponsor: "platform" | "store";
+}
+
+/** Janela de entrega do pedido agendado no app. */
+export interface IStoreOrderScheduledWindow {
+  start: string;
+  end: string;
+}
+
 /** Como o cliente recebe o pedido: entrega no endereço ou retirada na loja. */
 export type TStoreDeliveryMethod = "delivery" | "pickup";
 
@@ -171,6 +235,35 @@ export interface IStoreOrder {
   // as formas (venda dividida), changeGiven o troco, discount o desconto aplicado, cashShiftId o turno do caixa
   // e receivableAccountIds as contas a receber (uma por pagamento); cancelar estorna.
   salesChannel?: TStoreSalesChannel;
+  // Pedido de app de entrega (salesChannel "food99" ou "ifood"): o id do pedido no app (texto: a 99 usa 64 bits),
+  // o número do dia no app, o código que o entregador do app informa na retirada e quem entrega.
+  externalOrderId?: string;
+  externalOrderIndex?: number;
+  pickupCode?: string;
+  courier?: TStoreOrderCourier;
+  // Quando o pedido foi aceito no app (sozinho ou pelo atendente); vazio = esperando aceite.
+  externalAcceptedAt?: string;
+  // Pedido do cliente no app ainda sem resposta da loja (cancelamento ou reembolso).
+  externalRequest?: IStoreOrderExternalRequest;
+  // Último aviso ao app que falhou (ex.: "pronto" recusado), para o quadro mostrar "Tentar de novo".
+  externalSyncError?: IStoreOrderExternalSyncError;
+  // Número do pedido mostrado no app (o iFood usa texto), negociação em aberto, cupons com quem paga,
+  // quando a loja pediu o cancelamento (vale só quando o app confirma) e se é um pedido de teste do app.
+  externalDisplayId?: string;
+  externalDispute?: IStoreOrderExternalDispute;
+  externalBenefits?: IStoreOrderExternalBenefit[];
+  externalCancelRequestedAt?: string;
+  // Prazo do app para confirmar o pedido (o iFood dá 8 minutos).
+  externalConfirmBy?: string;
+  externalTest?: boolean;
+  // CPF ou CNPJ informado no app para a nota, bandeira do cartão e janela do pedido agendado.
+  customerDocument?: string;
+  cardBrand?: string;
+  scheduledWindow?: IStoreOrderScheduledWindow;
+  // Dinheiro em espécie que o entregador do app adiantou à loja (pedido em dinheiro com entregador do app) e quando
+  // a loja confirmou o recebimento (entra no turno aberto do caixa).
+  cashAdvance?: number;
+  cashAdvanceConfirmedAt?: string;
   payments?: IStoreOrderPayment[];
   changeGiven?: number;
   cashShiftId?: string;

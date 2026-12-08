@@ -1,8 +1,11 @@
 import type { TServiceMode } from "./service-tab.interface";
 import type { TStorePaymentChoice } from "./store-order.interface";
 
-/** Canal da venda: loja online (padrão), balcão (PDV, Fase 6) ou atendente na mesa ou comanda (Fase 7). */
-export type TStoreSalesChannel = "online" | "counter" | "service";
+/**
+ * Canal da venda: loja online (padrão), balcão (PDV, Fase 6), atendente na mesa ou comanda (Fase 7) ou app de
+ * entrega 99Food (salesChannels.food99) ou iFood (salesChannels.ifood).
+ */
+export type TStoreSalesChannel = "online" | "counter" | "service" | "food99" | "ifood";
 
 /** Formas aceitas no caixa do balcão: dinheiro, Pix pela chave da loja (QR), Pix na maquininha, crédito e débito. */
 export type TCounterPaymentChoice = Extract<TStorePaymentChoice, "cash" | "pixDirect" | "pixTerminal" | "creditCard" | "debitCard">;
