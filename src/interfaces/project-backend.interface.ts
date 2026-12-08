@@ -3,7 +3,7 @@ import type { IList } from "./list.interface";
 import type { ITrustedCaller } from "./trusted-caller.interface";
 import type { IReferralSourceIntegration } from "./referral-source.interface";
 import type { IScheduledJob } from "./scheduled-job.interface";
-import type { IFood99Credentials } from "./sales-channel.interface";
+import type { IFood99Credentials, IIfoodCredentials } from "./sales-channel.interface";
 
 interface IDatabase {
   provider:
@@ -201,6 +201,9 @@ export interface IBackend {
   // Credenciais do integrador na 99Food (salesChannels.food99 num módulo). Vão para FOOD99_APP_ID,
   // FOOD99_APP_SECRET e FOOD99_BASE_URL do .env do backend. Importe de constants/secrets.
   food99?: IFood99Credentials;
+  // Credenciais do integrador no iFood (salesChannels.ifood num módulo). Vão para IFOOD_CLIENT_ID,
+  // IFOOD_CLIENT_SECRET, IFOOD_APP_TYPE e IFOOD_BASE_URL do .env do backend. Importe de constants/secrets.
+  ifood?: IIfoodCredentials;
   marketplace?: IMarketplace;
   service?: IService;
   // Só para skeleton "referralCommerce": uma entrada por fonte de afiliado.

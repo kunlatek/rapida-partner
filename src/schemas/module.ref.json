@@ -47,6 +47,13 @@
               "pollSeconds": { "type": "integer", "minimum": 5 }
             },
             "additionalProperties": false
+          },
+          "ifood": {
+            "type": "object",
+            "properties": {
+              "autoAccept": { "type": "boolean" }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false
