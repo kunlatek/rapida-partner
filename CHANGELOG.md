@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.28.0
+## 8.29.0
 
 ### ✨ Novidades
 
@@ -10,6 +10,15 @@ Switch que começa ligado. Mudança aditiva: campo opcional.
 - O default do banco só vale quando o documento é criado ou lido por documento: registro antigo sem o campo aparece ligado na edição, mas não em listagens (`aggregate`) nem em filtros.
 - `defaultValue: true` com `recordTimestamp: true` é reprovado: consentimento precisa de ação da pessoa (LGPD) e não pode começar marcado.
 - Schema de `defaultValue` em `form-switch.ref.json`.
+
+## 8.28.0
+
+### ✨ Novidades
+
+Tipo de perfil fixado pela origem do usuário. Mudança aditiva: campos opcionais.
+
+- `IProject.flows.profiles.ownerProfile` e `invitedProfile` (`TProfileType`: `"personProfile"` ou `"companyProfile"`): opt-in que fixa o perfil de quem é dono de um workspace (`mainUserEmail` ou cadastro aberto) e de quem entrou por convite para o time de outro workspace. Ausentes, o usuário continua escolhendo entre os perfis declarados.
+- O schema reprova o valor que aponta para um perfil não declarado em `flows.profiles`.
 
 ## 8.27.0
 
