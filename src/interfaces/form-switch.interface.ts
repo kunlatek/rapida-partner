@@ -17,7 +17,9 @@ export interface IFormSwitch {
   elementDescription?: string;
   space?: 1 | 2 | 3 | 4;
   // Valor inicial do switch num registro novo (ausente: false). Também vira o default do campo no
-  // banco, então vale para registros antigos que nunca gravaram o campo.
+  // banco: registro antigo sem o campo é lido como ligado na consulta por documento, mas não em
+  // listagens e filtros. Não combina true com recordTimestamp: consentimento precisa de ação da
+  // pessoa (LGPD), então o schema reprova essa combinação.
   defaultValue?: boolean;
   // Consentimento: guarda o último aceite e a última revogação, não um histórico completo. Ao
   // ligar, o backend grava a data e o usuário em <name>At e <name>By; ao desligar, grava a
