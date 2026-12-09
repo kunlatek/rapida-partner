@@ -1,5 +1,16 @@
 # Changelog
 
+## 8.29.0
+
+### ✨ Novidades
+
+Switch que começa ligado. Mudança aditiva: campo opcional.
+
+- `IFormSwitch.defaultValue` (`boolean`): valor inicial do switch num registro novo (ausente continua `false`). O rapida-code-generator já usava esse campo no form e no default do schema do banco, mas a interface não o declarava; quem precisava contornava com `Object.assign`.
+- O default do banco só vale quando o documento é criado ou lido por documento: registro antigo sem o campo aparece ligado na edição, mas não em listagens (`aggregate`) nem em filtros.
+- `defaultValue: true` com `recordTimestamp: true` é reprovado: consentimento precisa de ação da pessoa (LGPD) e não pode começar marcado.
+- Schema de `defaultValue` em `form-switch.ref.json`.
+
 ## 8.28.0
 
 ### ✨ Novidades

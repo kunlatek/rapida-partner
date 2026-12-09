@@ -44,9 +44,20 @@
     "elementDescription": {
       "type": "string"
     },
+    "defaultValue": {
+      "type": "boolean"
+    },
     "recordTimestamp": {
       "type": "boolean"
     }
   },
-  "required": ["type", "name", "label"]
+  "required": ["type", "name", "label"],
+  "not": {
+    "type": "object",
+    "properties": {
+      "recordTimestamp": { "const": true },
+      "defaultValue": { "const": true }
+    },
+    "required": ["recordTimestamp", "defaultValue"]
+  }
 }
