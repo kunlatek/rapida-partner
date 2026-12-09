@@ -23,6 +23,7 @@ import type { IList } from "./list.interface";
 import type { INotification } from "./notification.interface";
 import type { IBackend } from "./project-backend.interface";
 import type { IProjectRepositories } from "./project-repositories.interface";
+import type { TProfileType } from "./profile-type.interface";
 import type { IStyle } from "./project-style.interface";
 import type { TTranslatable } from "./translatable.interface";
 import type { IProjectStore, TStoreSegment } from "./store-settings.interface";
@@ -68,6 +69,13 @@ export interface IProject {
     profiles?: {
       personProfile?: IForm;
       companyProfile?: IForm;
+      // Opt-in: fixa o tipo de perfil pela origem do usuário. ownerProfile vale
+      // para quem é dono de um workspace (mainUserEmail ou cadastro aberto);
+      // invitedProfile, para quem entrou por convite para o time de outro
+      // workspace. Ausentes, o usuário escolhe entre os perfis declarados. Cada
+      // valor precisa apontar para um perfil declarado aqui.
+      ownerProfile?: TProfileType;
+      invitedProfile?: TProfileType;
     };
   };
   frontend?: IFrontend[];
