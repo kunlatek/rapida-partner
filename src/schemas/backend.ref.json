@@ -89,6 +89,27 @@
         "whatsappVerifyToken": { "type": "string" }
       }
     },
+    "food99": {
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "minLength": 1 },
+        "appSecret": { "type": "string", "minLength": 1 },
+        "baseUrl": { "type": "string" }
+      },
+      "required": ["appId", "appSecret"],
+      "additionalProperties": false
+    },
+    "ifood": {
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string", "minLength": 1 },
+        "clientSecret": { "type": "string", "minLength": 1 },
+        "appType": { "type": "string", "enum": ["distributed", "centralized"] },
+        "baseUrl": { "type": "string" }
+      },
+      "required": ["clientId", "clientSecret"],
+      "additionalProperties": false
+    },
     "aiAgentWhatsapp": {
       "type": "object",
       "properties": {
