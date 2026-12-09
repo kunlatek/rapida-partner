@@ -99,6 +99,16 @@
       "required": ["appId", "appSecret"],
       "additionalProperties": false
     },
+    "asaas": {
+      "type": "object",
+      "properties": {
+        "apiKey": { "type": "string", "minLength": 1 },
+        "webhookToken": { "type": "string", "minLength": 1 },
+        "baseUrl": { "type": "string" }
+      },
+      "required": ["apiKey", "webhookToken"],
+      "additionalProperties": false
+    },
     "ifood": {
       "type": "object",
       "properties": {
