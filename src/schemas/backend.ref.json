@@ -166,6 +166,7 @@
         "productSellingSettingsEndpoint": { "type": "string" },
         "storeSettingsEndpoint": { "type": "string" },
         "sellerWorkspaceId": { "type": "string" },
+        "multiStore": { "type": "boolean" },
         "sellerServiceAuth": {
           "type": "object",
           "properties": {

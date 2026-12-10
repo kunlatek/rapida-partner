@@ -76,6 +76,10 @@ interface IMarketplace {
   // Workspace do vendedor (dono dos dados). A loja só lê produtos, preços e
   // estoque desse workspace e grava nele as movimentações de estoque.
   sellerWorkspaceId?: string;
+  // Uma loja só atende várias empresas: a empresa de cada requisição vem do nome da loja
+  // (cabeçalho x-store-slug), resolvido no backoffice do cadastro de empresas, e não de
+  // sellerWorkspaceId (que passa a identificar só a plataforma). Exige strictWorkspaceIsolation.
+  multiStore?: boolean;
   // Identidade da loja como chamador confiável do vendedor (RFC 7523). O
   // vendedor declara a mesma loja em IBackend.trustedCallers.
   sellerServiceAuth?: ISellerServiceAuth;

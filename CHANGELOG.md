@@ -23,6 +23,10 @@ Cadastro público de empresas com teste, assinatura e ativação da loja, de for
 - `validateSubdomain`, `normalizeSubdomain` e `finalizeSubdomain` (`utils/store-subdomain`): regras do endereço da loja (3 a 40 caracteres, só `a-z`, `0-9` e hífen, sem hífen no começo, no fim ou repetido, fora dos nomes reservados).
 - Schemas de `workspaceSignup` e de `backend.asaas`.
 
+Uma loja para várias empresas (em construção). Mudança aditiva: campo opcional.
+
+- `IMarketplace.multiStore` (`boolean`): a API da loja descobre a empresa de cada requisição pelo nome da loja e separa os caches por loja. **Ainda não ligue em produção:** pedidos e favoritos não são separados por loja.
+
 ## 8.30.0
 
 ### ✨ Novidades
