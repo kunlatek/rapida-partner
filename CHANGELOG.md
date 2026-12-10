@@ -15,6 +15,14 @@ Isolamento obrigatório entre workspaces. Mudança aditiva: campo opcional.
 - `IProject.flows.strictWorkspaceIsolation` (`boolean`): o backend recusa token sem workspace, os serviços das entidades dão erro em vez de consultar sem filtro e os contratos `anonymous` passam a exigir usuário ou chamador confiável (`trustedCallers`). Na loja, o token de serviço vai em todas as leituras do vendedor.
 - **Atenção ao ligar:** quem lia sem login uma rota `anonymous` passa a receber 401.
 
+Cadastro público de empresas com teste, assinatura e ativação da loja, de forma genérica. Mudança aditiva: campos opcionais.
+
+- `IProject.flows.workspaceSignup` (`IWorkspaceSignup`): liga o cadastro de empresas (pessoa jurídica) que viram donas de um workspace. Traz o teste (`trialDays`, padrão 7), o plano único (`plan`: base, filial e usuário extra, mensal e anual, com `includedUsers` padrão 5 somando matriz e filiais), a cobrança (`billing`, hoje `asaas`, com Pix e cartão), lembretes, retenção dos dados e a ativação da loja (`storeActivation`: `baseDomain`, loja em `<domínio>/loja/slug`, nomes reservados, tamanho do endereço e alvará opcional). Requer `authentication`, `permission` e `registration`. Sem a declaração, o código gerado não muda.
+- `IBackend.asaas` (`IAsaasCredentials`): `apiKey`, `webhookToken` e `baseUrl` do Asaas. São da empresa que cobra: vão para o `.env` do backend.
+- `calculatePlan` (`utils/workspace-plan`): valor do plano por ciclo, com filiais e usuários extras, para a página de preço e o servidor usarem a mesma conta.
+- `validateSubdomain`, `normalizeSubdomain` e `finalizeSubdomain` (`utils/store-subdomain`): regras do endereço da loja (3 a 40 caracteres, só `a-z`, `0-9` e hífen, sem hífen no começo, no fim ou repetido, fora dos nomes reservados).
+- Schemas de `workspaceSignup` e de `backend.asaas`.
+
 ## 8.30.0
 
 ### ✨ Novidades

@@ -4,6 +4,7 @@ import type { ITrustedCaller } from "./trusted-caller.interface";
 import type { IReferralSourceIntegration } from "./referral-source.interface";
 import type { IScheduledJob } from "./scheduled-job.interface";
 import type { IFood99Credentials, IIfoodCredentials } from "./sales-channel.interface";
+import type { IAsaasCredentials } from "./workspace-signup.interface";
 
 interface IDatabase {
   provider:
@@ -204,6 +205,9 @@ export interface IBackend {
   // Credenciais do integrador no iFood (salesChannels.ifood num módulo). Vão para IFOOD_CLIENT_ID,
   // IFOOD_CLIENT_SECRET, IFOOD_APP_TYPE e IFOOD_BASE_URL do .env do backend. Importe de constants/secrets.
   ifood?: IIfoodCredentials;
+  // Credenciais do Asaas para a assinatura de flows.workspaceSignup. Vão para ASAAS_API_KEY,
+  // ASAAS_WEBHOOK_TOKEN e ASAAS_BASE_URL do .env do backend. Importe de constants/secrets.
+  asaas?: IAsaasCredentials;
   marketplace?: IMarketplace;
   service?: IService;
   // Só para skeleton "referralCommerce": uma entrada por fonte de afiliado.
