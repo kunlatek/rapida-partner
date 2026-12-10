@@ -1,18 +1,13 @@
-/**
- * Unidade de medida do produto (saleMeasure) e da linha da ficha técnica. Massa (kg, g, mg) e volume (l, ml)
- * convertem entre si dentro da família; "unit" e as medidas de comprimento, área e volume sólido não convertem.
- */
+/** Unidade de medida do produto (saleMeasure, "Medida para venda"). */
 export type TMeasureUnit = "unit" | "kg" | "g" | "mg" | "m" | "cm" | "mm" | "l" | "ml" | "m2" | "m3";
 
 /**
- * Linha da ficha técnica (aba "Insumos" do produto, productsInputs). inputQuantity aceita decimal e é digitada na
- * unidade do insumo (150 g de um insumo em kg é 0,15). inputUnit não aparece mais na tela: só linhas antigas o têm
- * (ex.: 150 + "g"), e nelas a quantidade continua convertida para a unidade do insumo. Sem inputUnit, vale a do insumo.
+ * Linha da ficha técnica (aba "Insumos" do produto, productsInputs). inputQuantity aceita decimal e está sempre na
+ * medida para venda (saleMeasure) do insumo: 150 g de um insumo em kg é 0,15.
  */
 export interface IRecipeLine {
   productInputId: string;
   inputQuantity: number;
-  inputUnit?: TMeasureUnit;
   inputComment?: string;
 }
 

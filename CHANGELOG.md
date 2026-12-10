@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.31.0
+## 8.33.0
 
 ### ✨ Novidades
 
@@ -27,6 +27,27 @@ Uma loja para várias empresas (em construção). Mudança aditiva: campo opcion
 
 - `IMarketplace.multiStore` (`boolean`): a API e o site da loja passam a atender várias empresas, cada uma em `/loja/nome`, com os dados separados. Na primeira subida, os pedidos e favoritos antigos são marcados como da loja de `sellerWorkspaceId`.
 - `IMarketplace.defaultStoreSlug` (`string`): endereços antigos, sem `/loja/nome`, levam para esta loja.
+
+## 8.32.0
+
+### ✨ Novidades
+
+Escopo de registro por criador. Mudança aditiva: campo opcional.
+
+- `IModule.recordScope` (`IRecordScope`, em `record-scope.interface.ts`): `{ type: "workspace" | "creator", bypassRoles?: string[] }`. Com `type: "creator"`, cada membro do workspace só lista, lê, altera e exclui os registros das entidades do módulo que ele mesmo criou (`createdBy`), inclusive em somas e agregações. Quem tem o papel `owner` ou um dos papéis de `bypassRoles` continua vendo tudo. Chamadas de `trustedCallers` não são filtradas; rota pública anônima, sem login, não devolve registro nenhum dessas entidades.
+- Caso de uso: workspace central com membros convidados que não podem ver os dados uns dos outros (revendedores de um clube de vendas, franqueados, corretores).
+- Exige `flows.authentication` e `flows.permission`. Sem o campo (ou com `"workspace"`), o código gerado não muda.
+- Schema em `record-scope.ref.json`, referenciado por `module.ref.json`.
+
+## 8.31.0
+
+### 🔥 Removido
+
+A linha da ficha técnica não tem mais unidade própria: a quantidade está sempre na medida para venda (`saleMeasure`) do insumo.
+
+- `IRecipeLine.inputUnit`, `IFormArrayQuantityHint.lineUnitFieldName`, `convertQuantity`, `IRecipeInputInfo` e `IRecipeInputUnit`.
+- `recipeCostOf(lines, averageCosts)` recebe o custo médio por insumo e não devolve mais `invalid`. `recipeConsumptionOf(items, recipes)` e `recipeAvailabilityOf(lines, balances)` não recebem mais as unidades.
+- **Dados antigos:** linha gravada com `inputUnit` diferente da medida do insumo (ex.: `150` + `g`, insumo em `kg`) precisa ter `inputQuantity` convertida (`0.15`) antes de publicar o backend gerado.
 
 ## 8.30.0
 

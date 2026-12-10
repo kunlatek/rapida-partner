@@ -30,6 +30,7 @@ import type { TTranslatable } from "./translatable.interface";
 import type { IProjectStore, TStoreSegment } from "./store-settings.interface";
 import type { IReferralCuration } from "./referral-curation.interface";
 import type { ISalesChannels } from "./sales-channel.interface";
+import type { IRecordScope } from "./record-scope.interface";
 
 export interface IProject {
   id: string;
@@ -271,6 +272,11 @@ export interface IModule {
   // "section" (padrão): com várias telas, o módulo vira um item recolhível.
   // "flat": cada tela do módulo vira um link solto no menu (ou no menuGroup).
   menuDisplay?: "section" | "flat";
+  // Quem enxerga os registros das entidades do módulo dentro do workspace. Sem
+  // ele, todo membro com permissão vê todos ("workspace"). Com type "creator",
+  // cada membro só vê o que criou; 'owner' e bypassRoles veem tudo. Exige
+  // flows.authentication e flows.permission.
+  recordScope?: IRecordScope;
   // Quadro de pedidos do vendedor (Fase 8): no módulo de pedidos da loja
   // (getStoreOrdersModule), o gerador cria as rotas e a tela do quadro.
   storeOrdersBoard?: IStoreOrdersBoard;
