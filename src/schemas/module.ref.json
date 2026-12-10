@@ -21,6 +21,9 @@
         "type": "string",
         "enum": ["section", "flat"]
       },
+      "recordScope": {
+        "$ref": "record-scope.ref.json"
+      },
       "storeOrdersBoard": {
         "type": "object",
         "properties": {

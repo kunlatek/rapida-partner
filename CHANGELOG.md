@@ -1,5 +1,16 @@
 # Changelog
 
+## 8.32.0
+
+### ✨ Novidades
+
+Escopo de registro por criador. Mudança aditiva: campo opcional.
+
+- `IModule.recordScope` (`IRecordScope`, em `record-scope.interface.ts`): `{ type: "workspace" | "creator", bypassRoles?: string[] }`. Com `type: "creator"`, cada membro do workspace só lista, lê, altera e exclui os registros das entidades do módulo que ele mesmo criou (`createdBy`), inclusive em somas e agregações. Quem tem o papel `owner` ou um dos papéis de `bypassRoles` continua vendo tudo. Chamadas de `trustedCallers` não são filtradas; rota pública anônima, sem login, não devolve registro nenhum dessas entidades.
+- Caso de uso: workspace central com membros convidados que não podem ver os dados uns dos outros (revendedores de um clube de vendas, franqueados, corretores).
+- Exige `flows.authentication` e `flows.permission`. Sem o campo (ou com `"workspace"`), o código gerado não muda.
+- Schema em `record-scope.ref.json`, referenciado por `module.ref.json`.
+
 ## 8.31.0
 
 ### 🔥 Removido
