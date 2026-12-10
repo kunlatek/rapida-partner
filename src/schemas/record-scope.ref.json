@@ -1,0 +1,19 @@
+{
+  "$id": "record-scope.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["workspace", "creator"],
+      "description": "workspace: every member with permission sees every record of the workspace. creator: each member only sees the records they created (createdBy)."
+    },
+    "bypassRoles": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Role names that keep seeing every record, besides 'owner'."
+    }
+  },
+  "required": ["type"],
+  "additionalProperties": false
+}
