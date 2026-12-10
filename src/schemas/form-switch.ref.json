@@ -47,6 +47,9 @@
     "defaultValue": {
       "type": "boolean"
     },
+    "lockedValue": {
+      "type": "boolean"
+    },
     "recordTimestamp": {
       "type": "boolean"
     }

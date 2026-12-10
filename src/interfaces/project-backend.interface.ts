@@ -4,6 +4,7 @@ import type { ITrustedCaller } from "./trusted-caller.interface";
 import type { IReferralSourceIntegration } from "./referral-source.interface";
 import type { IScheduledJob } from "./scheduled-job.interface";
 import type { IFood99Credentials, IIfoodCredentials } from "./sales-channel.interface";
+import type { IAsaasCredentials } from "./workspace-signup.interface";
 
 interface IDatabase {
   provider:
@@ -75,6 +76,13 @@ interface IMarketplace {
   // Workspace do vendedor (dono dos dados). A loja só lê produtos, preços e
   // estoque desse workspace e grava nele as movimentações de estoque.
   sellerWorkspaceId?: string;
+  // Uma loja só atende várias empresas: a empresa de cada requisição vem do nome da loja
+  // (cabeçalho x-store-slug), resolvido no backoffice do cadastro de empresas, e não de
+  // sellerWorkspaceId (que passa a identificar só a plataforma). Exige strictWorkspaceIsolation.
+  multiStore?: boolean;
+  // A loja que já existia antes das várias lojas: quem entra por um endereço antigo
+  // (sem /loja/nome) é levado para ela.
+  defaultStoreSlug?: string;
   // Identidade da loja como chamador confiável do vendedor (RFC 7523). O
   // vendedor declara a mesma loja em IBackend.trustedCallers.
   sellerServiceAuth?: ISellerServiceAuth;
@@ -204,6 +212,9 @@ export interface IBackend {
   // Credenciais do integrador no iFood (salesChannels.ifood num módulo). Vão para IFOOD_CLIENT_ID,
   // IFOOD_CLIENT_SECRET, IFOOD_APP_TYPE e IFOOD_BASE_URL do .env do backend. Importe de constants/secrets.
   ifood?: IIfoodCredentials;
+  // Credenciais do Asaas para a assinatura de flows.workspaceSignup. Vão para ASAAS_API_KEY,
+  // ASAAS_WEBHOOK_TOKEN e ASAAS_BASE_URL do .env do backend. Importe de constants/secrets.
+  asaas?: IAsaasCredentials;
   marketplace?: IMarketplace;
   service?: IService;
   // Só para skeleton "referralCommerce": uma entrada por fonte de afiliado.

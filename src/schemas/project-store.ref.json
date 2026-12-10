@@ -15,7 +15,8 @@
       },
       "uniqueItems": true
     },
-    "defaults": { "$ref": "store-settings.ref.json" }
+    "defaults": { "$ref": "store-settings.ref.json" },
+    "payOnDeliveryOnlyLocked": { "type": "boolean" }
   },
   "additionalProperties": false
 }

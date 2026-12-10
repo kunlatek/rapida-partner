@@ -1,5 +1,33 @@
 # Changelog
 
+## 8.33.0
+
+### ✨ Novidades
+
+Loja só com pagamento na entrega, sem opção de pagar online. Mudança aditiva: campos opcionais.
+
+- `IProjectStore.payOnDeliveryOnlyLocked` (`boolean`): a loja recebe só na entrega ou na retirada, seja qual for a configuração salva, e o servidor recusa o pedido com pagamento online.
+- `IFormSwitch.lockedValue` (`boolean`): switch que mostra sempre esse valor e não pode ser alterado.
+- Sem os campos, o código gerado não muda.
+
+Isolamento obrigatório entre workspaces. Mudança aditiva: campo opcional.
+
+- `IProject.flows.strictWorkspaceIsolation` (`boolean`): o backend recusa token sem workspace, os serviços das entidades dão erro em vez de consultar sem filtro e os contratos `anonymous` passam a exigir usuário ou chamador confiável (`trustedCallers`). Na loja, o token de serviço vai em todas as leituras do vendedor.
+- **Atenção ao ligar:** quem lia sem login uma rota `anonymous` passa a receber 401.
+
+Cadastro público de empresas com teste, assinatura e ativação da loja, de forma genérica. Mudança aditiva: campos opcionais.
+
+- `IProject.flows.workspaceSignup` (`IWorkspaceSignup`): liga o cadastro de empresas (pessoa jurídica) que viram donas de um workspace. Traz o teste (`trialDays`, padrão 7), o plano único (`plan`: base, filial e usuário extra, mensal e anual, com `includedUsers` padrão 5 somando matriz e filiais), a cobrança (`billing`, hoje `asaas`, com Pix e cartão), lembretes, retenção dos dados e a ativação da loja (`storeActivation`: `baseDomain`, loja em `<domínio>/loja/slug`, nomes reservados, tamanho do endereço e alvará opcional). Requer `authentication`, `permission` e `registration`. Sem a declaração, o código gerado não muda.
+- `IBackend.asaas` (`IAsaasCredentials`): `apiKey`, `webhookToken` e `baseUrl` do Asaas. São da empresa que cobra: vão para o `.env` do backend.
+- `calculatePlan` (`utils/workspace-plan`): valor do plano por ciclo, com filiais e usuários extras, para a página de preço e o servidor usarem a mesma conta.
+- `validateSubdomain`, `normalizeSubdomain` e `finalizeSubdomain` (`utils/store-subdomain`): regras do endereço da loja (3 a 40 caracteres, só `a-z`, `0-9` e hífen, sem hífen no começo, no fim ou repetido, fora dos nomes reservados).
+- Schemas de `workspaceSignup` e de `backend.asaas`.
+
+Uma loja para várias empresas (em construção). Mudança aditiva: campo opcional.
+
+- `IMarketplace.multiStore` (`boolean`): a API e o site da loja passam a atender várias empresas, cada uma em `/loja/nome`, com os dados separados. Na primeira subida, os pedidos e favoritos antigos são marcados como da loja de `sellerWorkspaceId`.
+- `IMarketplace.defaultStoreSlug` (`string`): endereços antigos, sem `/loja/nome`, levam para esta loja.
+
 ## 8.32.0
 
 ### ✨ Novidades

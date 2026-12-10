@@ -1,5 +1,6 @@
 import type { IStoreReceivables } from "./card-terminal.interface";
 import type { IAiAgentConfig } from "./ai-agent.interface";
+import type { IWorkspaceSignup } from "./workspace-signup.interface";
 import type { IDataCard } from "./data-card.interface";
 import type { IDataChart } from "./data-chart.interface";
 import type { IDataDetail } from "./data-detail.interface";
@@ -63,10 +64,18 @@ export interface IProject {
     registrationMethod?: 'link' | 'code';
     resetPasswordMethod?: 'link' | 'code';
     permission?: boolean;
+    // Isolamento obrigatório entre workspaces (exige authentication): token sem workspace é
+    // recusado, os serviços das entidades dão erro em vez de consultar sem filtro, e os
+    // contratos "anonymous" passam a exigir usuário ou chamador confiável. Na loja, ligue
+    // junto com a do backoffice para ela enviar o token em todas as leituras.
+    strictWorkspaceIsolation?: boolean;
     invitation?: {
       mainUserEmail: string; // First user email to own the system and be the first invited
     };
     registration?: boolean;
+    // Cadastro público de empresas com teste, assinatura e ativação da loja. Requer
+    // authentication, permission e registration, e o perfil de dono companyProfile.
+    workspaceSignup?: IWorkspaceSignup;
     profiles?: {
       personProfile?: IForm;
       companyProfile?: IForm;
