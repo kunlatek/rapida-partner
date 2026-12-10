@@ -167,6 +167,7 @@
         "storeSettingsEndpoint": { "type": "string" },
         "sellerWorkspaceId": { "type": "string" },
         "multiStore": { "type": "boolean" },
+        "defaultStoreSlug": { "type": "string", "pattern": "^[a-z0-9-]{1,80}$" },
         "sellerServiceAuth": {
           "type": "object",
           "properties": {

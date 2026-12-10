@@ -80,6 +80,9 @@ interface IMarketplace {
   // (cabeçalho x-store-slug), resolvido no backoffice do cadastro de empresas, e não de
   // sellerWorkspaceId (que passa a identificar só a plataforma). Exige strictWorkspaceIsolation.
   multiStore?: boolean;
+  // A loja que já existia antes das várias lojas: quem entra por um endereço antigo
+  // (sem /loja/nome) é levado para ela.
+  defaultStoreSlug?: string;
   // Identidade da loja como chamador confiável do vendedor (RFC 7523). O
   // vendedor declara a mesma loja em IBackend.trustedCallers.
   sellerServiceAuth?: ISellerServiceAuth;

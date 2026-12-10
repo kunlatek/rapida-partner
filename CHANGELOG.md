@@ -25,7 +25,8 @@ Cadastro público de empresas com teste, assinatura e ativação da loja, de for
 
 Uma loja para várias empresas (em construção). Mudança aditiva: campo opcional.
 
-- `IMarketplace.multiStore` (`boolean`): a API da loja descobre a empresa de cada requisição pelo nome da loja e separa os caches por loja. **Ainda não ligue em produção:** pedidos e favoritos não são separados por loja.
+- `IMarketplace.multiStore` (`boolean`): a API e o site da loja passam a atender várias empresas, cada uma em `/loja/nome`, com os dados separados. Na primeira subida, os pedidos e favoritos antigos são marcados como da loja de `sellerWorkspaceId`.
+- `IMarketplace.defaultStoreSlug` (`string`): endereços antigos, sem `/loja/nome`, levam para esta loja.
 
 ## 8.30.0
 
