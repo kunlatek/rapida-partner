@@ -38,9 +38,6 @@ export interface IFormArrayQuantityHint {
   unitProperty: string;
   // name do campo com a quantidade.
   quantityFieldName: string;
-  // name de um campo da linha com a unidade dela, de registros antigos (pode ser isHidden). Preenchido, a
-  // quantidade está nessa unidade e a tela mostra a conversão para a unidade do registro.
-  lineUnitFieldName?: string;
   // Aviso quando a quantidade, na unidade do registro, passa deste valor. Ex.: { kg: 5, l: 5 }.
   warnAbove?: Partial<Record<TMeasureUnit, number>>;
   // A unidade está em outro registro, apontado pelo escolhido (ex.: a opção aponta o insumo em supplyProductId;

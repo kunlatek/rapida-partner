@@ -94,9 +94,6 @@
         "quantityFieldName": {
           "type": "string"
         },
-        "lineUnitFieldName": {
-          "type": "string"
-        },
         "warnAbove": {
           "type": "object",
           "propertyNames": {
