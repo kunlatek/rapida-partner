@@ -268,7 +268,9 @@ export interface IModule {
   // Caixa e turno do balcão (Fase 2 do PDV): o gerador cria as rotas (abrir caixa, venda, suprimento e sangria,
   // fechamento) no backend do vendedor. Exige flows.authentication e flows.permission. approvalLimit: acima deste
   // valor, suprimento e sangria pedem login e senha de quem tem papel 'owner' ou 'manager' (sem valor, sempre pedem).
-  cashShift?: { approvalLimit?: number };
+  // nfce: a venda do balcão emite a NFC-e (campo de CPF e cupom na tela); as rotas de emissão vêm do código
+  // complementar do projeto (módulo Faturamento).
+  cashShift?: { approvalLimit?: number; nfce?: boolean };
   // Maquininhas e lançamento automático na conta a receber (Fase 3 do PDV), declarado no módulo das maquininhas:
   // pedido entregue vira conta a receber (maquininha em D+N com taxa; Pix direto e dinheiro liquidados).
   storeReceivables?: IStoreReceivables;
