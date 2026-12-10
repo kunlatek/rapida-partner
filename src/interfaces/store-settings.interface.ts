@@ -261,6 +261,10 @@ export interface IProjectStore {
   // vendedor, para o form só mostrar o liga e desliga do que a loja tem.
   features?: TStoreFeature[];
   defaults?: IStoreSettings;
+  // Desliga o pagamento online: a loja só recebe na entrega ou na retirada, seja qual for a
+  // configuração salva, e o servidor recusa o pedido online. Exige a funcionalidade "payOnDelivery".
+  // Passe o mesmo valor para getStoreSettingsModule, que trava os interruptores no Backoffice.
+  payOnDeliveryOnlyLocked?: boolean;
 }
 
 /**

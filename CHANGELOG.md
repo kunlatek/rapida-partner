@@ -1,5 +1,15 @@
 # Changelog
 
+## 8.31.0
+
+### ✨ Novidades
+
+Loja só com pagamento na entrega, sem opção de pagar online. Mudança aditiva: campos opcionais.
+
+- `IProjectStore.payOnDeliveryOnlyLocked` (`boolean`): a loja recebe só na entrega ou na retirada, seja qual for a configuração salva, e o servidor recusa o pedido com pagamento online.
+- `IFormSwitch.lockedValue` (`boolean`): switch que mostra sempre esse valor e não pode ser alterado.
+- Sem os campos, o código gerado não muda.
+
 ## 8.30.0
 
 ### ✨ Novidades

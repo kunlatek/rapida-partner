@@ -21,6 +21,10 @@ export interface IFormSwitch {
   // listagens e filtros. Não combina true com recordTimestamp: consentimento precisa de ação da
   // pessoa (LGPD), então o schema reprova essa combinação.
   defaultValue?: boolean;
+  // Switch travado: mostra sempre este valor e não responde ao clique, mesmo que o registro
+  // salvo diga outro. O valor continua no formulário (vale em condições e é gravado ao salvar),
+  // diferente de isDisabled, que o tira dos dois.
+  lockedValue?: boolean;
   // Consentimento: guarda o último aceite e a última revogação, não um histórico completo. Ao
   // ligar, o backend grava a data e o usuário em <name>At e <name>By; ao desligar, grava a
   // revogação em <name>RevokedAt e <name>RevokedBy, sem apagar o aceite. Ligar de novo troca o
