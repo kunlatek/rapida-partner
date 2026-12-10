@@ -45,6 +45,9 @@
         "permission": {
           "type": "boolean"
         },
+        "strictWorkspaceIsolation": {
+          "type": "boolean"
+        },
         "invitation": {
           "type": "object",
           "properties": {

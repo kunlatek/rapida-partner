@@ -10,6 +10,11 @@ Loja só com pagamento na entrega, sem opção de pagar online. Mudança aditiva
 - `IFormSwitch.lockedValue` (`boolean`): switch que mostra sempre esse valor e não pode ser alterado.
 - Sem os campos, o código gerado não muda.
 
+Isolamento obrigatório entre workspaces. Mudança aditiva: campo opcional.
+
+- `IProject.flows.strictWorkspaceIsolation` (`boolean`): o backend recusa token sem workspace, os serviços das entidades dão erro em vez de consultar sem filtro e os contratos `anonymous` passam a exigir usuário ou chamador confiável (`trustedCallers`). Na loja, o token de serviço vai em todas as leituras do vendedor.
+- **Atenção ao ligar:** quem lia sem login uma rota `anonymous` passa a receber 401.
+
 ## 8.30.0
 
 ### ✨ Novidades

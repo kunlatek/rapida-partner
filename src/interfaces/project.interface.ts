@@ -62,6 +62,11 @@ export interface IProject {
     registrationMethod?: 'link' | 'code';
     resetPasswordMethod?: 'link' | 'code';
     permission?: boolean;
+    // Isolamento obrigatório entre workspaces (exige authentication): token sem workspace é
+    // recusado, os serviços das entidades dão erro em vez de consultar sem filtro, e os
+    // contratos "anonymous" passam a exigir usuário ou chamador confiável. Na loja, ligue
+    // junto com a do backoffice para ela enviar o token em todas as leituras.
+    strictWorkspaceIsolation?: boolean;
     invitation?: {
       mainUserEmail: string; // First user email to own the system and be the first invited
     };
