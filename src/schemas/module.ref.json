@@ -33,7 +33,8 @@
       "cashShift": {
         "type": "object",
         "properties": {
-          "approvalLimit": { "type": "number", "minimum": 0 }
+          "approvalLimit": { "type": "number", "minimum": 0 },
+          "nfce": { "type": "boolean" }
         },
         "additionalProperties": false
       },

@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.30.0
+
+### ✨ Novidades
+
+NFC-e na venda do balcão. Mudança aditiva: campo opcional.
+
+- `IModule.cashShift.nfce` (`boolean`): a tela de cobrança do PDV ganha o campo "CPF na nota" (opcional) e, ao concluir a venda, pede a nota fiscal e oferece o cupom. Se a emissão falhar, a venda continua feita e a tela avisa, com a opção de tentar de novo. As rotas `/fiscal-documents/billing/nfce` vêm do código complementar do projeto (módulo Faturamento). Não vale para contas de mesa.
+- Sem a opção, o código gerado não muda.
+
 ## 8.29.0
 
 ### ✨ Novidades
