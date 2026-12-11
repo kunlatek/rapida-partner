@@ -53,4 +53,10 @@ describe("flows.workspaceSignup no schema", () => {
     expect(validate({ ...VALID, trialDays: 0 })).toBe(false);
     expect(validate({ ...VALID, plan: { ...VALID.plan, base: { monthly: 195 } } })).toBe(false);
   });
+
+  test("publicDirectory é opcional e só aceita booleano", () => {
+    expect(validate({ ...VALID, publicDirectory: true })).toBe(true);
+    expect(validate({ ...VALID, publicDirectory: false })).toBe(true);
+    expect(validate({ ...VALID, publicDirectory: "yes" })).toBe(false);
+  });
 });
