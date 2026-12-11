@@ -79,6 +79,8 @@ export interface IWorkspaceSignup {
   // Consulta do CNPJ e do quadro societário (padrão "brasilapi").
   companyRegistry?: TCompanyRegistryProvider;
   page?: IWorkspaceSignupPage;
+  // Publica, sem login, a lista das lojas aprovadas (nome, logo, cor e endereço) para o site do produto (padrão false).
+  publicDirectory?: boolean;
 }
 
 /**
