@@ -59,6 +59,15 @@ export interface IStoreActivation {
 
 export type TCompanyRegistryProvider = "brasilapi";
 
+/** Endereços que a tela pública de cadastro (/company-signup) mostra. Sem o endereço, o link não aparece. */
+export interface IWorkspaceSignupPage {
+  // Site do produto: link de volta e "Alterar plano" (<siteUrl>#preco).
+  siteUrl?: string;
+  // Termos de uso e política de privacidade, abertos a partir do aceite.
+  termsUrl?: string;
+  privacyUrl?: string;
+}
+
 export interface IWorkspaceSignup {
   // Dias de teste, contados do cadastro (padrão 7).
   trialDays?: number;
@@ -69,6 +78,7 @@ export interface IWorkspaceSignup {
   storeActivation: IStoreActivation;
   // Consulta do CNPJ e do quadro societário (padrão "brasilapi").
   companyRegistry?: TCompanyRegistryProvider;
+  page?: IWorkspaceSignupPage;
 }
 
 /**
