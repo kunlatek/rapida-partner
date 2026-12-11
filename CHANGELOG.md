@@ -11,6 +11,10 @@ Pedido na mesa pelo QR code e cardápio em outros idiomas. Mudança aditiva: cam
 - `IMarketplace.menuTranslations` (`boolean`): a loja mostra nome e descrição em inglês ou espanhol quando o vendedor preencheu (`nameEnUs`, `nameEsEs`, `descriptionEnUs`, `descriptionEsEs`).
 - Sem os campos, o código gerado não muda.
 
+Tela pública de cadastro de empresas. Mudança aditiva: campo opcional.
+
+- `IWorkspaceSignup.page` (`IWorkspaceSignupPage`): `siteUrl`, `termsUrl` e `privacyUrl`, mostrados na tela `/company-signup` do backoffice gerado. Sem o endereço, o link não aparece.
+
 ## 8.33.0
 
 ### ✨ Novidades
