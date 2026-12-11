@@ -35,6 +35,15 @@ describe("flows.workspaceSignup no schema", () => {
     expect(validate({ ...VALID, page: { logo: "x" } })).toBe(false);
   });
 
+  test.each(["siteUrl", "termsUrl", "privacyUrl"])("page.%s exige uma URL http(s) completa", (field) => {
+    for (const url of ["https://gustumo.com.br", "http://localhost:5173", "http://127.0.0.1:8080/termos", "http://[::1]:3000", "https://gustumo.com.br/termos?v=2#topo"]) {
+      expect([url, validate({ ...VALID, page: { [field]: url } })]).toEqual([url, true]);
+    }
+    for (const url of ["", "https://", "http:///termos", "https://?v=2", "https://#topo", "https://:3000", "https://.", "https://gustumo .com.br", "https://gustumo.com.br/meus termos", "https://localhost:porta", "https://localhost:70000", "/termos", "gustumo.com.br", "ftp://gustumo.com.br"]) {
+      expect([url, validate({ ...VALID, page: { [field]: url } })]).toEqual([url, false]);
+    }
+  });
+
   test("recusa o que falta e o que é inválido", () => {
     const { billing, ...withoutBilling } = VALID;
     expect(validate(withoutBilling)).toBe(false);
