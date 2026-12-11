@@ -142,7 +142,16 @@
               "required": ["baseDomain"],
               "additionalProperties": false
             },
-            "companyRegistry": { "type": "string", "enum": ["brasilapi"] }
+            "companyRegistry": { "type": "string", "enum": ["brasilapi"] },
+            "page": {
+              "type": "object",
+              "properties": {
+                "siteUrl": { "type": "string", "pattern": "^https?://" },
+                "termsUrl": { "type": "string", "pattern": "^https?://" },
+                "privacyUrl": { "type": "string", "pattern": "^https?://" }
+              },
+              "additionalProperties": false
+            }
           },
           "required": ["plan", "billing", "storeActivation"],
           "additionalProperties": false

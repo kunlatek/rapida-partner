@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.34.0
+
+### ✨ Novidades
+
+Tela pública de cadastro de empresas. Mudança aditiva: campo opcional.
+
+- `IWorkspaceSignup.page` (`IWorkspaceSignupPage`): `siteUrl`, `termsUrl` e `privacyUrl`, mostrados na tela `/company-signup` do backoffice gerado. Sem o endereço, o link não aparece.
+
 ## 8.33.0
 
 ### ✨ Novidades

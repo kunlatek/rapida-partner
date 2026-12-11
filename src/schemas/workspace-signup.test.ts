@@ -28,6 +28,13 @@ describe("flows.workspaceSignup no schema", () => {
     ).toBe(true);
   });
 
+  test("page é opcional e só aceita endereços http", () => {
+    expect(validate({ ...VALID, page: {} })).toBe(true);
+    expect(validate({ ...VALID, page: { siteUrl: "https://gustumo.com.br", termsUrl: "https://gustumo.com.br/termos", privacyUrl: "http://localhost:5173/privacidade" } })).toBe(true);
+    expect(validate({ ...VALID, page: { termsUrl: "javascript:alert(1)" } })).toBe(false);
+    expect(validate({ ...VALID, page: { logo: "x" } })).toBe(false);
+  });
+
   test("recusa o que falta e o que é inválido", () => {
     const { billing, ...withoutBilling } = VALID;
     expect(validate(withoutBilling)).toBe(false);
