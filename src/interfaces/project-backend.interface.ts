@@ -78,7 +78,7 @@ interface IMarketplace {
   sellerWorkspaceId?: string;
   // Uma loja só atende várias empresas: a empresa de cada requisição vem do nome da loja
   // (cabeçalho x-store-slug), resolvido no backoffice do cadastro de empresas, e não de
-  // sellerWorkspaceId (que passa a identificar só a plataforma). Exige strictWorkspaceIsolation.
+  // sellerWorkspaceId, que não precisa ser declarado. Exige strictWorkspaceIsolation.
   multiStore?: boolean;
   // Pedido na mesa pelo QR code: a loja ganha a tela /mesa/<código>, que repassa o pedido ao vendedor
   // (que declara cashShift.tableOrdering). Exige sellerServiceAuth e sellerWorkspaceId ou multiStore.
