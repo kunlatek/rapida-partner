@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.34.0
+## 8.36.0
 
 ### ✨ Novidades
 
@@ -10,6 +10,10 @@ Pedido na mesa pelo QR code e cardápio em outros idiomas. Mudança aditiva: cam
 - `IMarketplace.tableOrdering` (`boolean`): a loja ganha a tela `/mesa/<código>`, com envio do pedido, consumo e pedido da conta, e passa a aceitar celular de qualquer país.
 - `IMarketplace.menuTranslations` (`boolean`): a loja mostra nome e descrição em inglês ou espanhol quando o vendedor preencheu (`nameEnUs`, `nameEsEs`, `descriptionEnUs`, `descriptionEsEs`).
 - Sem os campos, o código gerado não muda.
+
+## 8.34.0
+
+### ✨ Novidades
 
 Tela pública de cadastro de empresas. Mudança aditiva: campo opcional.
 
