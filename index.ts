@@ -5,6 +5,7 @@ import { validateProjectJson } from "./src/utils/json";
 import { checkListReferences } from "./src/utils/list-references";
 import { checkFormReferences } from "./src/utils/form-references";
 import { checkStoreReferences } from "./src/utils/store-references";
+import { assertTableOrdering } from "./src/utils/table-ordering-references";
 import { assertWorkspaceAdministrator } from "./src/utils/workspace-signup-references";
 import type { IProject } from "./src/interfaces/project.interface";
 import * as fs from "fs";
@@ -71,6 +72,7 @@ async function main() {
     }
 
     assertWorkspaceAdministrator(project.flows?.workspaceSignup?.administration?.callerId, project.backend);
+    assertTableOrdering(project);
 
     // Generate JSON from project
     const jsonString = tsProjectToJsonProject(project, outputPath);

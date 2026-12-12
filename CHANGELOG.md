@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.36.0
+## 8.37.0
 
 ### ✨ Novidades
 
