@@ -39,7 +39,7 @@ export interface IWorkspaceReminders {
 }
 
 export interface IWorkspaceRetention {
-  // Dias que os dados de um workspace bloqueado são guardados antes de qualquer exclusão (padrão 90).
+  // Dias que os dados de um workspace bloqueado são guardados antes de qualquer exclusão (padrão indefinido: sem a chave, nada é apagado).
   blockedWorkspaceDays?: number;
   // Dias que os documentos de um pedido de loja reprovado são guardados (padrão 30).
   rejectedDocumentsDays?: number;
@@ -71,6 +71,10 @@ export interface IWorkspaceSignupPage {
 export interface IWorkspaceSignup {
   // Dias de teste, contados do cadastro (padrão 7).
   trialDays?: number;
+  // Dias de atraso antes do bloqueio por inadimplência (padrão 5).
+  graceDays?: number;
+  // Identifica o administrador da plataforma em trustedCallers do backend ativo.
+  administration?: { callerId: string };
   plan: IWorkspacePlan;
   billing: IWorkspaceBilling;
   reminders?: IWorkspaceReminders;

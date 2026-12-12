@@ -63,6 +63,15 @@
         "workspaceSignup": {
           "type": "object",
           "properties": {
+            "graceDays": { "type": "integer", "minimum": 0, "default": 5 },
+            "administration": {
+              "type": "object",
+              "properties": {
+                "callerId": { "type": "string", "pattern": "\\S" }
+              },
+              "required": ["callerId"],
+              "additionalProperties": false
+            },
             "trialDays": { "type": "integer", "minimum": 1, "maximum": 60 },
             "plan": {
               "type": "object",

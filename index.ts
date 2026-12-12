@@ -5,6 +5,7 @@ import { validateProjectJson } from "./src/utils/json";
 import { checkListReferences } from "./src/utils/list-references";
 import { checkFormReferences } from "./src/utils/form-references";
 import { checkStoreReferences } from "./src/utils/store-references";
+import { assertWorkspaceAdministrator } from "./src/utils/workspace-signup-references";
 import type { IProject } from "./src/interfaces/project.interface";
 import * as fs from "fs";
 import * as path from "path";
@@ -68,6 +69,8 @@ async function main() {
       console.error("Expected an object with properties: id, title, skeleton");
       process.exit(1);
     }
+
+    assertWorkspaceAdministrator(project.flows?.workspaceSignup?.administration?.callerId, project.backend);
 
     // Generate JSON from project
     const jsonString = tsProjectToJsonProject(project, outputPath);
