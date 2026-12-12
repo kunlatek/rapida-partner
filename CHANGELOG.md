@@ -1,5 +1,15 @@
 # Changelog
 
+## 8.38.0
+
+### ✨ Novidades
+
+O campo opcional `IProject.saasAdministration` declara os produtos administrados e o emissor da NFS-e da mensalidade.
+
+- `products` exige pelo menos um produto com `id`, `title` traduzível, `apiBaseUrl` HTTP(S) e `serviceAuth` no formato `ISellerServiceAuth` da loja.
+- `billingIssuer.cnpj` identifica o operador sem pontuação. O schema confere o formato, sem calcular os dígitos verificadores.
+- A versão entrega a tipagem e a validação. A geração do módulo de assinantes virá em etapa posterior.
+
 ## 8.37.0
 
 ### ✨ Novidades
