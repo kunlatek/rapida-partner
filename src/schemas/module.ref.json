@@ -37,7 +37,13 @@
         "type": "object",
         "properties": {
           "approvalLimit": { "type": "number", "minimum": 0 },
-          "nfce": { "type": "boolean" }
+          "nfce": { "type": "boolean" },
+          "tableOrdering": {
+            "type": "object",
+            "properties": { "storeUrl": { "type": "string", "pattern": "^https?://" } },
+            "required": ["storeUrl"],
+            "additionalProperties": false
+          }
         },
         "additionalProperties": false
       },

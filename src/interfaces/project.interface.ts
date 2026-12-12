@@ -285,7 +285,10 @@ export interface IModule {
   // valor, suprimento e sangria pedem login e senha de quem tem papel 'owner' ou 'manager' (sem valor, sempre pedem).
   // nfce: a venda do balcão emite a NFC-e (campo de CPF e cupom na tela); as rotas de emissão vêm do código
   // complementar do projeto (módulo Faturamento).
-  cashShift?: { approvalLimit?: number; nfce?: boolean };
+  // tableOrdering: o cliente pede pelo celular, lendo o QR code da mesa. storeUrl é o endereço da loja que vai no QR
+  // code; com várias lojas, use {slug} (ex.: "https://pedidos.com/loja/{slug}"). Exige a comanda (quadro de pedidos,
+  // produtos e estoque), backend.trustedCallers e, na loja, marketplace.tableOrdering.
+  cashShift?: { approvalLimit?: number; nfce?: boolean; tableOrdering?: { storeUrl: string } };
   // Maquininhas e lançamento automático na conta a receber (Fase 3 do PDV), declarado no módulo das maquininhas:
   // pedido entregue vira conta a receber (maquininha em D+N com taxa; Pix direto e dinheiro liquidados).
   storeReceivables?: IStoreReceivables;

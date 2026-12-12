@@ -1,5 +1,16 @@
 # Changelog
 
+## 8.37.0
+
+### ✨ Novidades
+
+Pedido na mesa pelo QR code e cardápio em outros idiomas. Mudança aditiva: campos opcionais.
+
+- `IModule.cashShift.tableOrdering` (`{ storeUrl }`): o backoffice gera um QR code por mesa; o primeiro pedido de cada cliente espera o atendente confirmar e soma na comanda da mesa. `storeUrl` aceita `{slug}` para várias lojas.
+- `IMarketplace.tableOrdering` (`boolean`): a loja ganha a tela `/mesa/<código>`, com envio do pedido, consumo e pedido da conta, e passa a aceitar celular de qualquer país.
+- `IMarketplace.menuTranslations` (`boolean`): a loja mostra nome e descrição em inglês ou espanhol quando o vendedor preencheu (`nameEnUs`, `nameEsEs`, `descriptionEnUs`, `descriptionEsEs`).
+- Sem os campos, o código gerado não muda.
+
 ## 8.34.0
 
 ### ✨ Novidades
