@@ -28,6 +28,19 @@ describe("flows.workspaceSignup no schema", () => {
     ).toBe(true);
   });
 
+  test("valida o administrador e os dias de tolerância sem preencher campos omitidos", () => {
+    expect(validate({ ...VALID, graceDays: 0, administration: { callerId: "admin" } })).toBe(true);
+    for (const graceDays of [-1, 0.5, "5"]) {
+      expect(validate({ ...VALID, graceDays })).toBe(false);
+    }
+    for (const administration of [{}, { callerId: " " }, { callerId: 1 }, { callerId: "admin", extra: true }]) {
+      expect(validate({ ...VALID, administration })).toBe(false);
+    }
+    const minimal = { ...VALID };
+    expect(validate(minimal)).toBe(true);
+    expect(minimal).not.toHaveProperty("graceDays");
+  });
+
   test("page é opcional e só aceita endereços http", () => {
     expect(validate({ ...VALID, page: {} })).toBe(true);
     expect(validate({ ...VALID, page: { siteUrl: "https://gustumo.com.br", termsUrl: "https://gustumo.com.br/termos", privacyUrl: "http://localhost:5173/privacidade" } })).toBe(true);
