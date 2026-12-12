@@ -36,6 +36,7 @@
     "defaultLanguage": {
       "$ref": "language.ref.json"
     },
+    "saasAdministration": { "$ref": "saas-administration.ref.json" },
     "flows": {
       "type": "object",
       "properties": {
