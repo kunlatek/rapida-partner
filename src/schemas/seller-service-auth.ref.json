@@ -1,0 +1,13 @@
+{
+  "$id": "seller-service-auth.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issuer", "audience", "privateKey"],
+  "properties": {
+    "issuer": { "type": "string", "minLength": 1 },
+    "audience": { "type": "string", "minLength": 1 },
+    "privateKey": { "type": "string", "minLength": 1 },
+    "keyId": { "type": "string", "minLength": 1 }
+  }
+}
