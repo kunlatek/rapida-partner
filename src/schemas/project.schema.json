@@ -36,6 +36,18 @@
     "defaultLanguage": {
       "$ref": "language.ref.json"
     },
+    "monetization": {
+      "allOf": [{ "$ref": "monetization.ref.json" }],
+      "type": "object", "additionalProperties": false,
+      "required": ["administration"],
+      "properties": {
+        "models": true, "settlementMethods": true,
+        "administration": {
+          "type": "object", "additionalProperties": false, "required": ["callerId"],
+          "properties": { "callerId": { "type": "string", "pattern": "\\S" } }
+        }
+      }
+    },
     "saasAdministration": { "$ref": "saas-administration.ref.json" },
     "flows": {
       "type": "object",

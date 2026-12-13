@@ -72,6 +72,7 @@ async function main() {
     }
 
     assertWorkspaceAdministrator(project.flows?.workspaceSignup?.administration?.callerId, project.backend);
+    assertWorkspaceAdministrator(project.monetization?.administration?.callerId, project.backend, "monetization.administration.callerId");
     assertTableOrdering(project);
 
     // Generate JSON from project

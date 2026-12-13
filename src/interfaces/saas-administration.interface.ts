@@ -1,3 +1,4 @@
+import type { TMonetization } from "./monetization.interface";
 import type { ISellerServiceAuth } from "./project-backend.interface";
 import type { TTranslatable } from "./translatable.interface";
 
@@ -7,6 +8,7 @@ export interface ISaasAdministration {
     title: TTranslatable;
     apiBaseUrl: string;
     serviceAuth: ISellerServiceAuth;
+    monetization?: TMonetization;
   }[];
   // Operador que emite a NFS-e da mensalidade. CNPJ sem pontuação.
   billingIssuer: { cnpj: string };
