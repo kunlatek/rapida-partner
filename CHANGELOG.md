@@ -1,5 +1,15 @@
 # Changelog
 
+## 8.39.0
+
+### ✨ Monetização por produto
+
+`IProject.monetization` e `saasAdministration.products[].monetization` são opcionais. Sem a chave, o contrato existente permanece igual.
+
+- `models` aceita `subscription`, `commission` ou ambos, sem repetição.
+- Com comissão, declare um ou ambos os métodos em `settlementMethods` (`split` e `monthlyInvoice`). Assinatura isolada não aceita esse campo.
+- Apenas no N1, inclua `administration.callerId` dentro de `monetization`. O identificador precisa existir em `trustedCallers` de cada backend ativo. Esse acesso independe de `flows.workspaceSignup`. O N2 continua usando o `serviceAuth` do produto.
+
 ## 8.38.0
 
 ### ✨ Novidades

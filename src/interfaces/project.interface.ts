@@ -1,3 +1,4 @@
+import type { TMonetization } from "./monetization.interface";
 import type { ISaasAdministration } from "./saas-administration.interface";
 import type { IStoreReceivables } from "./card-terminal.interface";
 import type { IAiAgentConfig } from "./ai-agent.interface";
@@ -37,6 +38,8 @@ export interface IProject {
   id: string;
   title: string;
   description: string;
+  // O N2 acessa a monetização sem habilitar cadastro ou alterar convites.
+  monetization?: TMonetization & { administration: { callerId: string } };
   saasAdministration?: ISaasAdministration;
   businessPlan?: IBusinessPLan;
   businessRules?: IBusinessRule[];

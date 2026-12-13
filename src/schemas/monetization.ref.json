@@ -1,0 +1,18 @@
+{
+  "$id": "monetization.ref.json",
+  "type": "object",
+  "required": ["models"],
+  "properties": {
+    "models": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "enum": ["subscription", "commission"] }
+    },
+    "settlementMethods": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "enum": ["split", "monthlyInvoice"] }
+    }
+  },
+  "if": { "properties": { "models": { "type": "array", "contains": { "const": "commission" } } } },
+  "then": { "required": ["settlementMethods"] },
+  "else": { "not": { "required": ["settlementMethods"] } }
+}

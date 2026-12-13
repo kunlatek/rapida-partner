@@ -1,14 +1,16 @@
+import type { TMonetization } from "../interfaces/monetization.interface";
 import { expect, test } from "bun:test";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import type { IProject } from "../interfaces/project.interface";
 import project from "./project.schema.json";
 import administration from "./saas-administration.ref.json";
+import monetization from "./monetization.ref.json";
 import translatable from "./translatable.ref.json";
 
 const ajv = new Ajv();
 addFormats(ajv);
-ajv.addSchema([translatable, administration]);
+ajv.addSchema([translatable, monetization, administration]);
 const validate = ajv.compile(project.properties.saasAdministration);
 
 const product = {
@@ -45,4 +47,40 @@ test("exige produtos, autenticação completa, URL HTTP(S) e emissor da mensalid
   ]) {
     expect(validate(invalid)).toBe(false);
   }
+});
+
+const validateProduct = ajv.compile(project.properties.monetization);
+const administrationAccess = { callerId: "admin" };
+const validateAdmin = (capabilities: unknown): boolean =>
+  validate({ ...valid, products: [{ ...product, monetization: capabilities }] });
+
+test("assinatura, comissão e híbrido nos dois níveis", () => {
+  for (const capabilities of [
+    { models: ["subscription"] },
+    { models: ["commission"], settlementMethods: ["monthlyInvoice"] },
+    { models: ["commission"], settlementMethods: ["split"] },
+    { models: ["commission", "subscription"], settlementMethods: ["monthlyInvoice", "split"] },
+    { models: ["subscription", "commission"], settlementMethods: ["split", "monthlyInvoice"] },
+  ] satisfies TMonetization[]) {
+    expect(validateProduct({ ...capabilities, administration: administrationAccess })).toBe(true);
+    expect(validateAdmin(capabilities)).toBe(true);
+    expect(validateProduct(capabilities)).toBe(false);
+    expect(validateAdmin({ ...capabilities, administration: administrationAccess })).toBe(false);
+  }
+});
+
+test("rejeita capacidades inválidas ou condições comerciais na DSL", () => {
+  for (const capabilities of [
+    {}, { models: [] }, { models: ["unknown"] }, { models: ["subscription", "subscription"] },
+    { models: ["subscription"], settlementMethods: ["split"] },
+    { models: ["commission"] }, { models: ["subscription", "commission"] },
+    { models: ["commission"], settlementMethods: [] },
+    { models: ["commission"], settlementMethods: ["pix"] },
+    { models: ["commission"], settlementMethods: ["split", "split"] },
+    { models: ["commission"], settlementMethods: ["split"], rate: 5 },
+  ]) {
+    expect(validateProduct({ ...capabilities, administration: administrationAccess })).toBe(false);
+    expect(validateAdmin(capabilities)).toBe(false);
+  }
+  expect(validateProduct({ models: ["subscription"], administration: { callerId: " " } })).toBe(false);
 });
