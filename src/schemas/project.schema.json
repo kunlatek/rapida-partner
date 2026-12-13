@@ -49,6 +49,7 @@
       }
     },
     "saasAdministration": { "$ref": "saas-administration.ref.json" },
+    "saasPortfolio": { "$ref": "saas-portfolio.ref.json" },
     "flows": {
       "type": "object",
       "properties": {

@@ -7,10 +7,11 @@ import project from "./project.schema.json";
 import administration from "./saas-administration.ref.json";
 import monetization from "./monetization.ref.json";
 import translatable from "./translatable.ref.json";
+import serviceAuth from "./seller-service-auth.ref.json";
 
 const ajv = new Ajv();
 addFormats(ajv);
-ajv.addSchema([translatable, monetization, administration]);
+ajv.addSchema([translatable, serviceAuth, monetization, administration]);
 const validate = ajv.compile(project.properties.saasAdministration);
 
 const product = {
@@ -43,7 +44,6 @@ test("exige produtos, autenticação completa, URL HTTP(S) e emissor da mensalid
     { ...valid, products: [] },
     { ...valid, products: [{ ...product, serviceAuth: { issuer: "admin", audience: "api" } }] },
     { ...valid, products: [{ ...product, apiBaseUrl: "relative/path" }] },
-    { ...valid, portfolio: { callerId: "future" } },
   ]) {
     expect(validate(invalid)).toBe(false);
   }

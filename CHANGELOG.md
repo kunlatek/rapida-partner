@@ -1,5 +1,15 @@
 # Changelog
 
+## 8.40.0
+
+### ✨ Portfólio SaaS (N3)
+
+Mudança aditiva: campos opcionais. Sem eles, o contrato existente permanece igual.
+
+- `IProject.saasAdministration.portfolio` (`{ callerId, shares? }`): o N2 libera o contrato de portfólio. `callerId` precisa existir em `trustedCallers` de cada backend ativo. Saúde técnica e custo de infraestrutura sempre vão; `shares` acrescenta `subscribers`, `subscriptionRevenue` e `commission`. Produto híbrido libera os dois últimos, que saem separados.
+- `IProject.saasPortfolio.administrations[]` (`id`, `title`, `apiBaseUrl`, `serviceAuth`): no N3, os administrativos consolidados.
+- A versão entrega a tipagem e a validação. As rotas `/portfolio/*` e o dashboard do N3 vêm no gerador.
+
 ## 8.39.0
 
 ### ✨ Monetização por produto

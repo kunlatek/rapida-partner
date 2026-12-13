@@ -21,17 +21,7 @@
             "type": "object", "additionalProperties": false,
             "properties": { "models": true, "settlementMethods": true }
           },
-          "serviceAuth": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["issuer", "audience", "privateKey"],
-            "properties": {
-              "issuer": { "type": "string", "minLength": 1 },
-              "audience": { "type": "string", "minLength": 1 },
-              "privateKey": { "type": "string", "minLength": 1 },
-              "keyId": { "type": "string", "minLength": 1 }
-            }
-          }
+          "serviceAuth": { "$ref": "seller-service-auth.ref.json" }
         }
       }
     },
@@ -41,6 +31,18 @@
       "required": ["cnpj"],
       "properties": {
         "cnpj": { "type": "string", "pattern": "^[A-Z0-9]{12}[0-9]{2}$" }
+      }
+    },
+    "portfolio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["callerId"],
+      "properties": {
+        "callerId": { "type": "string", "pattern": "\\S" },
+        "shares": {
+          "type": "array", "uniqueItems": true,
+          "items": { "enum": ["subscribers", "subscriptionRevenue", "commission"] }
+        }
       }
     }
   }
