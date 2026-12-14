@@ -72,4 +72,34 @@ describe("flows.workspaceSignup no schema", () => {
     expect(validate({ ...VALID, publicDirectory: false })).toBe(true);
     expect(validate({ ...VALID, publicDirectory: "yes" })).toBe(false);
   });
+
+  test("selfService é opcional, aceita cada variação e não preenche os padrões", () => {
+    for (const selfService of [
+      {},
+      { cancellation: {} },
+      { cancellation: { at: "periodEnd", survey: true } },
+      { cancellation: { at: "immediate", survey: false } },
+      { planChanges: false, enforceLimits: true },
+    ]) {
+      expect([selfService, validate({ ...VALID, selfService })]).toEqual([selfService, true]);
+    }
+    const selfService = { cancellation: {} };
+    validate({ ...VALID, selfService });
+    expect(selfService).toEqual({ cancellation: {} });
+  });
+
+  test("selfService recusa valor inválido e chave desconhecida", () => {
+    for (const selfService of [
+      true,
+      { extra: true },
+      { planChanges: "yes" },
+      { enforceLimits: 1 },
+      { cancellation: true },
+      { cancellation: { at: "now" } },
+      { cancellation: { survey: "no" } },
+      { cancellation: { refund: true } },
+    ]) {
+      expect([selfService, validate({ ...VALID, selfService })]).toEqual([selfService, false]);
+    }
+  });
 });

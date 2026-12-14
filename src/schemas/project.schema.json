@@ -175,7 +175,23 @@
               },
               "additionalProperties": false
             },
-            "publicDirectory": { "type": "boolean" }
+            "publicDirectory": { "type": "boolean" },
+            "selfService": {
+              "type": "object",
+              "properties": {
+                "cancellation": {
+                  "type": "object",
+                  "properties": {
+                    "at": { "type": "string", "enum": ["periodEnd", "immediate"] },
+                    "survey": { "type": "boolean" }
+                  },
+                  "additionalProperties": false
+                },
+                "planChanges": { "type": "boolean" },
+                "enforceLimits": { "type": "boolean" }
+              },
+              "additionalProperties": false
+            }
           },
           "required": ["plan", "billing", "storeActivation"],
           "additionalProperties": false

@@ -1,5 +1,17 @@
 # Changelog
 
+## 8.41.0
+
+### ✨ Minha assinatura
+
+Mudança aditiva: campo opcional. Sem ele, o contrato existente permanece igual.
+
+- `flows.workspaceSignup.selfService` liga a tela em que o dono do workspace vê a assinatura e age sobre ela.
+- `cancellation.at` (`periodEnd`, o padrão, ou `immediate`) e `cancellation.survey` (padrão `true`).
+- `planChanges` (padrão `true`): mudar filiais, usuários e ciclo.
+- `enforceLimits` (padrão `false`): conferir os limites de usuários e filiais do plano.
+- A versão entrega a tipagem e a validação. A tela e as rotas vêm no gerador.
+
 ## 8.40.0
 
 ### ✨ Portfólio SaaS (N3)

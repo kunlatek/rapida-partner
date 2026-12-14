@@ -68,6 +68,25 @@ export interface IWorkspaceSignupPage {
   privacyUrl?: string;
 }
 
+export interface IWorkspaceCancellation {
+  // Quando o cancelamento vale (padrão "periodEnd": usa até o fim do período pago, mensal ou anual).
+  // "immediate" corta na hora. Nenhum dos dois reembolsa o que já foi pago.
+  at?: "periodEnd" | "immediate";
+  // Pesquisa de motivo ao cancelar, que o cliente pode deixar sem responder (padrão true).
+  survey?: boolean;
+}
+
+/** "Minha assinatura": o dono do workspace vê a assinatura no backoffice e age sobre ela sozinho. */
+export interface IWorkspaceSelfService {
+  cancellation?: IWorkspaceCancellation;
+  // O dono muda filiais, usuários e ciclo (padrão true). Aumento vale na hora, com cobrança
+  // proporcional; redução e troca de ciclo (mensal ↔ anual) valem no fim do período pago.
+  planChanges?: boolean;
+  // Recusa usuários acima de plan.users (matriz e filiais somadas) e filiais acima de plan.branches,
+  // cada filial sendo um workspace próprio na assinatura da matriz (padrão false).
+  enforceLimits?: boolean;
+}
+
 export interface IWorkspaceSignup {
   // Dias de teste, contados do cadastro (padrão 7).
   trialDays?: number;
@@ -85,6 +104,8 @@ export interface IWorkspaceSignup {
   page?: IWorkspaceSignupPage;
   // Publica, sem login, a lista das lojas aprovadas (nome, logo, cor e endereço) para o site do produto (padrão false).
   publicDirectory?: boolean;
+  // Gera a tela "Minha assinatura" (padrão indefinido: sem a chave, o código gerado não muda).
+  selfService?: IWorkspaceSelfService;
 }
 
 /**
