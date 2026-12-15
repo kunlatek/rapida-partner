@@ -28,6 +28,9 @@
     "isSingleRecord": {
       "type": "boolean"
     },
+    "isSharedReference": {
+      "type": "boolean"
+    },
     "businessRules": {
       "$ref": "business-rules.ref.json"
     },
