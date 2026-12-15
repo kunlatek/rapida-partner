@@ -81,6 +81,21 @@
     },
     "timeZone": { "type": "string" },
     "pickupAddress": { "type": "string" },
+    "deliveryAreas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "city": { "type": "string", "minLength": 1 },
+          "state": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "districts": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "price": { "type": "number", "minimum": 0 },
+          "deliveryTime": { "type": "string" }
+        },
+        "required": ["city", "state", "districts", "price"],
+        "additionalProperties": false
+      }
+    },
     "deliveryDistricts": {
       "type": "array",
       "items": {
