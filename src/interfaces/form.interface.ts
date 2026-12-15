@@ -31,6 +31,12 @@ export interface IForm {
   // máximo um item), cria no primeiro salvamento ("create") e atualiza depois
   // ("update"); o contrato precisa dessas três ações.
   isSingleRecord?: boolean;
+  // Dado geral de referência (ex.: países, estados, cidades e bairros): os
+  // registros são carregados uma vez, sem workspace, e todo workspace os lê
+  // (os registros sem workspace e os do próprio). Quem consulta de dentro de um
+  // workspace só lê: criar, alterar e excluir exigem uma sessão sem workspace
+  // (a plataforma). O contrato continua declarando as ações normalmente.
+  isSharedReference?: boolean;
   businessRules?: IBusinessRule[];
   userStory?: string;
   contracts: IContract[];

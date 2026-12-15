@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.43.0
+
+### ✨ Dado geral de referência
+
+Mudança aditiva: campo opcional. Sem ele, o contrato existente permanece igual.
+
+- `IForm.isSharedReference`: marca a entidade do form como dado geral (países, estados, cidades, bairros). Os registros ficam sem workspace e todo workspace os lê; criar, alterar e excluir só sem workspace (plataforma).
+- A versão entrega a tipagem e a validação. O filtro de leitura e a trava de escrita vêm no gerador.
+
 ## 8.42.0
 
 ### ✨ Datas de exceção no horário da loja
