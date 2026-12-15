@@ -57,6 +57,22 @@ export interface IStoreOpeningHours {
   closesAt: string;
 }
 
+/**
+ * Exceção ao horário de funcionamento numa data. O dia com exceção troca o
+ * horário normal daquele dia da semana. Com closed true, a loja fica fechada o
+ * dia todo e opensAt/closesAt não valem; com closed false (padrão), opensAt e
+ * closesAt são obrigatórios. A data é AAAA-MM-DD e vale no fuso da loja
+ * (timeZone). Várias linhas na mesma data são vários períodos do dia. Fechar
+ * antes de abrir (ex.: 18:00 às 02:00) atravessa a meia-noite, e o período da
+ * madrugada que vem do dia anterior continua valendo no dia com exceção.
+ */
+export interface IStoreSpecialDate {
+  date: string;
+  closed?: boolean;
+  opensAt?: string;
+  closesAt?: string;
+}
+
 /** Bairro atendido pela entrega local, com taxa e prazo mostrado ao cliente. */
 export interface IStoreDeliveryDistrict {
   name: string;
@@ -145,6 +161,10 @@ export interface IStoreSettings extends Partial<Record<TStoreFeatureToggle, bool
   // (padrão "America/Sao_Paulo"). weekdayHours e saturdayHours continuam como
   // texto de contato.
   openingHours?: IStoreOpeningHours[];
+  // Só tem efeito com a funcionalidade "openingHours": datas de exceção e
+  // horários especiais (feriado, evento, folga). A data com exceção troca o
+  // horário normal daquele dia (ver IStoreSpecialDate).
+  specialDates?: IStoreSpecialDate[];
   // Só tem efeito com a funcionalidade "pickup": endereço de retirada mostrado
   // ao cliente; vazio usa address.
   pickupAddress?: string;
@@ -182,6 +202,11 @@ export interface IStoreSettings extends Partial<Record<TStoreFeatureToggle, bool
   // cancelado, o link de pagamento expira e a quantidade volta. Sem o campo,
   // vale o padrão do segmento (STORE_SEGMENT_RESERVATION_MINUTES).
   reservationMinutes?: number;
+  // Fuso horário da loja, em formato IANA, de uma lista dos fusos do Brasil
+  // (America/Sao_Paulo, America/Manaus, America/Fortaleza, America/Recife,
+  // America/Bahia, America/Belem, America/Cuiaba, America/Campo_Grande,
+  // America/Rio_Branco, America/Noronha ...). Vazio usa "America/Sao_Paulo".
+  // Vale para openingHours e specialDates.
   timeZone?: string;
   ordersPaused?: boolean;
 

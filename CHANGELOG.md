@@ -1,5 +1,15 @@
 # Changelog
 
+## 8.42.0
+
+### ✨ Datas de exceção no horário da loja
+
+Mudança aditiva: campo opcional. Sem ele, o contrato existente permanece igual.
+
+- `IStoreSettings.specialDates[]` (`{ date, closed?, opensAt?, closesAt? }`): exceção ao horário de funcionamento numa data (AAAA-MM-DD, no fuso da loja). O dia com exceção troca o horário normal; `closed: true` fecha o dia todo; várias linhas na mesma data são vários períodos; fechar antes de abrir atravessa a meia-noite.
+- `timeZone` passa a ser documentado como um fuso do Brasil (padrão `America/Sao_Paulo`).
+- A versão entrega a tipagem e a validação. A tela e o uso no pedido vêm no gerador.
+
 ## 8.41.0
 
 ### ✨ Minha assinatura
