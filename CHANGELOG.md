@@ -1,5 +1,17 @@
 # Changelog
 
+## 8.44.0
+
+### ✨ Entrega por cidade e bairro
+
+Mudança aditiva: campo opcional. Sem ele, o contrato existente permanece igual.
+
+- `IStoreSettings.deliveryAreas[]` (`{ city, state, districts, price, deliveryTime? }`): uma linha por cidade atendida, com os bairros dela e a taxa e o prazo que valem para todos. `state` é a UF (duas letras maiúsculas), `districts` tem pelo menos um bairro, e a mesma cidade pode aparecer em mais de uma linha.
+- `freeShippingAbove` passa a valer também para a entrega por bairro.
+- Obsoletos (`@deprecated`), sem remover, para ler dados já salvos: `deliveryDistricts`, `shippingRanges`, `originZipCode` e `districtDeliveryEnabled` (a entrega por bairro não tem mais liga e desliga; a funcionalidade `districtDelivery` continua em `IProjectStore.features`).
+- A funcionalidade `shipping` fica, marcada como obsoleta: movieStore, nodestino e vendoklubo ainda dependem dela até migrarem para a entrega por bairro.
+- A versão entrega a tipagem e a validação. A tela e a conferência no pedido vêm no gerador.
+
 ## 8.43.0
 
 ### ✨ Dado geral de referência

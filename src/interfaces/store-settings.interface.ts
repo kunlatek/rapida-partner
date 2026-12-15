@@ -15,7 +15,7 @@ export type TStoreFeature =
   | "installments"
   | "favorites"
   | "blog"
-  | "shipping"
+  | "shipping" // obsoleta: o frete por CEP dá lugar à entrega por bairro; sai quando as lojas de varejo migrarem
   | "coupons"
   | "reviews"
   | "returns"
@@ -73,11 +73,34 @@ export interface IStoreSpecialDate {
   closesAt?: string;
 }
 
-/** Bairro atendido pela entrega local, com taxa e prazo mostrado ao cliente. */
+/**
+ * Bairro atendido pela entrega local, com taxa e prazo mostrado ao cliente.
+ * @deprecated Use IStoreDeliveryArea (cidade e bairros). Continua só para ler
+ * dados já salvos; o bairro antigo não tem cidade.
+ */
 export interface IStoreDeliveryDistrict {
   name: string;
   price: number;
   // Texto livre do prazo (ex.: "40 a 60 min").
+  deliveryTime?: string;
+}
+
+/**
+ * Área de entrega por cidade: uma linha por cidade atendida, com os bairros
+ * dela e a taxa e o prazo que valem para todos eles. A mesma cidade pode
+ * aparecer em mais de uma linha (taxas diferentes por grupo de bairros).
+ */
+export interface IStoreDeliveryArea {
+  // Nome da cidade, como na base de cidades do backoffice.
+  city: string;
+  // UF da cidade (duas letras maiúsculas, ex.: "AL"): cidades de estados
+  // diferentes têm o mesmo nome.
+  state: string;
+  // Bairros desta linha; pelo menos um. Pode ser um nome digitado quando a
+  // base não traz os bairros da cidade.
+  districts: string[];
+  price: number;
+  // Texto livre do prazo (ex.: "40 a 60 min"), para todos os bairros da linha.
   deliveryTime?: string;
 }
 
@@ -104,7 +127,13 @@ export type TStoreImageAspect = "auto" | "square" | "landscape" | "portrait";
  * Cores sempre em hexadecimal de 6 dígitos ("#RRGGBB"); o gerador deriva as
  * tonalidades e as cores de contraste a partir delas.
  */
-export interface IStoreSettings extends Partial<Record<TStoreFeatureToggle, boolean>> {
+export interface IStoreSettings extends Partial<Record<Exclude<TStoreFeatureToggle, "districtDeliveryEnabled">, boolean>> {
+  /**
+   * @deprecated A entrega por bairro não tem mais liga e desliga: vale a
+   * funcionalidade "districtDelivery" em IProjectStore.features e a lista
+   * deliveryAreas. Continua aceito só para ler dados já salvos.
+   */
+  districtDeliveryEnabled?: boolean;
   name?: string;
   tagline?: string;
 
@@ -140,11 +169,15 @@ export interface IStoreSettings extends Partial<Record<TStoreFeatureToggle, bool
   cashDiscountPercent?: number;
   maxInstallments?: number;
 
-  // Só têm efeito com a funcionalidade "shipping". CEP de onde os pedidos
-  // saem (somente dígitos), frete grátis a partir de um valor e a tabela de
-  // faixas de CEP com valor e prazo. CEP fora de toda faixa não é atendido.
-  originZipCode?: string;
+  // Frete grátis a partir de um valor (subtotal dos itens). Vale para a entrega
+  // por bairro (deliveryAreas) e, nas lojas que ainda usam a funcionalidade
+  // "shipping", para o frete por faixa de CEP.
   freeShippingAbove?: number;
+  // Só têm efeito com a funcionalidade "shipping".
+  // @deprecated O frete por faixa de CEP é substituído pela entrega por bairro
+  // (deliveryAreas). Continuam só para as lojas que ainda não migraram e para
+  // ler dados já salvos; saem quando a última loja migrar.
+  originZipCode?: string;
   shippingRanges?: IStoreShippingRange[];
 
   // Só tem efeito com a funcionalidade "returns": dias, a partir da entrega,
@@ -168,9 +201,13 @@ export interface IStoreSettings extends Partial<Record<TStoreFeatureToggle, bool
   // Só tem efeito com a funcionalidade "pickup": endereço de retirada mostrado
   // ao cliente; vazio usa address.
   pickupAddress?: string;
-  // Só tem efeito com a funcionalidade "districtDelivery": o cliente escolhe o
-  // bairro na lista e paga a taxa dele; bairro fora da lista não é atendido.
-  // Com ela ligada, o frete por faixa de CEP não é usado.
+  // Só tem efeito com a funcionalidade "districtDelivery": cidades atendidas,
+  // com os bairros, a taxa e o prazo de cada linha. A entrega é conferida por
+  // cidade e bairro (a cidade vem do CEP do endereço); fora da lista não é
+  // atendido. Com ela, o frete por faixa de CEP não é usado.
+  deliveryAreas?: IStoreDeliveryArea[];
+  // @deprecated Bairros sem cidade. Use deliveryAreas; continua só para ler
+  // dados já salvos (a loja com dados antigos continua entregando).
   deliveryDistricts?: IStoreDeliveryDistrict[];
   // Valor mínimo dos itens (subtotal) para fechar o pedido; 0 ou vazio não
   // exige mínimo. Vale para toda loja com venda própria.
@@ -247,7 +284,10 @@ export interface IStoreBenefit {
   text?: string;
 }
 
-/** Faixa de CEP (inclusiva, somente dígitos) com valor e prazo do frete. */
+/**
+ * Faixa de CEP (inclusiva, somente dígitos) com valor e prazo do frete.
+ * @deprecated Substituída pela entrega por bairro (IStoreDeliveryArea).
+ */
 export interface IStoreShippingRange {
   // Nome da faixa mostrado ao cliente (ex.: "Capital", "Nordeste").
   label?: string;
