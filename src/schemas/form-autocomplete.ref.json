@@ -197,6 +197,9 @@
     "isMultiple": {
       "type": "boolean"
     },
+    "allowCustomValues": {
+      "type": "boolean"
+    },
     "elementsToClearOnValueChange": {
       "type": "array",
       "items": {
@@ -218,5 +221,13 @@
     "dataType",
     "name",
     "label"
-  ]
+  ],
+  "if": {
+    "properties": { "allowCustomValues": { "const": true } },
+    "required": ["allowCustomValues"]
+  },
+  "then": {
+    "properties": { "isMultiple": { "const": true } },
+    "required": ["isMultiple"]
+  }
 }

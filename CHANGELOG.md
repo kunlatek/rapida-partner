@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.45.0
+
+### ✨ Autocomplete que aceita valores digitados
+
+Mudança aditiva: campo opcional. Sem ele, o contrato existente permanece igual.
+
+- `IFormAutocomplete.allowCustomValues?: boolean`: com `isMultiple`, o texto digitado que não está nas opções vira um valor novo, guardado como está (ex.: um bairro que a base não tem). Sem `isMultiple` o campo é recusado na montagem.
+- A versão entrega a tipagem e a validação. O comportamento na tela vem no gerador.
+
 ## 8.44.0
 
 ### ✨ Entrega por cidade e bairro
