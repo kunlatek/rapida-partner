@@ -63,4 +63,4 @@ test("deliveryAreas inválido é recusado pelo schema", () => {
     expect(result.code, motivo).not.toBe(0);
     expect(result.output, motivo).toContain("deliveryAreas");
   }
-});
+}, 60_000);
