@@ -39,14 +39,14 @@ test("deliveryAreas: duas linhas da mesma cidade e prazo opcional entram no proj
   expect(result.json?.store.defaults.deliveryAreas).toEqual(areas);
 });
 
-test("dados antigos continuam aceitos: deliveryDistricts, frete por CEP e districtDeliveryEnabled", () => {
-  const result = assemble({
-    districtDeliveryEnabled: true,
-    deliveryDistricts: [{ name: "Centro", price: 5 }],
-    originZipCode: "57035000",
-    shippingRanges: [{ zipCodeStart: "57000000", zipCodeEnd: "57099999", price: 10, deliveryDays: 3 }],
-  });
+test("dados antigos continuam aceitos: deliveryDistricts e districtDeliveryEnabled", () => {
+  const result = assemble({ districtDeliveryEnabled: true, deliveryDistricts: [{ name: "Centro", price: 5 }] });
   expect(result.code).toBe(0);
+});
+
+test("o frete por CEP saiu: originZipCode e shippingRanges são recusados", () => {
+  expect(assemble({ originZipCode: "57035000" }).code).not.toBe(0);
+  expect(assemble({ shippingRanges: [{ zipCodeStart: "57000000", zipCodeEnd: "57099999", price: 10, deliveryDays: 3 }] }).code).not.toBe(0);
 });
 
 test("deliveryAreas inválido é recusado pelo schema", () => {
