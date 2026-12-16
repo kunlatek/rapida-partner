@@ -20,6 +20,7 @@ export type TStoreFeature =
   | "returns"
   | "openingHours"
   | "pickup"
+  | "delivery"
   | "districtDelivery"
   | "payOnDelivery"
   | "itemNotes"
