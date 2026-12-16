@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.1.0
+
+### ✨ Liga e desliga da entrega
+
+Mudança aditiva: valor novo em `TStoreFeature`. Sem ele, o contrato existente permanece igual.
+
+- Funcionalidade `"delivery"` em `IProjectStore.features`, com o liga e desliga `deliveryEnabled` em `IStoreSettings` (campo ausente vale ligado). O vendedor escolhe entre oferecer entrega, retirada (`"pickup"`) ou as duas.
+- Com a funcionalidade, `deliveryAreas` passa a ser opcional: sem nenhuma área, a loja entrega em qualquer endereço sem taxa; com áreas, só nos bairros cadastrados.
+- A versão entrega a tipagem e a validação. O comportamento vem no gerador.
+
 ## 9.0.0
 
 ### 🔥 Fim do frete por CEP

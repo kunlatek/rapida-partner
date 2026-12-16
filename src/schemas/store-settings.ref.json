@@ -157,6 +157,7 @@
     "reviewsEnabled": { "type": "boolean" },
     "openingHoursEnabled": { "type": "boolean" },
     "pickupEnabled": { "type": "boolean" },
+    "deliveryEnabled": { "type": "boolean" },
     "districtDeliveryEnabled": { "type": "boolean" },
     "payOnDeliveryEnabled": { "type": "boolean" },
     "itemNotesEnabled": { "type": "boolean" },
