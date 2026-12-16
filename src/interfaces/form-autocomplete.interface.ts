@@ -22,6 +22,8 @@ export interface IFormAutocomplete {
   optionsApi?: IOptionsApi;
   optionsApiWithConditions?: IOptionsApi[];
   isMultiple?: boolean;
+  /** Com `isMultiple`, o texto digitado que não está nas opções vira um valor novo, guardado como está. */
+  allowCustomValues?: boolean;
   businessRules?: IBusinessRule[];
   elementDescription?: string;
   elementsToClearOnValueChange?: string[];
