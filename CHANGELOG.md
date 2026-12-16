@@ -1,5 +1,17 @@
 # Changelog
 
+## 9.0.0
+
+### 🔥 Fim do frete por CEP
+
+Mudança incompatível com a 8.x: a entrega por bairro (`deliveryAreas`) é o único jeito de cobrar entrega.
+
+- Sai a funcionalidade `"shipping"` de `TStoreFeature` e do `IProjectStore.features` (e o padrão do segmento `retail` deixa de listá-la).
+- Saem de `IStoreSettings`: `originZipCode`, `shippingRanges` e o liga e desliga `shippingEnabled`; sai a interface `IStoreShippingRange`. O schema recusa esses campos nos `defaults` da loja.
+- `freeShippingAbove` continua e vale para a entrega por bairro.
+- Como migrar: troque `"shipping"` por `"districtDelivery"` em `store.features` e troque `originZipCode`/`shippingRanges` em `store.defaults` por `deliveryAreas` (cidade, UF, bairros, taxa e prazo). `deliveryDistricts` e `districtDeliveryEnabled` continuam aceitos só para ler dados já salvos.
+- O gerador (rapida-code-generator) deixa de gerar o frete por CEP na mesma entrega.
+
 ## 8.45.0
 
 ### ✨ Autocomplete que aceita valores digitados

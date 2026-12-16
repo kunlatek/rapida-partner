@@ -15,7 +15,6 @@ export type TStoreFeature =
   | "installments"
   | "favorites"
   | "blog"
-  | "shipping" // obsoleta: o frete por CEP dá lugar à entrega por bairro; sai quando as lojas de varejo migrarem
   | "coupons"
   | "reviews"
   | "returns"
@@ -169,16 +168,9 @@ export interface IStoreSettings extends Partial<Record<Exclude<TStoreFeatureTogg
   cashDiscountPercent?: number;
   maxInstallments?: number;
 
-  // Frete grátis a partir de um valor (subtotal dos itens). Vale para a entrega
-  // por bairro (deliveryAreas) e, nas lojas que ainda usam a funcionalidade
-  // "shipping", para o frete por faixa de CEP.
+  // Frete grátis a partir de um valor (subtotal dos itens), para a entrega por
+  // bairro (deliveryAreas).
   freeShippingAbove?: number;
-  // Só têm efeito com a funcionalidade "shipping".
-  // @deprecated O frete por faixa de CEP é substituído pela entrega por bairro
-  // (deliveryAreas). Continuam só para as lojas que ainda não migraram e para
-  // ler dados já salvos; saem quando a última loja migrar.
-  originZipCode?: string;
-  shippingRanges?: IStoreShippingRange[];
 
   // Só tem efeito com a funcionalidade "returns": dias, a partir da entrega,
   // em que o cliente pode pedir devolução ou troca (o CDC exige ao menos 7
@@ -282,20 +274,6 @@ export interface IStoreBenefit {
   icon?: string;
   title: string;
   text?: string;
-}
-
-/**
- * Faixa de CEP (inclusiva, somente dígitos) com valor e prazo do frete.
- * @deprecated Substituída pela entrega por bairro (IStoreDeliveryArea).
- */
-export interface IStoreShippingRange {
-  // Nome da faixa mostrado ao cliente (ex.: "Capital", "Nordeste").
-  label?: string;
-  zipCodeStart: string;
-  zipCodeEnd: string;
-  price: number;
-  // Prazo de entrega em dias úteis.
-  deliveryDays: number;
 }
 
 /**
