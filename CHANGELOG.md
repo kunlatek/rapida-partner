@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.2.0
+
+### ✨ Horário semanal no array
+
+Mudança aditiva: opção nova e opcional em `IFormArray`. Sem ela, o array continua igual.
+
+- `weeklySchedule` (`weekdayFieldName`, `opensAtFieldName`, `closesAtFieldName` e o aviso opcional `emptyNotice`): só de tela, mostra o array como uma semana pronta, com os 7 dias, interruptor aberto/fechado por dia, vários intervalos por dia, copiar horário e resumo.
+- O dado salvo não muda: continua a lista de itens do array, um por intervalo. Dia fechado é nenhum item daquele dia.
+- A versão entrega a tipagem e a validação do schema. A tela vem no gerador.
+
 ## 9.1.0
 
 ### ✨ Liga e desliga da entrega
