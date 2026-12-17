@@ -24,6 +24,27 @@ export interface IFormArray {
   // Só na tela: em cada item, a unidade da quantidade, a conversão (ex.: 0,15 kg = 150 g) e um aviso quando a
   // quantidade parece grande demais. Vale também no array que aparece dentro de outro (showInside).
   quantityHint?: IFormArrayQuantityHint;
+  // Só na tela: mostra o array como uma semana pronta, com os 7 dias, um interruptor aberto/fechado por dia,
+  // vários intervalos por dia, copiar horário para outros dias e um resumo. O dado salvo continua sendo a lista
+  // de itens do array (um por intervalo), então nada muda no banco nem no backend.
+  weeklySchedule?: IFormArrayWeeklySchedule;
+}
+
+/**
+ * Horário semanal: cada item do array é um intervalo aberto num dia. Dia fechado é nenhum item daquele dia.
+ * Sem nenhum item, a regra de quem lê a lista decide (na loja, fica sempre aberta). O valor do dia é um de
+ * "sunday" a "saturday" (TStoreWeekday) e as horas são "HH:MM"; fechar antes de abrir atravessa a meia-noite.
+ */
+export interface IFormArrayWeeklySchedule {
+  // name do campo do dia da semana no item (select ou texto).
+  weekdayFieldName: string;
+  // name do campo "abre às" no item (input TIME).
+  opensAtFieldName: string;
+  // name do campo "fecha às" no item (input TIME).
+  closesAtFieldName: string;
+  // Aviso mostrado quando nenhum dia tem intervalo (ex.: "Sem nenhum dia aberto, a loja fica sempre aberta.").
+  // Sem ele, a tela só diz que nenhum dia está aberto.
+  emptyNotice?: TTranslatable;
 }
 
 /**

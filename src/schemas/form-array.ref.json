@@ -136,6 +136,32 @@
         "quantityFieldName"
       ],
       "additionalProperties": false
+    },
+    "weeklySchedule": {
+      "type": "object",
+      "properties": {
+        "weekdayFieldName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "opensAtFieldName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "closesAtFieldName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "emptyNotice": {
+          "$ref": "translatable.ref.json"
+        }
+      },
+      "required": [
+        "weekdayFieldName",
+        "opensAtFieldName",
+        "closesAtFieldName"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
