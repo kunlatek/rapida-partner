@@ -109,6 +109,100 @@
     },
     "optionsApi": {
       "$ref": "form-autocomplete-options-api.ref.json"
+    },
+    "optionsDependentOn": {
+      "type": "object",
+      "properties": {
+        "dependsOn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "optionsByValue": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "$ref": "translatable.ref.json"
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "isDisabled": {
+                  "type": "boolean"
+                },
+                "isSelected": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            }
+          }
+        },
+        "stringListApi": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "minLength": 1
+            },
+            "paramName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "paramValueFormat": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "isoDate"
+              ]
+            },
+            "excludeCurrentRecordParam": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "endpoint",
+            "paramName"
+          ],
+          "additionalProperties": false
+        },
+        "clearInvalidValue": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "dependsOn"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "optionsByValue"
+          ]
+        },
+        {
+          "required": [
+            "stringListApi"
+          ]
+        }
+      ]
     }
   },
   "required": [
@@ -126,6 +220,11 @@
     {
       "required": [
         "optionsApi"
+      ]
+    },
+    {
+      "required": [
+        "optionsDependentOn"
       ]
     }
   ]
