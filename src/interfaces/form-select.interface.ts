@@ -23,6 +23,8 @@ export interface IFormSelect {
   isMultiple?: boolean;
   options?: ISelectOption[];
   optionsApi?: IOptionsApi;
+  /** Opções que mudam conforme o valor de outro campo do mesmo formulário. Exclui `options` e `optionsApi`. */
+  optionsDependentOn?: ISelectDependentOptions;
   businessRules?: IBusinessRule[];
   elementDescription?: string;
   space?: 1 | 2 | 3 | 4;
@@ -33,4 +35,30 @@ export interface ISelectOption {
   value: string | number | boolean;
   isDisabled?: boolean;
   isSelected?: boolean;
+}
+
+/**
+ * Opções de um `select` derivadas de outro campo do mesmo formulário.
+ * Informe exatamente uma fonte: `optionsByValue` (opções fixas por valor do campo) ou
+ * `stringListApi` (endpoint que devolve uma lista de textos).
+ */
+export interface ISelectDependentOptions {
+  /** `name` do campo do mesmo formulário de que as opções dependem. */
+  dependsOn: string;
+  /** Opções fixas por valor de `dependsOn` (a chave é o valor em texto). Ex.: `{ weekly: [...], monthly: [...] }`. */
+  optionsByValue?: Record<string, ISelectOption[]>;
+  /** Endpoint que devolve uma lista de textos (ex.: horários "HH:MM"); cada texto vira uma opção. */
+  stringListApi?: ISelectStringListApi;
+  /** Esvazia o valor escolhido quando ele deixa de existir nas opções novas. Padrão: `true`. */
+  clearInvalidValue?: boolean;
+}
+
+export interface ISelectStringListApi {
+  endpoint: string;
+  /** Nome do parâmetro de query que leva o valor do campo `dependsOn`. */
+  paramName: string;
+  /** Formato do valor enviado: `isoDate` converte `DD/MM/AAAA` (ou `AAAA-MM-DD`) para `AAAA-MM-DD`. Padrão: `raw`. */
+  paramValueFormat?: "raw" | "isoDate";
+  /** Nome do parâmetro de query que leva o id do registro em edição (para ele não se bloquear); vazio quando é criação. */
+  excludeCurrentRecordParam?: string;
 }

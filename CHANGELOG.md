@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.4.0
+
+### ✨ Opções do select derivadas de outro campo
+
+Mudança aditiva: campo novo e opcional em `IFormSelect`. Sem ele, os contratos e o `rapidaObject.json` continuam idênticos (conferido sobre `movieBackoffice`).
+
+- `IFormSelect.optionsDependentOn` (`dependsOn` + uma fonte): opções que mudam conforme o valor de outro campo do mesmo formulário. A fonte é `optionsByValue` (opções fixas por valor do outro campo, ex.: dias de repasse por ciclo) ou `stringListApi` (endpoint que devolve uma lista de textos, ex.: horários livres de uma data; `paramName`, `paramValueFormat` `raw`/`isoDate` e `excludeCurrentRecordParam` opcionais). `clearInvalidValue` (padrão `true`) esvazia o valor que deixou de existir nas opções novas.
+- O `select` passa a aceitar exatamente uma fonte entre `options`, `optionsApi` e `optionsDependentOn`; o schema recusa nenhuma, duas ou chaves desconhecidas.
+- A versão entrega a tipagem e a validação do schema. A tela vem no gerador. Hoje o gerador também não aplica `optionsApi` em `select` de formulário (só `options` estáticas).
+
 ## 9.3.0
 
 ### ✨ Limites de duração de arquivo e de intervalo numérico
