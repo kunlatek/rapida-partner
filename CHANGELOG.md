@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.3.0
+
+### ✨ Limites de duração de arquivo e de intervalo numérico
+
+Mudança aditiva: campos novos e opcionais. Sem eles, os contratos e o `rapidaObject.json` continuam idênticos (conferido sobre `movieBackoffice`).
+
+- `IFormFile.maxDurationSeconds` (número maior que zero): duração máxima, em segundos, de arquivo de vídeo ou áudio.
+- `IFormNumericInput.min`, `max` e `step` (`step` maior que zero): intervalo e passo do campo numérico.
+- A versão entrega a tipagem e a validação do schema. A aplicação na tela vem no gerador.
+
 ## 9.2.0
 
 ### ✨ Horário semanal no array
