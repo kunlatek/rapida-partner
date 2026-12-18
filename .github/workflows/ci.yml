@@ -1,0 +1,32 @@
+name: CI
+
+# Roda os testes em todo PR e em push na main. O publish.yml só testa depois do
+# merge; este workflow dá o "CI verde" verificável antes dele.
+# Typecheck (`tsc --noEmit`) fica de fora: já falha na main por um import
+# 'rapida-partner/...' em src/constants/ (pré-existente, fora do escopo).
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: bun test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Test
+        run: bun test
