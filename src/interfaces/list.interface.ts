@@ -88,6 +88,8 @@ export interface IList {
           message: TTranslatable;
         };
       };
+      /** Abre, abaixo da lista, um painel de filtros montado a partir da própria linha e baixa o arquivo gerado. Ex.: "Gerar relatório". */
+      paramsPanel?: IListRowParamsPanel;
     };
     businessRules?: IBusinessRule[];
     conditions?: IFormCondition;
@@ -145,4 +147,26 @@ export interface IListKpiCondition {
   field: string; // name de um campo do form do módulo
   op: TListKpiOperator;
   value: string | number | boolean | (string | number)[]; // "$today" e "$tomorrow" viram as datas do dia; com "in", uma lista
+}
+
+/**
+ * Painel de parâmetros de uma ação de linha. Os filtros vêm do dado da linha:
+ * `paramsProperty` aponta uma propriedade da linha com a lista `{ paramLabel, paramProperty, formElement? }`,
+ * em que `formElement` é `"input"` (padrão), `"autocomplete"` ou `"date"` (intervalo De/Até).
+ * Ao confirmar, envia `{ [paramProperty]: valor | { from, to } }` no corpo e baixa o arquivo devolvido.
+ */
+export interface IListRowParamsPanel {
+  /** Propriedade da linha com a lista de parâmetros. */
+  paramsProperty: string;
+  /** Endpoint que gera o arquivo; `{id}` vira o id da linha. */
+  submitEndpoint: string;
+  /** Padrão: `post`. */
+  verb?: "post" | "get";
+  /** Propriedade da linha com o endpoint de busca dos parâmetros `autocomplete`. Sem ela, o parâmetro vira `input`. */
+  autocompleteEndpointProperty?: string;
+  /** Propriedade da linha usada como título do painel e nome do arquivo. */
+  titleProperty?: string;
+  /** Extensão do arquivo baixado, sem ponto. Padrão: `pdf`. */
+  fileExtension?: string;
+  submitLabel?: TTranslatable;
 }
