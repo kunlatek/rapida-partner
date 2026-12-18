@@ -34,6 +34,16 @@
     "thousandSeparator": {
       "type": "boolean"
     },
+    "min": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "step": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
     "isDisabled": {
       "type": "boolean"
     },
