@@ -138,6 +138,28 @@
       },
       "required": ["id", "title", "modal"]
     },
+    "recordAction": {
+      "type": "object",
+      "description": "Com actionType apiRequest: ação sobre o registro aberto. {id} no endpoint e no downloadFileName vira o id do registro.",
+      "properties": {
+        "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+        "endpoint": { "type": "string", "minLength": 1 },
+        "body": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+        },
+        "confirm": { "$ref": "translatable.ref.json" },
+        "response": { "type": "string", "enum": ["message", "download"] },
+        "downloadFileName": { "type": "string", "minLength": 1 },
+        "successMessage": { "$ref": "translatable.ref.json" },
+        "errorMessage": { "$ref": "translatable.ref.json" },
+        "onlyWhenEditing": { "type": "boolean" }
+      },
+      "required": ["method", "endpoint"],
+      "additionalProperties": false,
+      "if": { "properties": { "response": { "const": "download" } }, "required": ["response"] },
+      "else": { "not": { "required": ["downloadFileName"] } }
+    },
     "link": {
       "type": "object",
       "properties": {

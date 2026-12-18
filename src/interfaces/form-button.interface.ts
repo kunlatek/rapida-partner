@@ -51,6 +51,28 @@ export interface IFormButton {
     url: string;
     openInNewTab?: boolean;
   };
+  /** Com `actionType: "apiRequest"`: ação sobre o registro aberto (emitir, cancelar, baixar arquivo). */
+  recordAction?: IFormButtonRecordAction;
   businessRules?: IBusinessRule[];
   elementDescription?: string;
+}
+
+export interface IFormButtonRecordAction {
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  /** Caminho da API; `{id}` vira o id do registro aberto. Ex.: `/fiscal-documents/billing/nfe/invoices/{id}/emit`. */
+  endpoint: string;
+  /** Corpo enviado (valores simples). Sem ele, vai corpo vazio. */
+  body?: Record<string, string | number | boolean | null>;
+  /** Pergunta de confirmação antes de chamar a API; sem ela, chama direto. */
+  confirm?: TTranslatable;
+  /** `message`: mostra o texto devolvido pela API (`message`); `download`: baixa o arquivo devolvido. Padrão: `message`. */
+  response?: "message" | "download";
+  /** Só com `response: "download"`: nome do arquivo; `{id}` vira o id do registro. */
+  downloadFileName?: string;
+  /** Texto de sucesso quando a API não devolve `message`. */
+  successMessage?: TTranslatable;
+  /** Texto de falha quando a API não devolve `message`. */
+  errorMessage?: TTranslatable;
+  /** Mostra o botão só com o registro já salvo (edição). Padrão: `true`. */
+  onlyWhenEditing?: boolean;
 }

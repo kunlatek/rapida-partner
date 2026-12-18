@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.5.0
+
+### ✨ Ação do botão sobre o registro aberto
+
+Mudança aditiva: campo novo e opcional em `IFormButton`. Sem ele, os contratos e o `rapidaObject.json` continuam idênticos (conferido sobre `movieBackoffice`).
+
+- `IFormButton.recordAction` (com `actionType: "apiRequest"`): `method` e `endpoint` (`{id}` vira o id do registro aberto) obrigatórios; `body` com valores simples, `confirm` (pergunta antes de chamar), `response` (`message`, padrão, mostra o texto devolvido; `download` baixa o arquivo, com `downloadFileName`), `successMessage`, `errorMessage` e `onlyWhenEditing` (padrão `true`).
+- O schema recusa método fora da lista, chaves desconhecidas, corpo aninhado e `downloadFileName` sem `response: "download"`.
+- A versão entrega a tipagem e a validação. A tela vem no gerador.
+
 ## 9.4.0
 
 ### ✨ Opções do select derivadas de outro campo
