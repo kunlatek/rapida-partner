@@ -21,6 +21,8 @@ export interface IFormFile {
   isProfilePicture?: boolean;
   // Tamanho máximo de cada arquivo, em bytes (5 MB = 5242880).
   maxSize?: number;
+  // Duração máxima de cada arquivo de vídeo/áudio, em segundos (ex.: 30).
+  maxDurationSeconds?: number;
   isDisabled?: boolean;
   isDisabledOnUpdate?: boolean;
   isHidden?: boolean;

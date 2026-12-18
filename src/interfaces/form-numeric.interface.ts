@@ -13,6 +13,10 @@ export interface IFormNumericInput {
   decimalScale?: number;
   fixedDecimalScale?: boolean;
   thousandSeparator?: boolean;
+  // Limites e passo do valor (equivalentes a min/max/step do input numérico).
+  min?: number;
+  max?: number;
+  step?: number;
   isDisabled?: boolean;
   isDisabledOnUpdate?: boolean;
   isHidden?: boolean;

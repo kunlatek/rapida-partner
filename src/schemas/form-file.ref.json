@@ -41,6 +41,10 @@
     "maxSize": {
       "type": "number"
     },
+    "maxDurationSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
     "isDisabled": {
       "type": "boolean"
     },
