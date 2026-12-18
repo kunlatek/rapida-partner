@@ -23,4 +23,23 @@ export interface IFormDatePicker {
   // semana, este mês, mês passado). Busca os registros com a data dentro do período.
   // Em formulários é ignorado.
   range?: boolean;
+  /** Só em formulários: sugere, como atalhos, as datas livres devolvidas por um endpoint. */
+  availableDatesApi?: IDatePickerAvailableDatesApi;
+}
+
+export interface IDatePickerAvailableDatesApi {
+  /** Endpoint que devolve uma lista de datas `AAAA-MM-DD`. */
+  endpoint: string;
+  /** Parâmetro de query que leva a data inicial da janela (hoje). Padrão: `from`. */
+  fromParamName?: string;
+  /** Parâmetro de query que leva o tamanho da janela, em dias. Padrão: `days`. */
+  daysParamName?: string;
+  /** Tamanho da janela, em dias. Padrão: 60. */
+  windowDays?: number;
+  /** Parâmetro de query que leva o id do registro em edição (para ele não se bloquear). */
+  excludeCurrentRecordParam?: string;
+  /** Quantas datas aparecem como atalho. Padrão: 14. */
+  maxSuggestions?: number;
+  /** Recusa, no formulário, data fora da lista devolvida. Padrão: `false`. */
+  restrictToAvailable?: boolean;
 }

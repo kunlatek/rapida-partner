@@ -1,5 +1,14 @@
 # Changelog
 
+## 9.7.0
+
+### ✨ Datas livres sugeridas no datepicker
+
+Mudança aditiva: campo novo e opcional em `IFormDatePicker`. Sem ele, os contratos e o `rapidaObject.json` continuam idênticos (conferido sobre `movieBackoffice`).
+
+- `availableDatesApi` (só em formulários; `endpoint` obrigatório): sugere como atalhos as datas livres que o endpoint devolve (lista `AAAA-MM-DD`). Opcionais: `fromParamName` (padrão `from`), `daysParamName` (padrão `days`), `windowDays` (padrão 60), `excludeCurrentRecordParam` (id do registro em edição), `maxSuggestions` (padrão 14) e `restrictToAvailable` (recusa data fora da lista; padrão `false`).
+- A versão entrega a tipagem e a validação. A tela vem no gerador.
+
 ## 9.6.0
 
 ### ✨ Painel de parâmetros na ação de linha da lista
