@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.6.0
+
+### ✨ Painel de parâmetros na ação de linha da lista
+
+Mudança aditiva: campo novo e opcional em `IList.callsToActionMenu[].action`. Sem ele, os contratos e o `rapidaObject.json` continuam idênticos (conferido sobre `movieBackoffice`).
+
+- `action.paramsPanel` (`paramsProperty` e `submitEndpoint` obrigatórios): abre abaixo da lista um painel de filtros montado a partir da linha (cada parâmetro da linha traz `paramLabel`, `paramProperty` e `formElement` `input`, `autocomplete` ou `date`) e baixa o arquivo devolvido. Opcionais: `verb` (`post` padrão ou `get`), `autocompleteEndpointProperty`, `titleProperty`, `fileExtension` (padrão `pdf`) e `submitLabel`. `{id}` no endpoint vira o id da linha.
+- Correção do schema: `action.request.verb` aceita `hardDelete`, que a interface já declarava e o schema recusava.
+- A versão entrega a tipagem e a validação. A tela vem no gerador.
+
 ## 9.5.0
 
 ### ✨ Ação do botão sobre o registro aberto

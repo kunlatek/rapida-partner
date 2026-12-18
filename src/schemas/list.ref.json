@@ -235,7 +235,7 @@
                   },
                   "verb": {
                     "type": "string",
-                    "enum": ["get", "post", "put", "softDelete"]
+                    "enum": ["get", "post", "put", "softDelete", "hardDelete"]
                   },
                   "dialog": {
                     "type": "object",
@@ -251,6 +251,21 @@
                   }
                 },
                 "required": ["endpoint", "verb"]
+              },
+              "paramsPanel": {
+                "type": "object",
+                "description": "Painel de filtros montado a partir da linha; baixa o arquivo gerado. {id} no submitEndpoint vira o id da linha.",
+                "properties": {
+                  "paramsProperty": { "type": "string", "minLength": 1 },
+                  "submitEndpoint": { "type": "string", "minLength": 1 },
+                  "verb": { "type": "string", "enum": ["post", "get"] },
+                  "autocompleteEndpointProperty": { "type": "string", "minLength": 1 },
+                  "titleProperty": { "type": "string", "minLength": 1 },
+                  "fileExtension": { "type": "string", "pattern": "^[a-z0-9]{1,8}$" },
+                  "submitLabel": { "$ref": "translatable.ref.json" }
+                },
+                "required": ["paramsProperty", "submitEndpoint"],
+                "additionalProperties": false
               }
             }
           },
