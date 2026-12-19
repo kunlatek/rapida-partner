@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.8.0
+
+### ✨ `dataType: "markdown"` em campos de texto
+
+Mudança aditiva: valor novo em `EDataType`. Sem ele, os contratos e o `rapidaObject.json` continuam idênticos (conferido sobre `movieBackoffice`).
+
+- `EDataType.MARKDOWN` (`"markdown"`): campo `input` cujo valor armazenado é markdown puro, ao contrário de `wysiwyg`, que guarda HTML. Não exige `storageConfig`.
+- Aceito em `types-datatype.ref.json` e em `form-contract-request.ref.json`.
+- A versão entrega a tipagem e a validação. O editor com preview e o suporte em list/detail vêm no gerador.
+
 ## 9.7.0
 
 ### ✨ Datas livres sugeridas no datepicker
