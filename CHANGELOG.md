@@ -1,5 +1,16 @@
 # Changelog
 
+## 9.8.0
+
+### ✨ Traduções por idioma no código complementar
+
+Mudança aditiva: campo novo e opcional em `frontendComplementaryCode` (regra e subregra de `businessRules`). Sem ele, os contratos e o `rapidaObject.json` continuam idênticos (conferido sobre `movieBackoffice`).
+
+- `translations`: `{ "pt-BR"?, "en-US"?, "es-ES"? }`, cada idioma um mapa de chave com pontos (ex.: `"billing.emit.sending"`) para texto. O gerador mescla em `assets/i18n/<idioma>.json` do frontend gerado.
+- Conflito de chave: mesma chave em duas regras só com o mesmo valor; valor diferente (ou diferente do que o template já gera) falha a geração. A regra está documentada em `IComplementaryFile`.
+- O schema recusa idioma fora da lista, valor que não seja texto e chave mal formada.
+- A versão entrega a tipagem e a validação. A mescla vem no gerador (Fase 0b, rapida-code-generator#281).
+
 ## 9.7.0
 
 ### ✨ Datas livres sugeridas no datepicker
