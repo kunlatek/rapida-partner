@@ -189,6 +189,40 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "translations": {
+                "type": "object",
+                "description": "Traduções por idioma que o código complementar de frontend precisa (pt-BR, en-US, es-ES). Cada chave é um caminho com pontos (ex.: \"billing.emit.sending\") e o gerador a mescla em assets/i18n/<idioma>.json do frontend gerado. Chave igual em dois lugares só é aceita com o mesmo valor; com valor diferente a geração falha.",
+                "properties": {
+                  "pt-BR": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "propertyNames": {
+                      "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$"
+                    }
+                  },
+                  "en-US": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "propertyNames": {
+                      "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$"
+                    }
+                  },
+                  "es-ES": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "propertyNames": {
+                      "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$"
+                    }
+                  }
+                },
+                "additionalProperties": false
               }
             },
             "required": [
@@ -386,6 +420,40 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "translations": {
+                          "type": "object",
+                          "description": "Traduções por idioma que o código complementar de frontend precisa (pt-BR, en-US, es-ES). Cada chave é um caminho com pontos (ex.: \"billing.emit.sending\") e o gerador a mescla em assets/i18n/<idioma>.json do frontend gerado. Chave igual em dois lugares só é aceita com o mesmo valor; com valor diferente a geração falha.",
+                          "properties": {
+                            "pt-BR": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              },
+                              "propertyNames": {
+                                "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$"
+                              }
+                            },
+                            "en-US": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              },
+                              "propertyNames": {
+                                "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$"
+                              }
+                            },
+                            "es-ES": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              },
+                              "propertyNames": {
+                                "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$"
+                              }
+                            }
+                          },
+                          "additionalProperties": false
                         }
                       },
                       "required": [

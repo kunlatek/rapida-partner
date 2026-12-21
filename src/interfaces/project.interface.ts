@@ -189,11 +189,22 @@ interface IBusinessPLan {
  * fixtures), quando o `framework` bate com o ativo. `path` é relativo à raiz do projeto gerado, sem
  * `..` e sem caminho absoluto; a geração falha se o arquivo já existir (gerado pelo template ou por
  * outra regra), para nunca sobrescrever código gerado em silêncio.
+ *
+ * `translations` (só `frontendComplementaryCode`): textos que o código complementar usa, por idioma
+ * (pt-BR, en-US, es-ES). Cada chave é um caminho com pontos (ex.: `"billing.emit.sending"`) e o gerador a
+ * mescla em `assets/i18n/<idioma>.json` do frontend gerado, criando os objetos intermediários. Idioma
+ * omitido não recebe a chave. A mesma chave declarada em duas regras só é aceita com o mesmo valor; com valor
+ * diferente (ou diferente de uma chave que o template já gera) a geração falha, para nunca sobrescrever
+ * texto em silêncio. Só vale quando o `framework` bate com o ativo na geração.
  */
 export interface IComplementaryFile {
   path: string;
   content: string;
 }
+
+export type IComplementaryTranslations = Partial<
+  Record<TLanguage, Record<string, string>>
+>;
 
 export interface IBusinessRule {
   rule: {
@@ -231,6 +242,7 @@ export interface IBusinessRule {
         dependencies?: Record<string, string>;
         devDependencies?: Record<string, string>;
         files?: IComplementaryFile[];
+        translations?: IComplementaryTranslations;
       };
     }[];
     implementation?: {
@@ -264,6 +276,7 @@ export interface IBusinessRule {
       dependencies?: Record<string, string>;
       devDependencies?: Record<string, string>;
       files?: IComplementaryFile[];
+      translations?: IComplementaryTranslations;
     };
   };
 }
