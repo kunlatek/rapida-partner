@@ -10,7 +10,7 @@
       "type": "string"
     },
     "description": {
-      "type": "string"
+      "$ref": "translatable.ref.json"
     },
     "skeleton": {
       "type": "string",
