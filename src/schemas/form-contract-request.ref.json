@@ -16,6 +16,7 @@
         "date",
         "time",
         "wysiwyg",
+        "markdown",
         "file",
         "char",
         "nchar",

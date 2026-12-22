@@ -9,6 +9,10 @@ export enum EDataType {
   COLOR = "color",
   DATE = "date",
   WYSIWYG = "wysiwyg",
+  // Texto em markdown puro: o valor armazenado é a string markdown (não HTML,
+  // ao contrário de WYSIWYG). Editor com preview no form; não exige
+  // storageConfig.
+  MARKDOWN = "markdown",
   TIME = "time",
   FILE = "file",
   ARRAY = "array",
