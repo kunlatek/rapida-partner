@@ -38,7 +38,9 @@ import type { IRecordScope } from "./record-scope.interface";
 export interface IProject {
   id: string;
   title: string;
-  description: string;
+  // Resumo da aplicação (página de login). String simples vale como texto em
+  // defaultLanguage; o mapa por idioma permite traduzi-lo. title segue string (marca).
+  description: TTranslatable;
   // O N2 acessa a monetização sem habilitar cadastro ou alterar convites.
   monetization?: TMonetization & { administration: { callerId: string } };
   saasAdministration?: ISaasAdministration;
@@ -62,7 +64,7 @@ export interface IProject {
     | "socialNetwork"
     | "service"
     | "aiAgent";
-  // Idiomas em que os textos TTranslatable (label, placeholder, tooltip, title)
+  // Idiomas em que os textos TTranslatable (label, placeholder, tooltip, title, description)
   // são declarados. Sem languages, o projeto é monolíngue em defaultLanguage.
   languages?: TLanguage[];
   defaultLanguage?: TLanguage;

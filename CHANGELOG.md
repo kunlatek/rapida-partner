@@ -1,5 +1,14 @@
 # Changelog
 
+## 9.10.0
+
+### ✨ `IProject.description` aceita texto por idioma
+
+Mudança aditiva: `description` passa de `string` a `TTranslatable` (`string | Partial<Record<TLanguage, string>>`). String simples continua valendo como texto em `defaultLanguage`, então projetos existentes compilam e geram o mesmo `rapidaObject.json`. `title` segue `string` (nome da marca).
+
+- `project.schema.json` referencia `translatable.ref.json` em `description`; o mapa por idioma segue intacto no `rapidaObject.json`.
+- A versão entrega a tipagem e a validação. O uso no login vem no gerador (rapida-code-generator#297).
+
 ## 9.9.0
 
 ### ✨ `dataType: "markdown"` em campos de texto
