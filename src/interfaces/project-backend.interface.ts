@@ -5,6 +5,7 @@ import type { IReferralSourceIntegration } from "./referral-source.interface";
 import type { IScheduledJob } from "./scheduled-job.interface";
 import type { IFood99Credentials, IIfoodCredentials } from "./sales-channel.interface";
 import type { IAsaasCredentials } from "./workspace-signup.interface";
+import type { TTranslatable } from "./translatable.interface";
 
 interface IDatabase {
   provider:
@@ -59,6 +60,14 @@ interface IEmail {
   smtpFrom?: string;
 }
 
+export interface IStoreDirectory {
+  // Título e texto de apresentação da página principal (padrão: o título do projeto, sem descrição).
+  title?: TTranslatable;
+  description?: TTranslatable;
+  // Mostra a busca por categoria de produto (padrão true).
+  categorySearch?: boolean;
+}
+
 interface IMarketplace {
   paymentGateways: IPaymentGateway[];
   productsAutocomplete: IFormAutocomplete;
@@ -89,6 +98,10 @@ interface IMarketplace {
   // A loja que já existia antes das várias lojas: quem entra por um endereço antigo
   // (sem /loja/nome) é levado para ela.
   defaultStoreSlug?: string;
+  // Página principal da plataforma, na raiz do site da loja: lista as lojas e permite buscar por categoria
+  // de produto antes de entrar numa. Só vale com multiStore e sem defaultStoreSlug; sem ela, a raiz mostra
+  // "Loja não encontrada". As categorias vêm de flows.workspaceSignup.publicDirectory (IPublicStoreDirectory).
+  directory?: IStoreDirectory;
   // Identidade da loja como chamador confiável do vendedor (RFC 7523). O
   // vendedor declara a mesma loja em IBackend.trustedCallers.
   sellerServiceAuth?: ISellerServiceAuth;

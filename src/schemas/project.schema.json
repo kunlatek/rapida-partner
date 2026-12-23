@@ -175,7 +175,22 @@
               },
               "additionalProperties": false
             },
-            "publicDirectory": { "type": "boolean" },
+            "publicDirectory": {
+              "oneOf": [
+                { "type": "boolean" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "categoriesEndpoint": { "type": "string", "minLength": 1 },
+                    "productsEndpoint": { "type": "string", "minLength": 1 },
+                    "productCategoryField": { "type": "string", "minLength": 1 },
+                    "sellingSettingsEndpoint": { "type": "string", "minLength": 1 }
+                  },
+                  "required": ["categoriesEndpoint", "productsEndpoint", "productCategoryField"],
+                  "additionalProperties": false
+                }
+              ]
+            },
             "selfService": {
               "type": "object",
               "properties": {
