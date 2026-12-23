@@ -1,5 +1,17 @@
 # Changelog
 
+## 9.11.0
+
+### ✨ Portal de lojas com busca por categoria de produto
+
+Mudança aditiva (Fase 1 de rapida-code-generator#320). `publicDirectory: true` continua com o mesmo significado, e sem os campos novos o `rapidaObject.json` não muda.
+
+- `IMarketplace.directory` (`IStoreDirectory`): página principal da plataforma na raiz da loja, com título e descrição traduzíveis e `categorySearch`. Só vale com `multiStore` e sem `defaultStoreSlug`.
+- `IWorkspaceSignup.publicDirectory` aceita `boolean | IPublicStoreDirectory`: `categoriesEndpoint`, `productsEndpoint`, `productCategoryField` e, opcional, `sellingSettingsEndpoint`.
+- `backend.ref.json` e `project.schema.json` aceitam as novas formas.
+- `index.ts` recusa `directory` sem `multiStore`, `directory` com `defaultStoreSlug` e endpoints de `publicDirectory` que não existem em nenhum formulário do projeto.
+- A versão entrega a tipagem e a validação. A lista, a busca e a página principal vêm no gerador (rapida-code-generator#321).
+
 ## 9.10.0
 
 ### ✨ `IProject.description` aceita texto por idioma

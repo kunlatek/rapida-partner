@@ -73,6 +73,14 @@ describe("flows.workspaceSignup no schema", () => {
     expect(validate({ ...VALID, publicDirectory: "yes" })).toBe(false);
   });
 
+  test("publicDirectory aceita a busca por categoria de produto", () => {
+    const directory = { categoriesEndpoint: "product-categories", productsEndpoint: "products", productCategoryField: "categoryId" };
+    expect(validate({ ...VALID, publicDirectory: directory })).toBe(true);
+    expect(validate({ ...VALID, publicDirectory: { ...directory, sellingSettingsEndpoint: "product-selling-settings" } })).toBe(true);
+    expect(validate({ ...VALID, publicDirectory: { categoriesEndpoint: "product-categories" } })).toBe(false);
+    expect(validate({ ...VALID, publicDirectory: { ...directory, extra: 1 } })).toBe(false);
+  });
+
   test("selfService é opcional, aceita cada variação e não preenche os padrões", () => {
     for (const selfService of [
       {},

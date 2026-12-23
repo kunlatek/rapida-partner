@@ -170,6 +170,15 @@
         "tableOrdering": { "type": "boolean" },
         "menuTranslations": { "type": "boolean" },
         "defaultStoreSlug": { "type": "string", "pattern": "^[a-z0-9-]{1,80}$" },
+        "directory": {
+          "type": "object",
+          "properties": {
+            "title": { "$ref": "translatable.ref.json" },
+            "description": { "$ref": "translatable.ref.json" },
+            "categorySearch": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
         "sellerServiceAuth": {
           "type": "object",
           "properties": {

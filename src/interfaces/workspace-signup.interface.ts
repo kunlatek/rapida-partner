@@ -87,6 +87,21 @@ export interface IWorkspaceSelfService {
   enforceLimits?: boolean;
 }
 
+/**
+ * Categorias de produto pesquisáveis na lista pública de lojas. Os endereços são entidades (formulários) do
+ * próprio projeto, a mesma em que cada loja cadastra seu cardápio.
+ */
+export interface IPublicStoreDirectory {
+  // Endereço das categorias de produto (ex.: "product-categories").
+  categoriesEndpoint: string;
+  // Endereço dos produtos (ex.: "products") e o campo do produto que guarda a categoria (ex.: "categoryId").
+  productsEndpoint: string;
+  productCategoryField: string;
+  // Endereço das configurações de venda (ex.: "product-selling-settings"). Com ele, só conta o produto à venda,
+  // e categorias só de insumos não aparecem na busca.
+  sellingSettingsEndpoint?: string;
+}
+
 export interface IWorkspaceSignup {
   // Dias de teste, contados do cadastro (padrão 7).
   trialDays?: number;
@@ -103,7 +118,8 @@ export interface IWorkspaceSignup {
   companyRegistry?: TCompanyRegistryProvider;
   page?: IWorkspaceSignupPage;
   // Publica, sem login, a lista das lojas aprovadas (nome, logo, cor e endereço) para o site do produto (padrão false).
-  publicDirectory?: boolean;
+  // true mantém só a lista; o objeto (IPublicStoreDirectory) acrescenta a busca por categoria de produto.
+  publicDirectory?: boolean | IPublicStoreDirectory;
   // Gera a tela "Minha assinatura" (padrão indefinido: sem a chave, o código gerado não muda).
   selfService?: IWorkspaceSelfService;
 }
