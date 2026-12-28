@@ -105,7 +105,6 @@ export interface IStoreDeliveryArea {
   deliveryTime?: string;
 }
 
-/** Catálogo em grade de cartões ou em lista (foto pequena ao lado do nome). */
 /** Ponto da loja no mapa, marcado pela loja. É de onde parte o raio de busca de entregadores. */
 export interface IStoreLocation {
   latitude: number;
@@ -123,6 +122,7 @@ export interface IStoreCourierSearch {
   acceptTimeoutMinutes?: number;
 }
 
+/** Catálogo em grade de cartões ou em lista (foto pequena ao lado do nome). */
 export type TStoreCatalogLayout = "grid" | "list";
 
 /**

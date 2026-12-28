@@ -4,15 +4,18 @@ import project from "./project.schema.json";
 import settings from "./store-settings.ref.json";
 import projectStore from "./project-store.ref.json";
 
+type TProjectSchema = { properties: { skeleton: { enum: string[] }; courier: object } };
+const projectSchema = project as unknown as TProjectSchema;
+
 const ajv = new Ajv({ strict: false });
-const validateCourier = ajv.compile((project as any).properties.courier);
+const validateCourier = ajv.compile(projectSchema.properties.courier);
 const validateSettings = new Ajv({ strict: false }).compile(settings as never);
 
 const COURIER = { storeBaseUrl: "https://api.example.org/api/v1", webPush: { subject: "mailto:ops@example.org", publicKey: "pub", privateKey: "priv" } };
 
 describe("skeleton courier", () => {
   test("o skeleton courier está no enum e o IProject.courier exige loja e Web Push", () => {
-    expect((project as any).properties.skeleton.enum).toContain("courier");
+    expect(projectSchema.properties.skeleton.enum).toContain("courier");
     expect(validateCourier(COURIER)).toBe(true);
     expect(validateCourier({ storeBaseUrl: COURIER.storeBaseUrl })).toBe(false);
     expect(validateCourier({ ...COURIER, webPush: { subject: "x", publicKey: "p" } })).toBe(false);
