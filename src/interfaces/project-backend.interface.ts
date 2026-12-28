@@ -102,6 +102,11 @@ interface IMarketplace {
   // de produto antes de entrar numa. Só vale com multiStore e sem defaultStoreSlug; sem ela, a raiz mostra
   // "Loja não encontrada". As categorias vêm de flows.workspaceSignup.publicDirectory (IPublicStoreDirectory).
   directory?: IStoreDirectory;
+  // Pagamento antecipado com divisão por loja. Exige multiStore, IBackend.asaas (a cobrança é criada na conta da
+  // plataforma) e paymentGateways com "asaas", sem "mercadoPago", que usa um único token e não divide. A subconta de
+  // cada loja é criada no cadastro de empresas, que fica no projeto do backoffice (flows.workspaceSignup.storePaymentAccount).
+  // Sem este campo, o pagamento segue como hoje.
+  paymentSplit?: IMarketplacePaymentSplit;
   // Identidade da loja como chamador confiável do vendedor (RFC 7523). O
   // vendedor declara a mesma loja em IBackend.trustedCallers.
   sellerServiceAuth?: ISellerServiceAuth;
@@ -198,7 +203,21 @@ interface IService {
 }
 
 export interface IPaymentGateway {
-  provider: "mercadoPago" | "pagSeguro" | "unionPay";
+  provider: "mercadoPago" | "pagSeguro" | "unionPay" | "asaas";
+}
+
+/**
+ * Pagamento antecipado com divisão entre as lojas de um marketplace (várias lojas). Cada loja recebe a sua parte
+ * na subconta criada no cadastro da empresa (IWorkspaceSignup.storePaymentAccount, no projeto do backoffice). A plataforma não cobra
+ * comissão por pedido: ela vive da assinatura.
+ */
+export interface IMarketplacePaymentSplit {
+  // Gateway que divide o pagamento. Hoje só "asaas"; as credenciais vão em IBackend.asaas.
+  provider: "asaas";
+  // Quem paga a taxa do gateway (Pix e cartão). Hoje só "store": a taxa sai da parte da loja.
+  feePayer: "store";
+  // Estorno de pedido já pago: a loja decide e só pode estornar até o início do preparo (antes de "preparing").
+  refund: { decidedBy: "store"; until: "preparing" };
 }
 
 export interface IBackend {

@@ -6,6 +6,7 @@ import { checkListReferences } from "./src/utils/list-references";
 import { checkFormReferences } from "./src/utils/form-references";
 import { checkStoreReferences } from "./src/utils/store-references";
 import { assertStoreDirectory } from "./src/utils/store-directory-references";
+import { assertStorePaymentSplit } from "./src/utils/store-payment-split-references";
 import { assertCourierProject } from "./src/utils/courier-references";
 import { assertTableOrdering } from "./src/utils/table-ordering-references";
 import { assertWorkspaceAdministrator } from "./src/utils/workspace-signup-references";
@@ -78,6 +79,7 @@ async function main() {
     assertWorkspaceAdministrator(project.saasAdministration?.portfolio?.callerId, project.backend, "saasAdministration.portfolio.callerId");
     assertTableOrdering(project);
     assertStoreDirectory(project);
+    assertStorePaymentSplit(project);
     assertCourierProject(project);
 
     // Generate JSON from project

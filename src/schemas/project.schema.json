@@ -207,6 +207,14 @@
                 "enforceLimits": { "type": "boolean" }
               },
               "additionalProperties": false
+            },
+            "storePaymentAccount": {
+              "type": "object",
+              "properties": {
+                "provider": { "type": "string", "enum": ["asaas"] }
+              },
+              "required": ["provider"],
+              "additionalProperties": false
             }
           },
           "required": ["plan", "billing", "storeActivation"],
