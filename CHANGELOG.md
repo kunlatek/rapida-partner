@@ -1,5 +1,18 @@
 # Changelog
 
+## 9.13.0
+
+### ✨ Entregador: skeleton, localização e raio da loja e código de entrega
+
+Mudança aditiva (Fase 3 de rapida-code-generator#320). Sem os campos novos, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`). Decisões de produto de 28/12/2026: o app é um IProject próprio, o cadastro é só por convite da loja (o mesmo entregador pode ter várias lojas), o alerta é por Web Push, o raio parte das coordenadas da loja, sem aceite a loja é avisada e o código de entrega tem 4 dígitos.
+
+- `IProject.skeleton` aceita `"courier"` e `IProject.courier` (`IProjectCourier`): `storeBaseUrl` (API do backoffice das lojas) e `webPush` (`IWebPushCredentials`, chaves VAPID, de `constants/secrets`).
+- `TStoreFeature` ganha `"courierDelivery"`, com o liga e desliga `courierDeliveryEnabled` em `IStoreSettings`.
+- `IStoreSettings.location` (`IStoreLocation`: latitude e longitude marcadas no mapa) e `courierSearch` (`IStoreCourierSearch`: `radiusKm` e `acceptTimeoutMinutes`, padrão 10).
+- `IStoreOrder` ganha o andamento do entregador (`courierStatus`: `searching`, `unassigned`, `accepted`, `pickedUp`, `delivered`) e `courierId`, `courierName`, `courierDispatchedAt`, `courierAcceptedAt`, `courierPickedUpAt`, `deliveryCode`, `deliveryConfirmedAt` e `deliveryReleasedBy` (quem liberou a entrega sem o código). `TStoreOrderFulfillmentStatus` não muda: o andamento do pedido segue `received → preparing → shipped → delivered → cancelled`.
+- `index.ts` recusa `skeleton: "courier"` sem `courier`, `courier` fora desse skeleton e `store` no skeleton `courier`.
+- A versão entrega a tipagem e a validação. A loja, o convite e o despacho vêm no gerador (rapida-code-generator#373), o app do entregador em rapida-code-generator#374 e o projeto em rapida-projects#309.
+
 ## 9.11.0
 
 ### ✨ Portal de lojas com busca por categoria de produto

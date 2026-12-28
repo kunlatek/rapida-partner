@@ -12,6 +12,13 @@ export type TStoreOrderFulfillmentStatus = "received" | "preparing" | "shipped" 
 /** Quem leva o pedido de app de entrega: o entregador do app ("platform") ou o da loja ("store"). */
 export type TStoreOrderCourier = "platform" | "store";
 
+/**
+ * Andamento da entrega por entregador da loja (funcionalidade "courierDelivery"), à parte do andamento do pedido
+ * (TStoreOrderFulfillmentStatus), que não muda. "searching": despachado e esperando aceite; "unassigned": ninguém
+ * aceitou no prazo e a loja foi avisada; "accepted", "pickedUp" e "delivered": os passos do entregador.
+ */
+export type TStoreOrderCourierStatus = "searching" | "unassigned" | "accepted" | "pickedUp" | "delivered";
+
 /** Pedido do cliente feito no app de entrega, esperando a loja aprovar ou recusar. */
 export interface IStoreOrderExternalRequest {
   kind: "cancel" | "refund";
@@ -241,6 +248,18 @@ export interface IStoreOrder {
   externalOrderIndex?: number;
   pickupCode?: string;
   courier?: TStoreOrderCourier;
+  // Entrega por entregador da loja (funcionalidade "courierDelivery"). courierId é o entregador que aceitou;
+  // deliveryCode é o código de 4 dígitos que só o cliente vê e o entregador digita ao entregar. Sem o código, a
+  // loja confirma a entrega e deliveryReleasedBy guarda quem liberou.
+  courierStatus?: TStoreOrderCourierStatus;
+  courierId?: string;
+  courierName?: string;
+  courierDispatchedAt?: string;
+  courierAcceptedAt?: string;
+  courierPickedUpAt?: string;
+  deliveryCode?: string;
+  deliveryConfirmedAt?: string;
+  deliveryReleasedBy?: string;
   // Quando o pedido foi aceito no app (sozinho ou pelo atendente); vazio = esperando aceite.
   externalAcceptedAt?: string;
   // Pedido do cliente no app ainda sem resposta da loja (cancelamento ou reembolso).

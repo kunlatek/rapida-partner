@@ -65,6 +65,24 @@
     },
     "timeZone": { "type": "string" },
     "pickupAddress": { "type": "string" },
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 }
+      },
+      "required": ["latitude", "longitude"],
+      "additionalProperties": false
+    },
+    "courierSearch": {
+      "type": "object",
+      "properties": {
+        "radiusKm": { "type": "number", "exclusiveMinimum": 0 },
+        "acceptTimeoutMinutes": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "required": ["radiusKm"],
+      "additionalProperties": false
+    },
     "deliveryAreas": {
       "type": "array",
       "items": {
@@ -171,6 +189,7 @@
     "collectionsEnabled": { "type": "boolean" },
     "crossSellEnabled": { "type": "boolean" },
     "loyaltyEnabled": { "type": "boolean" },
+    "courierDeliveryEnabled": { "type": "boolean" },
     "returnsEnabled": { "type": "boolean" }
   },
   "additionalProperties": false
