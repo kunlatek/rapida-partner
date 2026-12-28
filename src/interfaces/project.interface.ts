@@ -32,6 +32,7 @@ import type { IStyle } from "./project-style.interface";
 import type { TTranslatable } from "./translatable.interface";
 import type { IProjectStore, TStoreSegment } from "./store-settings.interface";
 import type { IReferralCuration } from "./referral-curation.interface";
+import type { IProjectCourier } from "./project-courier.interface";
 import type { ISalesChannels } from "./sales-channel.interface";
 import type { IRecordScope } from "./record-scope.interface";
 
@@ -53,6 +54,9 @@ export interface IProject {
   // "referralCommerce": vitrine sem venda própria; cada produto leva por link de
   // afiliado para o anúncio na fonte de origem (IBackend.referralSources), com
   // a curadoria de IProject.referralCuration. Requer suporte no gerador.
+  // "courier": app do entregador (PWA) de um marketplace de entrega. Entra por convite da
+  // loja, recebe alerta de pedido por Web Push, aceita, retira e entrega com o código do
+  // pedido. Exige IProject.courier e não usa IProject.store.
   // "aiAgent": sinônimo de "backoffice" (mesmo painel). O agente de IA não
   // depende do skeleton: é gerado sempre que aiAgentConfig existe.
   skeleton:
@@ -63,7 +67,8 @@ export interface IProject {
     | "landingPage"
     | "socialNetwork"
     | "service"
-    | "aiAgent";
+    | "aiAgent"
+    | "courier";
   // Idiomas em que os textos TTranslatable (label, placeholder, tooltip, title, description)
   // são declarados. Sem languages, o projeto é monolíngue em defaultLanguage.
   languages?: TLanguage[];
@@ -148,6 +153,8 @@ export interface IProject {
   store?: IProjectStore;
   // Só para skeleton "referralCommerce": filtros e desempate dos produtos exibidos.
   referralCuration?: IReferralCuration;
+  // Só para skeleton "courier": a que backoffice de lojas o app se liga e o Web Push.
+  courier?: IProjectCourier;
 }
 
 export interface IFrontend {

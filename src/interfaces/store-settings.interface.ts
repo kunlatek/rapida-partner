@@ -33,7 +33,8 @@ export type TStoreFeature =
   | "couponShowcase"
   | "collections"
   | "crossSell"
-  | "loyalty";
+  | "loyalty"
+  | "courierDelivery";
 
 export type TStoreFeatureToggle = `${TStoreFeature}Enabled`;
 
@@ -105,6 +106,23 @@ export interface IStoreDeliveryArea {
 }
 
 /** Catálogo em grade de cartões ou em lista (foto pequena ao lado do nome). */
+/** Ponto da loja no mapa, marcado pela loja. É de onde parte o raio de busca de entregadores. */
+export interface IStoreLocation {
+  latitude: number;
+  longitude: number;
+}
+
+/**
+ * Busca de entregador pela loja (funcionalidade "courierDelivery"). O pedido de entrega é despachado, quando a loja
+ * inicia o preparo, aos entregadores convidados por ela cuja posição atual está dentro do raio.
+ */
+export interface IStoreCourierSearch {
+  // Raio, em quilômetros, das coordenadas da loja até a posição atual do entregador.
+  radiusKm: number;
+  // Minutos sem aceite até a loja ser avisada (padrão 10). A loja decide então ampliar o raio ou fazer a entrega própria.
+  acceptTimeoutMinutes?: number;
+}
+
 export type TStoreCatalogLayout = "grid" | "list";
 
 /**
@@ -194,6 +212,9 @@ export interface IStoreSettings extends Partial<Record<Exclude<TStoreFeatureTogg
   // Só tem efeito com a funcionalidade "pickup": endereço de retirada mostrado
   // ao cliente; vazio usa address.
   pickupAddress?: string;
+  // Só tem efeito com a funcionalidade "courierDelivery": o ponto da loja no mapa e a busca de entregador.
+  location?: IStoreLocation;
+  courierSearch?: IStoreCourierSearch;
   // Só tem efeito com a funcionalidade "districtDelivery": cidades atendidas,
   // com os bairros, a taxa e o prazo de cada linha. A entrega é conferida por
   // cidade e bairro (a cidade vem do CEP do endereço); fora da lista não é
