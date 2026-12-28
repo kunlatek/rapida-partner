@@ -1,5 +1,18 @@
 # Changelog
 
+## 9.12.0
+
+### ✨ Pagamento antecipado com divisão por loja no Asaas
+
+Mudança aditiva (Fase 2 de rapida-code-generator#320). Sem os campos novos, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`). Decisões de produto de 28/12/2026: sem comissão da plataforma, taxa do Asaas paga pela loja, estorno decidido pela loja até o início do preparo, Mercado Pago fora das lojas do marketplace.
+
+- `IPaymentGateway.provider` aceita `"asaas"`.
+- `IMarketplace.paymentSplit` (`IMarketplacePaymentSplit`): `provider: "asaas"`, `feePayer: "store"` e `refund: { decidedBy: "store", until: "preparing" }`. Não há campo de comissão. Os valores são literais de propósito: só o que foi decidido é aceito.
+- `IWorkspaceSignup.storePaymentAccount` (`IStorePaymentAccount`): pede a criação da subconta de pagamento da empresa no cadastro. Fica no projeto do backoffice; a loja e o cadastro são projetos diferentes no Gustumo.
+- `backend.ref.json` e `project.schema.json` aceitam as formas novas.
+- `index.ts` recusa `paymentSplit` sem `multiStore`, sem `backend.asaas` ou sem o gateway `asaas`, e com `mercadoPago` junto (um único token, sem divisão). Recusa também `storePaymentAccount` sem `backend.asaas`.
+- A versão entrega a tipagem e a validação. A divisão, a subconta e o estorno vêm no gerador (rapida-code-generator#372) e a ligação no Gustumo em rapida-projects#308.
+
 ## 9.11.0
 
 ### ✨ Portal de lojas com busca por categoria de produto

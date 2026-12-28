@@ -81,6 +81,14 @@ describe("flows.workspaceSignup no schema", () => {
     expect(validate({ ...VALID, publicDirectory: { ...directory, extra: 1 } })).toBe(false);
   });
 
+  test("storePaymentAccount aceita só o provedor asaas e não é preenchido por padrão", () => {
+    expect(validate({ ...VALID, storePaymentAccount: { provider: "asaas" } })).toBe(true);
+    expect(validate(VALID)).toBe(true);
+    expect(validate({ ...VALID, storePaymentAccount: {} })).toBe(false);
+    expect(validate({ ...VALID, storePaymentAccount: { provider: "mercadoPago" } })).toBe(false);
+    expect(validate({ ...VALID, storePaymentAccount: { provider: "asaas", extra: 1 } })).toBe(false);
+  });
+
   test("selfService é opcional, aceita cada variação e não preenche os padrões", () => {
     for (const selfService of [
       {},

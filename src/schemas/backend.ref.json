@@ -179,6 +179,24 @@
           },
           "additionalProperties": false
         },
+        "paymentSplit": {
+          "type": "object",
+          "properties": {
+            "provider": { "type": "string", "enum": ["asaas"] },
+            "feePayer": { "type": "string", "enum": ["store"] },
+            "refund": {
+              "type": "object",
+              "properties": {
+                "decidedBy": { "type": "string", "enum": ["store"] },
+                "until": { "type": "string", "enum": ["preparing"] }
+              },
+              "required": ["decidedBy", "until"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["provider", "feePayer", "refund"],
+          "additionalProperties": false
+        },
         "sellerServiceAuth": {
           "type": "object",
           "properties": {

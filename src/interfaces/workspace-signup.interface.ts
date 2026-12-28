@@ -102,6 +102,14 @@ export interface IPublicStoreDirectory {
   sellingSettingsEndpoint?: string;
 }
 
+/**
+ * Conta de pagamento de cada loja, criada no cadastro da empresa pela plataforma, pela API do gateway (subconta).
+ * É onde cai a parte da loja no pagamento antecipado com divisão (IMarketplace.paymentSplit).
+ */
+export interface IStorePaymentAccount {
+  provider: TBillingProvider;
+}
+
 export interface IWorkspaceSignup {
   // Dias de teste, contados do cadastro (padrão 7).
   trialDays?: number;
@@ -122,6 +130,8 @@ export interface IWorkspaceSignup {
   publicDirectory?: boolean | IPublicStoreDirectory;
   // Gera a tela "Minha assinatura" (padrão indefinido: sem a chave, o código gerado não muda).
   selfService?: IWorkspaceSelfService;
+  // Cria a subconta de pagamento da empresa no cadastro (padrão indefinido: sem a chave, nada é criado).
+  storePaymentAccount?: IStorePaymentAccount;
 }
 
 /**
