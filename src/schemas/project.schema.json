@@ -22,7 +22,8 @@
         "landingPage",
         "socialNetwork",
         "service",
-        "aiAgent"
+        "aiAgent",
+        "courier"
       ]
     },
     "languages": {
@@ -417,6 +418,24 @@
     },
     "referralCuration": {
       "$ref": "referral-curation.ref.json"
+    },
+    "courier": {
+      "type": "object",
+      "properties": {
+        "storeBaseUrl": { "type": "string", "minLength": 1 },
+        "webPush": {
+          "type": "object",
+          "properties": {
+            "subject": { "type": "string", "minLength": 1 },
+            "publicKey": { "type": "string", "minLength": 1 },
+            "privateKey": { "type": "string", "minLength": 1 }
+          },
+          "required": ["subject", "publicKey", "privateKey"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["storeBaseUrl", "webPush"],
+      "additionalProperties": false
     }
   },
   "required": ["id", "title", "description", "skeleton"],
