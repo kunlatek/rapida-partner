@@ -1,5 +1,18 @@
 # Changelog
 
+## 9.15.0
+
+### ✨ Diagnóstico da validação legível por máquina, com todos os erros, sugestão e saída JSON
+
+Mudança aditiva (Fase P1 de rapida-code-generator#388, issue #129). Sem mudança nos tipos da DSL; `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte.
+
+- `validateProjectJson` passa a validar com `allErrors` e a imprimir um diagnóstico legível por erro real, em vez da lista crua do ajv. Antes, em `oneOf` sem `allErrors`, um erro escondia os outros (o `label` ausente de `elements[1]` não aparecia quando `elements[0].type` era inválido).
+- Em `oneOf`/`anyOf` com discriminador (`type` do element, `componentType`), só o ramo do valor declarado é reportado. Valor fora de todos os ramos vira um diagnóstico único com os valores aceitos (`expected`) e o mais próximo (`suggestion`).
+- Novos exports em `src/utils/json.ts`: `validateProjectJsonDiagnostics` e o tipo `IValidationDiagnostic` (`severity`, `code`, `path`, `readablePath` com os ids de módulo e componente, `message`, `expected`, `received`, `suggestion`). Detalhes em `src/utils/validation-diagnostics.ts`.
+- `bun index.ts <projeto> <saída> --report <arquivo.json>` grava `{ valid, errors[], warnings[] }`, com os avisos de `check*References` no mesmo formato. O código de saída e o resumo no console continuam.
+- Custo: o ajv com `allErrors` e `verbose` leva cerca de 15% a mais para compilar e validar o maior projeto montável (`movieBackoffice`, 2,6 MB de JSON: ~770 ms → ~900 ms).
+- Os testes de `specialDates` (`store-settings.test.ts`) passam a conferir o caminho legível do diagnóstico no lugar do texto cru do ajv.
+
 ## 9.14.1
 
 ### 🐛 Mercado Pago recusado junto do Asaas em multiStore, mesmo sem paymentSplit

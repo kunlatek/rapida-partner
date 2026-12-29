@@ -81,7 +81,39 @@ A validação é feita através do módulo `src/utils/json.ts`, que utiliza as 
     
 3. Compila o validador e verifica o JSON gerado.
     
-4. Exibe os erros de validação caso o projeto não esteja em conformidade.
+4. Exibe os erros de validação caso o projeto não esteja em conformidade, todos numa rodada e com um diagnóstico por erro real (ver abaixo).
+
+#### Diagnóstico e `--report`
+
+`bun index.ts <projeto> <saída> --report <arquivo.json>` grava o resultado da montagem num JSON legível por máquina (e por IA), com os avisos das checagens de referência no mesmo formato. O código de saída (0 válido, 1 inválido) e o resumo no console não mudam.
+
+```json
+{
+  "valid": false,
+  "errors": [
+    {
+      "severity": "error",
+      "code": "oneOf",
+      "path": "/modules/0/components/0/elements/0/type",
+      "readablePath": "modules[movieModule].components[movieGenreForm].elements[0].type",
+      "message": "Valor inválido para \"type\": \"textt\" não é um dos valores aceitos.",
+      "expected": ["array", "autocomplete", "input", "..."],
+      "received": "textt",
+      "suggestion": "input"
+    }
+  ],
+  "warnings": [
+    { "severity": "warning", "code": "reference", "path": "", "readablePath": "(projeto)", "message": "..." }
+  ]
+}
+```
+
+- `code`: a keyword do ajv (`required`, `enum`, `type`, `pattern`, `additionalProperties`, `oneOf`...) ou `reference` nos avisos.
+- `path`: JSON Pointer; `readablePath`: o mesmo caminho com os ids de módulo e componente.
+- `expected`, `received` e `suggestion` aparecem quando se aplicam (`suggestion` é o valor ou a propriedade mais próxima por distância de edição).
+- Em `oneOf`/`anyOf` com discriminador (`type`, `componentType`), só o ramo do valor declarado é reportado.
+
+Para usar no código: `validateProjectJsonDiagnostics(json, "project")` (em `src/utils/json.ts`) devolve `{ valid, errors }` com o tipo `IValidationDiagnostic`.
     
 
 ## Publicação no npm
