@@ -30,6 +30,17 @@ test("recusa o Mercado Pago junto da divisão", () => {
   expect(() => check({ backend: [store({}, { paymentGateways: [{ provider: "asaas" }, { provider: "mercadoPago" }] })] })).toThrow("mercadoPago");
 });
 
+test("recusa o Mercado Pago junto do Asaas em multiStore mesmo sem paymentSplit", () => {
+  const both = { paymentGateways: [{ provider: "asaas" }, { provider: "mercadoPago" }], paymentSplit: undefined };
+  expect(() => check({ backend: [store({}, both)] })).toThrow("mercadoPago");
+  expect(() => check({ backend: [store({ asaas: undefined }, both)] })).toThrow("mercadoPago");
+  // Só vale em ambiente ativo, em várias lojas e com os dois gateways.
+  check({ backend: [store({ isActiveEnvironment: false }, both)] });
+  check({ backend: [store({}, { ...both, multiStore: false })] });
+  check({ backend: [store({}, { paymentGateways: [{ provider: "mercadoPago" }], paymentSplit: undefined })] });
+  check({ backend: [store({}, { paymentGateways: [{ provider: "asaas" }], paymentSplit: undefined })] });
+});
+
 test("o backoffice com storePaymentAccount exige as credenciais do Asaas, sem exigir marketplace", () => {
   const flows = { workspaceSignup: { storePaymentAccount: { provider: "asaas" } } };
   check({ flows, backend: [{ environment: "dev", isActiveEnvironment: true, asaas: { apiKey: "k", webhookToken: "t" } }] });

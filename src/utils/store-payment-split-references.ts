@@ -5,15 +5,20 @@ import type { IProject } from "../interfaces/project.interface";
 export function assertStorePaymentSplit(project: IProject): void {
   for (const backend of project.backend ?? []) {
     const { environment, isActiveEnvironment, marketplace } = backend;
-    if (!isActiveEnvironment || !marketplace?.paymentSplit) continue;
+    if (!isActiveEnvironment || !marketplace) continue;
+    const providers = (marketplace.paymentGateways ?? []).map((gateway) => gateway.provider);
+    // O Mercado Pago usa um único token e não divide o pagamento entre as lojas: nas várias lojas com Asaas ele não é
+    // oferecido, com ou sem paymentSplit declarado.
+    if (marketplace.multiStore && providers.includes("asaas") && providers.includes("mercadoPago")) {
+      throw new Error(
+        `marketplace no ambiente ${environment} não vale com os gateways "asaas" e "mercadoPago" juntos em multiStore: o Mercado Pago usa um único token e não divide o pagamento entre as lojas.`,
+      );
+    }
+    if (!marketplace.paymentSplit) continue;
     const field = `marketplace.paymentSplit no ambiente ${environment}`;
     if (!marketplace.multiStore) throw new Error(`${field} exige multiStore.`);
     if (!backend.asaas) throw new Error(`${field} exige as credenciais em backend.asaas.`);
-    const providers = (marketplace.paymentGateways ?? []).map((gateway) => gateway.provider);
     if (!providers.includes("asaas")) throw new Error(`${field} exige o gateway "asaas" em paymentGateways.`);
-    if (providers.includes("mercadoPago")) {
-      throw new Error(`${field} não vale com o gateway "mercadoPago": ele usa um único token e não divide o pagamento entre as lojas.`);
-    }
   }
 
   if (!project.flows?.workspaceSignup?.storePaymentAccount) return;
