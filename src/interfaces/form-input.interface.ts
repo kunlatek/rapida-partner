@@ -38,6 +38,7 @@ interface IFormInputBase {
   // o valor (onde o navegador não lê, o campo continua para digitar). Fase 5.5.
   scanQrCode?: boolean;
   defaultValue?: string | number | boolean;
+  /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
   space?: 1 | 2 | 3 | 4;
 }

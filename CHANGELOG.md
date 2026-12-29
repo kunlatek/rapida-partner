@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.14.2
+
+### 📝 Convenção dos textos legíveis em JSDoc
+
+Só comentários (JSDoc); nenhum tipo nem schema muda. Sem projeto afetado em `rapida-projects` e `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte. Issue #126.
+
+- `IBusinessRule`: `rule.description` e `subrules[].description` são uma frase de negócio, sem nome de campo técnico, endpoint, fórmula com identificadores nem tag de XML; o detalhe técnico vai em `implementation.details`.
+- `IForm.userStory`, `IList.userStory` e `IKanban.userStory`: propósito da tela, mostrado no documento funcional. `IList.description` é exibida na tela e também entra no documento (sem ela, o documento deduz o propósito do form relacionado).
+- `elementDescription` (todos os `form-*.interface.ts`): ajuda do campo, mostrada ao usuário e no documento.
+
 ## 9.14.1
 
 ### 🐛 Mercado Pago recusado junto do Asaas em multiStore, mesmo sem paymentSplit

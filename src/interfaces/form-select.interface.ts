@@ -26,6 +26,7 @@ export interface IFormSelect {
   /** Opções que mudam conforme o valor de outro campo do mesmo formulário. Exclui `options` e `optionsApi`. */
   optionsDependentOn?: ISelectDependentOptions;
   businessRules?: IBusinessRule[];
+  /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
   space?: 1 | 2 | 3 | 4;
 }

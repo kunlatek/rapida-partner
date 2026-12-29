@@ -18,5 +18,6 @@ export interface IFormTab {
   }[];
   conditions?: IFormCondition;
   businessRules?: IBusinessRule[];
+  /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
 }

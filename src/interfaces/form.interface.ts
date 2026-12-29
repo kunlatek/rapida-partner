@@ -38,6 +38,7 @@ export interface IForm {
   // (a plataforma). O contrato continua declarando as ações normalmente.
   isSharedReference?: boolean;
   businessRules?: IBusinessRule[];
+  /** Propósito da tela, em linguagem de negócio, para quem decide o que o formulário faz. O documento funcional mostra este texto. */
   userStory?: string;
   contracts: IContract[];
   publicContracts?: IPublicContract[];
