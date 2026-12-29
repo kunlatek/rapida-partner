@@ -1,5 +1,14 @@
 # Changelog
 
+## 9.14.1
+
+### 🐛 Mercado Pago recusado junto do Asaas em multiStore, mesmo sem paymentSplit
+
+Correção (sobra não bloqueante da review da #118, issue #122). Sem projeto afetado em `rapida-projects` e `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte.
+
+- `index.ts` (`assertStorePaymentSplit`) recusa, em ambiente ativo, `marketplace.multiStore` com os gateways `asaas` e `mercadoPago` em `paymentGateways`, com ou sem `paymentSplit`: o Mercado Pago usa um único token e não divide o pagamento entre as lojas.
+- As demais regras de `paymentSplit` não mudam.
+
 ## 9.14.0
 
 ### ✨ Pagamento antecipado com divisão por loja no Asaas
