@@ -23,6 +23,11 @@
       "type": "string",
       "format": "date"
     },
+    "notBefore": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
     "maxDate": {
       "type": "string",
       "format": "date"
