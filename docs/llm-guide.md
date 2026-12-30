@@ -48,7 +48,7 @@ Qual skeleton usar: `backoffice` para painel administrativo (e também para o ag
 
 ## 3. Receita mínima de backoffice
 
-Autenticação, permissão, um form com lista e uma relação por autocomplete (`optionsApi`). É um `IProject` completo e válido: copie, troque os nomes e cresça a partir dele.
+Autenticação, permissão, um form com lista e uma relação por autocomplete (`optionsApi`). É um `IProject` completo e válido: copie, troque os nomes e cresça a partir dele. Três pontos são exigidos pelo gerador mesmo que o projeto não os use: `flows.profiles` (com `authentication`, o gerador recusa o projeto sem ele), o sufixo `/api/v1` em `apiBaseUrl` e `baseUrl` (a API gerada usa esse prefixo; sem ele o login da tela dá 404) e `backend.storage` (sem ele a API gerada não compila, por causa de `@google-cloud/storage`).
 
 ```json schema=project.schema.json
 {
@@ -59,13 +59,57 @@ Autenticação, permissão, um form com lista e uma relação por autocomplete (
   "flows": {
     "authentication": true,
     "permission": true,
-    "registration": true
+    "registration": true,
+    "profiles": {
+      "personProfile": {
+        "componentType": "form",
+        "id": "personForm",
+        "title": "Pessoa",
+        "guards": "isAuthorized",
+        "elements": [
+          { "type": "input", "dataType": "text", "name": "name", "label": "Nome", "isRequired": true }
+        ],
+        "contracts": [
+          {
+            "id": "people",
+            "endpoint": "/people",
+            "actions": ["create", "get", "getById", "update", "softDelete"],
+            "request": {
+              "entity": "people",
+              "description": "",
+              "fields": [{ "name": "name", "dataType": "text", "isRequired": true, "maxSize": 255 }]
+            }
+          }
+        ]
+      },
+      "companyProfile": {
+        "componentType": "form",
+        "id": "companyForm",
+        "title": "Empresa",
+        "guards": "isAuthorized",
+        "elements": [
+          { "type": "input", "dataType": "text", "name": "name", "label": "Nome", "isRequired": true }
+        ],
+        "contracts": [
+          {
+            "id": "companies",
+            "endpoint": "/companies",
+            "actions": ["create", "get", "getById", "update", "softDelete"],
+            "request": {
+              "entity": "companies",
+              "description": "",
+              "fields": [{ "name": "name", "dataType": "text", "isRequired": true, "maxSize": 255 }]
+            }
+          }
+        ]
+      }
+    }
   },
   "frontend": [
     {
       "environment": "dev",
       "baseUrl": "http://localhost:4200",
-      "apiBaseUrl": "http://localhost:3000",
+      "apiBaseUrl": "http://localhost:3000/api/v1",
       "isActiveEnvironment": true,
       "framework": "angular",
       "uiKit": "flowbite"
@@ -74,7 +118,7 @@ Autenticação, permissão, um form com lista e uma relação por autocomplete (
   "backend": [
     {
       "environment": "dev",
-      "baseUrl": "http://localhost:3000",
+      "baseUrl": "http://localhost:3000/api/v1",
       "isActiveEnvironment": true,
       "framework": "nest",
       "jwtSecret": "<vem de src/constants/secrets, nunca literal>",
@@ -87,6 +131,16 @@ Autenticação, permissão, um form com lista e uma relação por autocomplete (
           "password": "<vem de src/constants/secrets>",
           "host": "<vem de src/constants/secrets>"
         }
+      },
+      "storage": {
+        "provider": "gcs",
+        "credentials": {
+          "clientEmail": "<vem de src/constants/secrets>",
+          "privateKey": "<vem de src/constants/secrets>",
+          "projectId": "<vem de src/constants/secrets>"
+        },
+        "publicBucketName": "<nome do bucket público>",
+        "privateBucketName": "<nome do bucket privado>"
       }
     }
   ],
@@ -187,6 +241,8 @@ Os mesmos objetos, escritos em TypeScript, têm tipo: `EDataType.TEXT` no lugar 
 ```bash
 bun index.ts ./src/examples/projects/movieBackoffice.ts ./rapidaObject.json
 ```
+
+O exemplo importa `src/constants/secrets/*`, que não está no git nem no npm: num clone limpo o comando falha com `Cannot find module '../../constants/secrets/ai'`. Crie esses arquivos com valores seus antes de montar. O `apiBaseUrl` do exemplo não leva o `/api/v1`; na receita acima ele leva, e é ela que vale.
 
 O exemplo completo e comentado está em `src/examples/projects/movieBackoffice.ts` (forms em `src/examples/components/forms/`, listas em `src/examples/components/lists/`).
 

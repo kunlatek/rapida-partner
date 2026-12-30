@@ -10,6 +10,7 @@ Mudança só de documentação e teste (kunlatek/rapida-partner#131, Fase P3 de 
 - O guia entra no pacote npm (`files` ganha `docs/llm-guide.md`) e o README aponta para ele.
 - `prompt.md` removido: era um pedido antigo para gerar cards de kanban em outro projeto (`rapida-v`), com caminho absoluto de outra máquina, e não descrevia a DSL.
 - Teste novo `src/utils/llm-guide.test.ts`: extrai os blocos `json schema=<arquivo>` do guia e valida cada um contra o schema do pacote (a receita inteira contra `project.schema.json`), prova que um valor removido do contrato (`uiKit: "material"`, `provider: "postgresql"`, `skeleton: "socialNetwork"`) faz a receita falhar e confere que o guia cita todos os valores da matriz de suporte.
+- A receita declara o que o gerador exige mesmo sem uso: `flows.profiles` (`personProfile` e `companyProfile`), `/api/v1` em `apiBaseUrl` e `baseUrl` e `backend.storage` (`gcs`); o teste confere os três. A seção da receita avisa que o exemplo `movieBackoffice.ts` precisa dos arquivos de `src/constants/secrets`, que não estão no git nem no npm.
 
 ## 10.1.0
 

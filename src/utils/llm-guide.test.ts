@@ -39,6 +39,21 @@ describe("docs/llm-guide.md", () => {
     },
   );
 
+  test("a receita declara o que o gerador exige: flows.profiles, /api/v1 e backend.storage", () => {
+    const recipe = blocks.find((block: IGuideBlock) => block.schema === "project.schema.json")!.json as {
+      flows: { profiles?: { personProfile?: unknown; companyProfile?: unknown } };
+      frontend: { apiBaseUrl: string }[];
+      backend: { baseUrl: string; storage?: { provider: string } }[];
+    };
+    expect(recipe.flows.profiles?.personProfile).toBeDefined();
+    expect(recipe.flows.profiles?.companyProfile).toBeDefined();
+    for (const frontend of recipe.frontend) expect(frontend.apiBaseUrl.endsWith("/api/v1")).toBe(true);
+    for (const backend of recipe.backend) {
+      expect(backend.baseUrl.endsWith("/api/v1")).toBe(true);
+      expect(backend.storage?.provider).toBe("gcs");
+    }
+  });
+
   test("um valor removido do contrato faz o exemplo falhar (o teste pega exemplo desatualizado)", () => {
     const recipe = blocks.find((block: IGuideBlock) => block.schema === "project.schema.json")!;
     const validate = ajv.getSchema("project.schema.json")!;
