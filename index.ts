@@ -8,6 +8,7 @@ import { checkFormReferences } from "./src/utils/form-references";
 import { checkStoreReferences } from "./src/utils/store-references";
 import { assertStoreDirectory } from "./src/utils/store-directory-references";
 import { assertStorePaymentSplit } from "./src/utils/store-payment-split-references";
+import { checkSupportMatrix } from "./src/utils/support-matrix";
 import { assertCourierProject } from "./src/utils/courier-references";
 import { assertTableOrdering } from "./src/utils/table-ordering-references";
 import { assertWorkspaceAdministrator } from "./src/utils/workspace-signup-references";
@@ -105,7 +106,7 @@ async function main() {
     // Validate generated JSON against schema
     const { valid: isValid, errors } = validateProjectJsonDiagnostics(jsonObject, "project");
     const warnings = isValid
-      ? [...checkListReferences(project), ...checkFormReferences(project), ...checkStoreReferences(project)]
+      ? [...checkListReferences(project), ...checkFormReferences(project), ...checkStoreReferences(project), ...checkSupportMatrix(project)]
       : [];
     const report = buildValidationReport(errors, warnings);
     if (reportPath) {

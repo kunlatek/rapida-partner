@@ -7,22 +7,14 @@
     "isActiveEnvironment": { "type": "boolean" },
     "framework": {
       "type": "string",
-      "enum": ["functions", "lambda", "laravel", "nest", "dotnet"]
+      "enum": ["nest"]
     },
     "database": {
       "type": "object",
       "properties": {
         "provider": {
           "type": "string",
-          "enum": [
-            "mariadb",
-            "mongodb",
-            "oracle",
-            "postgresql",
-            "mysql",
-            "sqlserver",
-            "sqlite"
-          ]
+          "enum": ["mongodb"]
         },
         "connectionString": { "type": "string" },
         "credentials": {
@@ -55,7 +47,7 @@
     "storage": {
       "type": "object",
       "properties": {
-        "provider": { "type": "string", "enum": ["gcs", "s3", "azure"] },
+        "provider": { "type": "string", "enum": ["gcs", "s3"] },
         "publicBucketName": { "type": "string" },
         "privateBucketName": { "type": "string" },
         "credentials": {
@@ -155,7 +147,7 @@
           "items": {
             "type": "object",
             "properties": {
-              "provider": { "type": "string" }
+              "provider": { "type": "string", "enum": ["mercadoPago", "asaas"] }
             }
           }
         },
@@ -255,7 +247,7 @@
           "items": {
             "type": "object",
             "properties": {
-              "provider": { "type": "string" }
+              "provider": { "type": "string", "enum": ["mercadoPago", "asaas"] }
             }
           }
         },

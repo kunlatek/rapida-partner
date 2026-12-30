@@ -8,14 +8,7 @@ import type { IAsaasCredentials } from "./workspace-signup.interface";
 import type { TTranslatable } from "./translatable.interface";
 
 interface IDatabase {
-  provider:
-    | "mariadb"
-    | "mongodb"
-    | "oracle"
-    | "postgresql"
-    | "mysql"
-    | "sqlite"
-    | "sqlserver";
+  provider: "mongodb";
   connectionString: string;
   credentials: {
     username: string;
@@ -27,7 +20,7 @@ interface IDatabase {
 }
 
 interface IStorage {
-  provider: "gcs" | "s3" | "azure";
+  provider: "gcs" | "s3";
   publicBucketName: string;
   privateBucketName: string;
   credentials: {
@@ -203,7 +196,7 @@ interface IService {
 }
 
 export interface IPaymentGateway {
-  provider: "mercadoPago" | "pagSeguro" | "unionPay" | "asaas";
+  provider: "mercadoPago" | "asaas";
 }
 
 /**
@@ -224,7 +217,7 @@ export interface IBackend {
   environment: string;
   baseUrl: string;
   isActiveEnvironment: boolean;
-  framework: "functions" | "lambda" | "laravel" | "nest" | "dotnet";
+  framework: "nest";
   database: IDatabase;
   jwtSecret: string;
   trustedCallers?: ITrustedCaller[];

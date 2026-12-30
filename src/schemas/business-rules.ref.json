@@ -36,13 +36,7 @@
             "properties": {
               "framework": {
                 "type": "string",
-                "enum": [
-                  "functions",
-                  "lambda",
-                  "laravel",
-                  "nest",
-                  "dotnet"
-                ]
+                "enum": ["nest"]
               },
               "code": {
                 "type": "array",
@@ -118,14 +112,7 @@
             "properties": {
               "framework": {
                 "type": "string",
-                "enum": [
-                  "angular",
-                  "flutter",
-                  "react",
-                  "reactnative",
-                  "svelte",
-                  "vue"
-                ]
+                "enum": ["angular", "reactnative"]
               },
               "code": {
                 "type": "array",
@@ -266,13 +253,7 @@
                       "properties": {
                         "framework": {
                           "type": "string",
-                          "enum": [
-                            "functions",
-                            "lambda",
-                            "laravel",
-                            "nest",
-                            "dotnet"
-                          ]
+                          "enum": ["nest"]
                         },
                         "code": {
                           "type": "array",
@@ -348,14 +329,7 @@
                       "properties": {
                         "framework": {
                           "type": "string",
-                          "enum": [
-                            "angular",
-                            "flutter",
-                            "react",
-                            "reactnative",
-                            "svelte",
-                            "vue"
-                          ]
+                          "enum": ["angular", "reactnative"]
                         },
                         "code": {
                           "type": "array",
