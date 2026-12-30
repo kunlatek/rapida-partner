@@ -1,6 +1,6 @@
 # Changelog
 
-## 10.3.0
+## 10.5.0
 
 ### ✨ Papéis e permissões por módulo declarados no IProject
 
@@ -12,6 +12,18 @@ Mudança aditiva (issue #127, frente "camada para não técnicos" de rapida-code
 - `project.schema.json`, `module.ref.json` e os novos `project-role.ref.json`, `module-permission.ref.json` e `role-access.ref.json` aceitam as formas novas.
 - `index.ts` (`assertProjectRoles`) recusa: `roles` sem `flows.permission`; nomes repetidos ou vazios; `owner` ou `user` ausentes (o runtime os protege); `IModule.permissions` sem `roles`; papel inexistente em `IModule.permissions[].role`, `recordScope.bypassRoles` e `recipients.role` (notificações e lembretes); entidade que não existe nos contratos do módulo.
 - A versão entrega a tipagem e a validação. A semente e a sincronização na subida vêm no gerador (rapida-code-generator#399) e a declaração nos projetos em rapida-projects#356.
+
+## 10.4.0
+
+### ✨ Campo calculado por fórmula em `numeric` e `datepicker`
+
+Mudança aditiva (rapida-partner#128; gerador em rapida-code-generator#386 e gate em rapida-projects#345). Sem o campo novo, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`).
+
+- `IFormNumericInput.calculated` e `IFormDatePicker.calculated` (`ICalculatedField`, em `src/interfaces/calculated-field.interface.ts`): `formula` (texto numa gramática fechada: nomes de campos do form, números, `+ - * /`, parênteses, `soma(<campo array>, <expressão>)` e, no datepicker, `<campo de data> + N dias`), `when` opcional e `onlyWhenEmpty` opcional.
+- `when` reaproveita `IConditionElement[]` (o mesmo formato de `conditions`), em vez de um texto novo: o schema valida a forma e o gerador não precisa de uma segunda gramática. Decisão técnica desta entrega, registrada na issue.
+- `calculated-field.ref.json` novo, ligado a `form-numeric.ref.json` e `form-datepicker.ref.json`. `form-one-of.ref.json` recusa `calculated` em qualquer elemento que não seja `numeric` ou `datepicker`.
+- O comentário da interface documenta o que o gerador deve fazer: campo desabilitado e recalculado ao vivo na tela; backend recalcula ao criar e ao editar, ignorando o valor do cliente. A conferência de que os nomes da fórmula existem no form fica no gerador.
+- A versão entrega só a tipagem e a validação de forma.
 
 ## 10.2.1
 

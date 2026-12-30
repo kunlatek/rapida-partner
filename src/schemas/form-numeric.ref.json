@@ -67,6 +67,9 @@
     },
     "businessRules": {
       "$ref": "business-rules.ref.json"
+    },
+    "calculated": {
+      "$ref": "calculated-field.ref.json"
     }
   },
   "required": ["type", "name", "label"]
