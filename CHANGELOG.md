@@ -1,5 +1,15 @@
 # Changelog
 
+## 10.2.0
+
+### ✨ `IE2e.moduleId` opcional: sem ele, o e2e cobre todos os módulos
+
+Mudança aditiva (kunlatek/rapida-partner#132, Fase P4 de kunlatek/rapida-code-generator#388). Nenhum projeto existente muda: nenhum projeto do acervo liga o `e2e` (está comentado em `movieBackoffice`), e `rapidaObject.json` de `movieBackoffice` fica idêntico byte a byte antes e depois.
+
+- `IE2e.moduleId` passa a `moduleId?: string` (`src/interfaces/e2e.interface.ts`) e sai de `required` em `src/schemas/e2e.ref.json`. `e2e: { framework: "playwright" }` monta e valida. Com `moduleId`, o comportamento é o de hoje.
+- O comentário do tipo diz o que a ausência significa: o gerador cobre todos os módulos do projeto. Quem passa a gerar specs de todos os módulos é a kunlatek/rapida-code-generator#389; até lá, um projeto sem `moduleId` monta e valida, mas o gerador ainda não cobre mais de um módulo.
+- Teste novo `src/schemas/e2e-module-id.test.ts` (tipo, schema do e2e e `IProject`). A igualdade entre a união `framework` e o `enum` do schema já está em `src/utils/support-matrix.test.ts` (#125).
+
 ## 10.1.0
 
 ### ✨ Elemento de ponto no mapa (`mapPoint`)
