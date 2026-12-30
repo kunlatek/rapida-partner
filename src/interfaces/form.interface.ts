@@ -8,6 +8,7 @@ import type { IFormFieldset } from "./form-fieldset.interface";
 import type { IFormFile } from "./form-file.interface";
 import type { IFormInheritance } from "./form-inheritance.interface";
 import type { IFormInput } from "./form-input.interface";
+import type { IFormMapPoint } from "./form-map-point.interface";
 import type { IFormRadio } from "./form-radio.interface";
 import type { IFormSelect } from "./form-select.interface";
 import type { IFormSwitch } from "./form-switch.interface";
@@ -69,4 +70,5 @@ export type IFormElement =
   | IFormInheritance
   | IFormCheckbox
   | IFormRadio
-  | IFormSwitch;
+  | IFormSwitch
+  | IFormMapPoint;

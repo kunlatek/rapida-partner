@@ -65,7 +65,6 @@ export interface IProject {
     | "marketplace"
     | "referralCommerce"
     | "landingPage"
-    | "socialNetwork"
     | "service"
     | "aiAgent"
     | "courier";
@@ -106,7 +105,7 @@ export interface IProject {
   backend?: IBackend[];
   deepseekIntegration?: {
     apiKey: string;
-    service: "embedding" | "chat" | "custom" | "cost";
+    service: "chat" | "cost";
   }[];
   // Chave do Gemini (Google AI). Hoje só o agente de IA usa, quando
   // aiAgentConfig.infrastructure.aiProvider é "gemini" (GEMINI_API_KEY do
@@ -119,7 +118,7 @@ export interface IProject {
     apiKey: string;
     // "transcription": speech-to-text (Whisper) used by aiAgent projects to
     // transcribe incoming audio messages.
-    service: "embedding" | "chat" | "custom" | "cost" | "transcription";
+    service: "chat" | "transcription";
   }[];
   mongodbIntegration?: {
     accountPublicKey?: string;
@@ -127,7 +126,7 @@ export interface IProject {
     organizationId?: string;
     groupId?: string;
     processId?: string;
-    service: "embedding" | "chat" | "custom" | "cost";
+    service: "cost";
   }[];
   e2e?: IE2e;
   modules?: IModule[];
@@ -162,8 +161,8 @@ export interface IFrontend {
   baseUrl: string;
   apiBaseUrl: string;
   isActiveEnvironment: boolean;
-  framework: "angular" | "flutter" | "react" | "reactnative" | "svelte" | "vue";
-  uiKit: "antdesign" | "bootstrap" | "material" | "flowbite";
+  framework: "angular" | "reactnative";
+  uiKit: "flowbite";
   logoPath?: string;
   faviconPath?: string;
   isSsr?: boolean;
@@ -231,7 +230,7 @@ export interface IBusinessRule {
         details: string;
       };
       backendComplementaryCode?: {
-        framework: "functions" | "lambda" | "laravel" | "nest" | "dotnet";
+        framework: "nest";
         code: {
           codeStartLocationReference: "before" | "after" | "replace";
           codeStartLocation: string;
@@ -242,13 +241,7 @@ export interface IBusinessRule {
         files?: IComplementaryFile[];
       };
       frontendComplementaryCode?: {
-        framework:
-          | "angular"
-          | "flutter"
-          | "react"
-          | "reactnative"
-          | "svelte"
-          | "vue";
+        framework: "angular" | "reactnative";
         code: {
           codeStartLocationReference: "before" | "after" | "replace";
           codeStartLocation: string;
@@ -265,7 +258,7 @@ export interface IBusinessRule {
       details: string;
     };
     backendComplementaryCode?: {
-      framework: "functions" | "lambda" | "laravel" | "nest" | "dotnet";
+      framework: "nest";
       code: {
         codeStartLocationReference: "before" | "after" | "replace";
         codeStartLocation: string;
@@ -276,13 +269,7 @@ export interface IBusinessRule {
       files?: IComplementaryFile[];
     };
     frontendComplementaryCode?: {
-      framework:
-        | "angular"
-        | "flutter"
-        | "react"
-        | "reactnative"
-        | "svelte"
-        | "vue";
+      framework: "angular" | "reactnative";
       code: {
         codeStartLocationReference: "before" | "after" | "replace";
         codeStartLocation: string;
