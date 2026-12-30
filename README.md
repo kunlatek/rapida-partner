@@ -91,6 +91,8 @@ A validação é feita através do módulo `src/utils/json.ts`, que utiliza as 
 
 `bun index.ts <projeto> <saída> --report <arquivo.json>` grava o resultado da montagem num JSON legível por máquina (e por IA), com os avisos das checagens de referência no mesmo formato. O código de saída (0 válido, 1 inválido) e o resumo no console não mudam.
 
+`--strict` transforma em erro as referências que só falhariam em runtime: endpoint de lista ou de `optionsApi` sem contrato no projeto (`endpoint-sem-produtor`), coluna de lista que nenhum form do endpoint declara (`coluna-sem-campo`) e `e2e.moduleId` inexistente (`e2e-modulo-inexistente`). Sem a flag, as mesmas regras só avisam. Colunas ambíguas (vários forms no mesmo endpoint ou citadas no código complementar do backend) sempre avisam.
+
 ```json
 {
   "valid": false,
