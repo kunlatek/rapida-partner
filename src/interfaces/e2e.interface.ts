@@ -1,4 +1,5 @@
 export interface IE2e {
   framework: "playwright";
-  moduleId: string; // Module that is going to be tested over its components
+  // Módulo que será testado sobre os seus componentes. Sem moduleId, o gerador cobre todos os módulos do projeto.
+  moduleId?: string;
 }

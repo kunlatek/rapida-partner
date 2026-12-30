@@ -65,6 +65,10 @@ Para criar seu próprio "mapa", utilize as interfaces TypeScript disponíveis na
 - `form.interface.ts`, `list.interface.ts`, `data-table.interface.ts`, `data-chart.interface.ts`, etc.: Definem os tipos de componentes de UI e suas propriedades (campos de formulário, listas, tabelas, gráficos, etc.).
     
 
+#### Escrevendo um `IProject` com ajuda de IA
+
+O guia [`docs/llm-guide.md`](docs/llm-guide.md) é a porta de entrada para uma IA (ou uma pessoa) escrever um `IProject` sem conhecer a DSL: modelo mental, o que o gerador suporta, uma receita mínima de backoffice, convenções e como ler o diagnóstico da montagem. Ele vai junto no pacote npm (`node_modules/rapida-partner/docs/llm-guide.md`), e os exemplos dele são validados por teste contra o schema.
+
 #### O que fica (e o que não fica) neste pacote
 
 O `rapida-partner` guarda só o **contrato** da DSL: interfaces (`src/interfaces/`), enums (`src/enums/`), schemas (`src/schemas/`) e o `index.ts` que monta e valida o `rapidaObject.json`.

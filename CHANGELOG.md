@@ -1,6 +1,6 @@
 # Changelog
 
-## 10.1.0
+## 10.9.0
 
 ### ✨ Diagnóstico da validação legível por máquina, com todos os erros, sugestão e saída JSON
 
@@ -12,6 +12,51 @@ Mudança aditiva (Fase P1 de rapida-code-generator#388, issue #129). Sem mudanç
 - `bun index.ts <projeto> <saída> --report <arquivo.json>` grava `{ valid, errors[], warnings[] }`, com os avisos de `check*References` no mesmo formato. O código de saída e o resumo no console continuam.
 - Custo: o ajv com `allErrors` e `verbose` leva cerca de 15% a mais para compilar e validar o maior projeto montável (`movieBackoffice`, 2,6 MB de JSON: ~770 ms → ~900 ms).
 - Os testes de `specialDates` (`store-settings.test.ts`) passam a conferir o caminho legível do diagnóstico no lugar do texto cru do ajv.
+
+## 10.4.0
+
+### ✨ Campo calculado por fórmula em `numeric` e `datepicker`
+
+Mudança aditiva (rapida-partner#128; gerador em rapida-code-generator#386 e gate em rapida-projects#345). Sem o campo novo, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`).
+
+- `IFormNumericInput.calculated` e `IFormDatePicker.calculated` (`ICalculatedField`, em `src/interfaces/calculated-field.interface.ts`): `formula` (texto numa gramática fechada: nomes de campos do form, números, `+ - * /`, parênteses, `soma(<campo array>, <expressão>)` e, no datepicker, `<campo de data> + N dias`), `when` opcional e `onlyWhenEmpty` opcional.
+- `when` reaproveita `IConditionElement[]` (o mesmo formato de `conditions`), em vez de um texto novo: o schema valida a forma e o gerador não precisa de uma segunda gramática. Decisão técnica desta entrega, registrada na issue.
+- `calculated-field.ref.json` novo, ligado a `form-numeric.ref.json` e `form-datepicker.ref.json`. `form-one-of.ref.json` recusa `calculated` em qualquer elemento que não seja `numeric` ou `datepicker`.
+- O comentário da interface documenta o que o gerador deve fazer: campo desabilitado e recalculado ao vivo na tela; backend recalcula ao criar e ao editar, ignorando o valor do cliente. A conferência de que os nomes da fórmula existem no form fica no gerador.
+- A versão entrega só a tipagem e a validação de forma.
+
+## 10.2.1
+
+### 📝 Guia da DSL para IA escrever `IProject`
+
+Mudança só de documentação e teste (kunlatek/rapida-partner#131, Fase P3 de kunlatek/rapida-code-generator#388). Nenhuma interface, schema ou `index.ts` muda: `rapidaObject.json` de `movieBackoffice` idêntico byte a byte antes e depois.
+
+- Novo `docs/llm-guide.md`: modelo mental (`IProject` → `modules` → `components` → `elements` → `contracts`), tabela do que o gerador suporta (da matriz `src/utils/support-matrix.ts`, com experimentais marcados), receita mínima de backoffice (autenticação, permissão, form, lista e autocomplete por `optionsApi`), convenções e como ler o diagnóstico da montagem.
+- O guia entra no pacote npm (`files` ganha `docs/llm-guide.md`) e o README aponta para ele.
+- `prompt.md` removido: era um pedido antigo para gerar cards de kanban em outro projeto (`rapida-v`), com caminho absoluto de outra máquina, e não descrevia a DSL.
+- Teste novo `src/utils/llm-guide.test.ts`: extrai os blocos `json schema=<arquivo>` do guia e valida cada um contra o schema do pacote (a receita inteira contra `project.schema.json`), prova que um valor removido do contrato (`uiKit: "material"`, `provider: "postgresql"`, `skeleton: "socialNetwork"`) faz a receita falhar e confere que o guia cita todos os valores da matriz de suporte.
+- A receita declara o que o gerador exige mesmo sem uso: `flows.profiles` (`personProfile` e `companyProfile`), `/api/v1` em `apiBaseUrl` e `baseUrl` e `backend.storage` (`gcs`); o teste confere os três. A seção da receita avisa que o exemplo `movieBackoffice.ts` precisa dos arquivos de `src/constants/secrets`, que não estão no git nem no npm.
+
+## 10.2.0
+
+### ✨ `IE2e.moduleId` opcional: sem ele, o e2e cobre todos os módulos
+
+Mudança aditiva (kunlatek/rapida-partner#132, Fase P4 de kunlatek/rapida-code-generator#388). Nenhum projeto existente muda: nenhum projeto do acervo liga o `e2e` (está comentado em `movieBackoffice`), e `rapidaObject.json` de `movieBackoffice` fica idêntico byte a byte antes e depois.
+
+- `IE2e.moduleId` passa a `moduleId?: string` (`src/interfaces/e2e.interface.ts`) e sai de `required` em `src/schemas/e2e.ref.json`. `e2e: { framework: "playwright" }` monta e valida. Com `moduleId`, o comportamento é o de hoje.
+- O comentário do tipo diz o que a ausência significa: o gerador cobre todos os módulos do projeto. Quem passa a gerar specs de todos os módulos é a kunlatek/rapida-code-generator#389; até lá, um projeto sem `moduleId` monta e valida, mas o gerador ainda não cobre mais de um módulo.
+- Teste novo `src/schemas/e2e-module-id.test.ts` (tipo, schema do e2e e `IProject`). A igualdade entre a união `framework` e o `enum` do schema já está em `src/utils/support-matrix.test.ts` (#125).
+
+## 10.1.0
+
+### ✨ Elemento de ponto no mapa (`mapPoint`)
+
+Mudança aditiva (kunlatek/rapida-partner#124, Fase 3 de kunlatek/rapida-code-generator#320, decisão humana de 29/12/2026 na #373). Nenhum projeto existente muda: `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte antes e depois.
+
+- Novo elemento de form `IFormMapPoint` (`type: "mapPoint"`, `src/interfaces/form-map-point.interface.ts`), com `src/schemas/form-map-point.ref.json` ligado a `form-one-of.ref.json` (vale no nível de cima do form e dentro de `fieldset`, `tab` e `array`) e à união `IFormElement`. Campos: `name`, `label`, `tooltip`, `isDisabled`, `isDisabledOnUpdate`, `isHidden`, `isRequired`, `conditions`, `businessRules`, `todo`, `elementDescription` e `space`. O schema recusa chave desconhecida.
+- O valor que o elemento guarda no campo `name` é `{ latitude, longitude }` (`IMapPointValue`, o mesmo formato de `IStoreSettings.location`). Na configuração da loja, o elemento com `name: "location"` preenche `IStoreSettings.location` (documentado em `IStoreSettings`).
+- O gerador ainda não desenha o elemento: a entrega dele (mapa com Leaflet/OpenStreetMap, sem chave) é a kunlatek/rapida-code-generator#380. Até lá, um form que use `mapPoint` monta e valida, mas o gerador não o renderiza.
+- Teste novo `src/schemas/form-map-point.test.ts`.
 
 ## 10.0.0
 

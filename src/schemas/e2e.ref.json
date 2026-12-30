@@ -11,7 +11,6 @@
     }
   },
   "required": [
-    "framework",
-    "moduleId"
+    "framework"
   ]
 }
