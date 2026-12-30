@@ -16,6 +16,7 @@ import type { IBusinessRule } from "./project.interface";
 import type { IFlowChart } from "./form-flowchart.interface";
 import type { IContract, IPublicContract } from "./form-contract.interface";
 import type { IRecordReminder } from "./record-reminder.interface";
+import type { IStatusFlow } from "./status-flow.interface";
 
 export interface IForm {
   componentType: "form";
@@ -42,6 +43,9 @@ export interface IForm {
   contracts: IContract[];
   publicContracts?: IPublicContract[];
   flowChart?: IFlowChart;
+  // Ciclo de vida do registro: transições permitidas, exigências de entrada, situações que
+  // travam o registro e campos que só o sistema escreve. Ver IStatusFlow.
+  statusFlow?: IStatusFlow;
   sendMessage?: {
     type: "email" | "whatsapp" | "sms" | "discord" | "teams" | "push";
     actions: "create" | "update" | "delete";

@@ -55,6 +55,9 @@
     "flowChart": {
       "$ref": "form-flowchart.ref.json"
     },
+    "statusFlow": {
+      "$ref": "status-flow.ref.json"
+    },
     "sendMessage": {
       "type": "array",
       "items": {
