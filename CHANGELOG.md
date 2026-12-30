@@ -10,6 +10,16 @@ Mudança aditiva (Fase P2 de rapida-code-generator#388, issue #130). Sem mudanç
 - Por padrão as regras só **avisam**, para não quebrar o acervo. Com `bun index.ts <projeto> <saída> --strict` viram erro e a montagem sai com código 1. Os casos ambíguos de `coluna-sem-campo` (vários forms no mesmo endpoint, coluna citada no código complementar do backend, que pode ser calculada) continuam aviso mesmo com `--strict`.
 - Novo export `checkEndpointReferences` em `src/utils/endpoint-references.ts`; a lista `SYSTEM_ENDPOINT_ROOTS` vem dos `@Controller(...)` do gerador (`bdeacade`) e precisa acompanhá-lo.
 
+## 10.9.1
+
+### 📝 Convenção dos textos legíveis em JSDoc
+
+Só comentários (JSDoc); nenhum tipo nem schema muda. Sem projeto afetado em `rapida-projects` e `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte. Issue #126.
+
+- `IBusinessRule`: `rule.description` e `subrules[].description` são uma frase de negócio, sem nome de campo técnico, endpoint, fórmula com identificadores nem tag de XML; o detalhe técnico vai em `implementation.details`.
+- `IForm.userStory`, `IList.userStory` e `IKanban.userStory`: propósito da tela, mostrado no documento funcional. `IList.description` é exibida na tela e também entra no documento (sem ela, o documento usa o `userStory` e, só se ele faltar, deduz o propósito do form relacionado).
+- `elementDescription` (todos os `form-*.interface.ts`): ajuda do campo, mostrada ao usuário e no documento.
+
 ## 10.9.0
 
 ### ✨ Diagnóstico da validação legível por máquina, com todos os erros, sugestão e saída JSON

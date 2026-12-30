@@ -12,6 +12,7 @@ export interface IKanban {
   id: string;
   relatedFormId?: string; // <-- NOVO: ID do formulário relacionado para criar/editar cards
   boardsProperty: IFormAutocomplete;
+  /** Propósito do quadro, em linguagem de negócio, para quem decide o que ele faz. O documento funcional mostra este texto. */
   userStory?: string;
   guards?: string[];
   dataSource: IApiRequest;

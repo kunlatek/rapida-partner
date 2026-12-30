@@ -25,6 +25,7 @@ export interface IFormAutocomplete {
   /** Com `isMultiple`, o texto digitado que não está nas opções vira um valor novo, guardado como está. */
   allowCustomValues?: boolean;
   businessRules?: IBusinessRule[];
+  /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
   elementsToClearOnValueChange?: string[];
   space?: 1 | 2 | 3 | 4;
