@@ -1,0 +1,25 @@
+{
+  "$id": "calculated-field.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "formula": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "when": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string" },
+          "value": {},
+          "comparisonOperator": { "enum": ["===", ">", ">=", "in", "<", "<=", "!==", "nin"] },
+          "logicalOperator": { "enum": ["&&", "!", "nor", "||"] }
+        },
+        "required": ["key", "comparisonOperator"]
+      }
+    },
+    "onlyWhenEmpty": { "type": "boolean" }
+  },
+  "required": ["formula"],
+  "additionalProperties": false
+}

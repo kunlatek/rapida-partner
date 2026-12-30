@@ -1,6 +1,7 @@
 import type { TTranslatable } from "./translatable.interface";
 import type { IFormCondition } from "./condition.interface";
 import type { IBusinessRule } from "./project.interface";
+import type { ICalculatedField } from "./calculated-field.interface";
 
 export interface IFormDatePicker {
   type: "datepicker";
@@ -17,6 +18,8 @@ export interface IFormDatePicker {
   conditions?: IFormCondition;
   todo?: string;
   businessRules?: IBusinessRule[];
+  /** Valor calculado por fórmula; o campo aparece desabilitado e o backend recalcula. */
+  calculated?: ICalculatedField;
   /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
   space?: 1 | 2 | 3 | 4;

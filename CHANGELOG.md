@@ -1,6 +1,6 @@
 # Changelog
 
-## 10.2.2
+## 10.4.1
 
 ### 📝 Convenção dos textos legíveis em JSDoc
 
@@ -9,6 +9,18 @@ Só comentários (JSDoc); nenhum tipo nem schema muda. Sem projeto afetado em `r
 - `IBusinessRule`: `rule.description` e `subrules[].description` são uma frase de negócio, sem nome de campo técnico, endpoint, fórmula com identificadores nem tag de XML; o detalhe técnico vai em `implementation.details`.
 - `IForm.userStory`, `IList.userStory` e `IKanban.userStory`: propósito da tela, mostrado no documento funcional. `IList.description` é exibida na tela e também entra no documento (sem ela, o documento deduz o propósito do form relacionado).
 - `elementDescription` (todos os `form-*.interface.ts`): ajuda do campo, mostrada ao usuário e no documento.
+
+## 10.4.0
+
+### ✨ Campo calculado por fórmula em `numeric` e `datepicker`
+
+Mudança aditiva (rapida-partner#128; gerador em rapida-code-generator#386 e gate em rapida-projects#345). Sem o campo novo, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`).
+
+- `IFormNumericInput.calculated` e `IFormDatePicker.calculated` (`ICalculatedField`, em `src/interfaces/calculated-field.interface.ts`): `formula` (texto numa gramática fechada: nomes de campos do form, números, `+ - * /`, parênteses, `soma(<campo array>, <expressão>)` e, no datepicker, `<campo de data> + N dias`), `when` opcional e `onlyWhenEmpty` opcional.
+- `when` reaproveita `IConditionElement[]` (o mesmo formato de `conditions`), em vez de um texto novo: o schema valida a forma e o gerador não precisa de uma segunda gramática. Decisão técnica desta entrega, registrada na issue.
+- `calculated-field.ref.json` novo, ligado a `form-numeric.ref.json` e `form-datepicker.ref.json`. `form-one-of.ref.json` recusa `calculated` em qualquer elemento que não seja `numeric` ou `datepicker`.
+- O comentário da interface documenta o que o gerador deve fazer: campo desabilitado e recalculado ao vivo na tela; backend recalcula ao criar e ao editar, ignorando o valor do cliente. A conferência de que os nomes da fórmula existem no form fica no gerador.
+- A versão entrega só a tipagem e a validação de forma.
 
 ## 10.2.1
 
