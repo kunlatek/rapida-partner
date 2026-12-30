@@ -1,5 +1,16 @@
 # Changelog
 
+## 10.1.0
+
+### ✨ Elemento de ponto no mapa (`mapPoint`)
+
+Mudança aditiva (kunlatek/rapida-partner#124, Fase 3 de kunlatek/rapida-code-generator#320, decisão humana de 29/12/2026 na #373). Nenhum projeto existente muda: `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte antes e depois.
+
+- Novo elemento de form `IFormMapPoint` (`type: "mapPoint"`, `src/interfaces/form-map-point.interface.ts`), com `src/schemas/form-map-point.ref.json` ligado a `form-one-of.ref.json` (vale no nível de cima do form e dentro de `fieldset`, `tab` e `array`) e à união `IFormElement`. Campos: `name`, `label`, `tooltip`, `isDisabled`, `isDisabledOnUpdate`, `isHidden`, `isRequired`, `conditions`, `businessRules`, `todo`, `elementDescription` e `space`. O schema recusa chave desconhecida.
+- O valor que o elemento guarda no campo `name` é `{ latitude, longitude }` (`IMapPointValue`, o mesmo formato de `IStoreSettings.location`). Na configuração da loja, o elemento com `name: "location"` preenche `IStoreSettings.location` (documentado em `IStoreSettings`).
+- O gerador ainda não desenha o elemento: a entrega dele (mapa com Leaflet/OpenStreetMap, sem chave) é a kunlatek/rapida-code-generator#380. Até lá, um form que use `mapPoint` monta e valida, mas o gerador não o renderiza.
+- Teste novo `src/schemas/form-map-point.test.ts`.
+
 ## 10.0.0
 
 ### ⚠️ Contrato restrito ao que o gerador entrega

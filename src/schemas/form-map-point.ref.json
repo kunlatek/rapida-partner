@@ -1,0 +1,51 @@
+{
+  "$id": "form-map-point.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "mapPoint"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "$ref": "translatable.ref.json"
+    },
+    "tooltip": {
+      "$ref": "translatable.ref.json"
+    },
+    "isDisabled": {
+      "type": "boolean"
+    },
+    "isDisabledOnUpdate": {
+      "type": "boolean"
+    },
+    "isHidden": {
+      "type": "boolean"
+    },
+    "isRequired": {
+      "type": "boolean"
+    },
+    "conditions": {
+      "$ref": "condition.ref.json"
+    },
+    "businessRules": {
+      "$ref": "business-rules.ref.json"
+    },
+    "todo": {
+      "type": "string"
+    },
+    "space": {
+      "type": "number",
+      "enum": [1, 2, 3, 4]
+    },
+    "elementDescription": {
+      "type": "string"
+    }
+  },
+  "required": ["type", "name", "label"],
+  "additionalProperties": false
+}
