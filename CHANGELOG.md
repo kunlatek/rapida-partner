@@ -1,6 +1,6 @@
 # Changelog
 
-## 10.4.1
+## 10.9.1
 
 ### 📝 Convenção dos textos legíveis em JSDoc
 
@@ -9,6 +9,19 @@ Só comentários (JSDoc); nenhum tipo nem schema muda. Sem projeto afetado em `r
 - `IBusinessRule`: `rule.description` e `subrules[].description` são uma frase de negócio, sem nome de campo técnico, endpoint, fórmula com identificadores nem tag de XML; o detalhe técnico vai em `implementation.details`.
 - `IForm.userStory`, `IList.userStory` e `IKanban.userStory`: propósito da tela, mostrado no documento funcional. `IList.description` é exibida na tela e também entra no documento (sem ela, o documento usa o `userStory` e, só se ele faltar, deduz o propósito do form relacionado).
 - `elementDescription` (todos os `form-*.interface.ts`): ajuda do campo, mostrada ao usuário e no documento.
+
+## 10.9.0
+
+### ✨ Diagnóstico da validação legível por máquina, com todos os erros, sugestão e saída JSON
+
+Mudança aditiva (Fase P1 de rapida-code-generator#388, issue #129). Sem mudança nos tipos da DSL; `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte.
+
+- `validateProjectJson` passa a validar com `allErrors` e a imprimir um diagnóstico legível por erro real, em vez da lista crua do ajv. Antes, em `oneOf` sem `allErrors`, um erro escondia os outros (o `label` ausente de `elements[1]` não aparecia quando `elements[0].type` era inválido).
+- Em `oneOf`/`anyOf` com discriminador (`type` do element, `componentType`), só o ramo do valor declarado é reportado. Valor fora de todos os ramos vira um diagnóstico único com os valores aceitos (`expected`) e o mais próximo (`suggestion`).
+- Novos exports em `src/utils/json.ts`: `validateProjectJsonDiagnostics` e o tipo `IValidationDiagnostic` (`severity`, `code`, `path`, `readablePath` com os ids de módulo e componente, `message`, `expected`, `received`, `suggestion`). Detalhes em `src/utils/validation-diagnostics.ts`.
+- `bun index.ts <projeto> <saída> --report <arquivo.json>` grava `{ valid, errors[], warnings[] }`, com os avisos de `check*References` no mesmo formato. O código de saída e o resumo no console continuam.
+- Custo: o ajv com `allErrors` e `verbose` leva cerca de 15% a mais para compilar e validar o maior projeto montável (`movieBackoffice`, 2,6 MB de JSON: ~770 ms → ~900 ms).
+- Os testes de `specialDates` (`store-settings.test.ts`) passam a conferir o caminho legível do diagnóstico no lugar do texto cru do ajv.
 
 ## 10.4.0
 

@@ -46,13 +46,13 @@ test("specialDates: sem o campo o projeto continua montando", () => {
 });
 
 test.each([
-  ["dia aberto sem horário", [{ date: "2026-12-24" }], "else/required"],
-  ["dia explicitamente aberto sem horário", [{ date: "2026-12-24", closed: false, opensAt: "09:00" }], "else/required"],
-  ["data fora do formato AAAA-MM-DD", [{ date: "25/12/2026", closed: true }], "date/pattern"],
-  ["mês inexistente", [{ date: "2026-13-01", closed: true }], "date/pattern"],
-  ["hora 24:00", [{ date: "2026-12-24", opensAt: "24:00", closesAt: "13:00" }], "opensAt/pattern"],
-  ["minuto 60", [{ date: "2026-12-24", opensAt: "09:00", closesAt: "12:60" }], "closesAt/pattern"],
-  ["campo desconhecido", [{ date: "2026-12-24", closed: true, name: "Natal" }], "additional properties"],
+  ["dia aberto sem horário", [{ date: "2026-12-24" }], "specialDates[0].opensAt: Propriedade obrigatória ausente"],
+  ["dia explicitamente aberto sem horário", [{ date: "2026-12-24", closed: false, opensAt: "09:00" }], "specialDates[0].closesAt: Propriedade obrigatória ausente"],
+  ["data fora do formato AAAA-MM-DD", [{ date: "25/12/2026", closed: true }], "specialDates[0].date: Valor"],
+  ["mês inexistente", [{ date: "2026-13-01", closed: true }], "specialDates[0].date: Valor"],
+  ["hora 24:00", [{ date: "2026-12-24", opensAt: "24:00", closesAt: "13:00" }], "specialDates[0].opensAt: Valor"],
+  ["minuto 60", [{ date: "2026-12-24", opensAt: "09:00", closesAt: "12:60" }], "specialDates[0].closesAt: Valor"],
+  ["campo desconhecido", [{ date: "2026-12-24", closed: true, name: "Natal" }], "specialDates[0].name: Propriedade desconhecida"],
 ])("specialDates: recusa %s", (_nome, dates, motivo) => {
   const result = assemble(dates);
   expect(result.code).toBe(1);
