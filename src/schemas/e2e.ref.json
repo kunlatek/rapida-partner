@@ -4,11 +4,7 @@
   "properties": {
     "framework": {
       "type": "string",
-      "enum": [
-        "cypress",
-        "playwright",
-        "webdriverio"
-      ]
+      "enum": ["playwright"]
     },
     "moduleId": {
       "type": "string"

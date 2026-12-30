@@ -16,23 +16,11 @@
     },
     "framework": {
       "type": "string",
-      "enum": [
-        "angular",
-        "flutter",
-        "react",
-        "reactnative",
-        "svelte",
-        "vue"
-      ]
+      "enum": ["angular", "reactnative"]
     },
     "uiKit": {
       "type": "string",
-      "enum": [
-        "antdesign",
-        "bootstrap",
-        "material",
-        "flowbite"
-      ]
+      "enum": ["flowbite"]
     },
     "logoPath": {
       "type": "string"

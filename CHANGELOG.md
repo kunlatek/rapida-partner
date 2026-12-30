@@ -1,5 +1,55 @@
 # Changelog
 
+## 10.0.0
+
+### ⚠️ Contrato restrito ao que o gerador entrega
+
+Breaking change (kunlatek/rapida-partner#125, ponto 4 da avaliação de produto de 29/12/2026; decisão humana: valores inexistentes saem, parciais ficam como experimentais com aviso, em andamento ficam sem aviso). O contrato prometia tecnologias que o `rapida-code-generator` não implementa: umas falhavam depois de o frontend já estar escrito, outras eram ignoradas em silêncio (`uiKit: "material"` saía Flowbite, `storage.provider: "azure"` virava armazenamento local). `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte antes e depois.
+
+**Saíram do tipo e do JSON Schema** (um `IProject` que os use falha no `tsc` e na validação):
+
+- `IFrontend.framework`: `flutter`, `react`, `svelte`, `vue`.
+- `IFrontend.uiKit`: `antdesign`, `bootstrap`, `material` (continua obrigatório, só `"flowbite"`).
+- `IBackend.framework` e `backendComplementaryCode.framework`: `functions`, `lambda`, `laravel`, `dotnet`.
+- `frontendComplementaryCode.framework`: `flutter`, `react`, `svelte`, `vue`.
+- `IDatabase.provider`: `mariadb`, `oracle`, `postgresql`, `mysql`, `sqlite`, `sqlserver` (continua obrigatório, só `"mongodb"`).
+- `IStorage.provider`: `azure`.
+- `IPaymentGateway.provider`: `pagSeguro`, `unionPay` (o schema agora também restringe a `mercadoPago` e `asaas`).
+- `IE2e.framework`: `cypress`, `webdriverio`.
+- `IProject.skeleton`: `socialNetwork`.
+- `deepseekIntegration.service`: `embedding`, `custom`; `openaiIntegration.service`: `embedding`, `custom`, `cost`; `mongodbIntegration.service`: `embedding`, `custom`, `chat`.
+- `IFrontendFrameworkStructure`, `IBackendFrameworkStructure`, os dois `*-framework-structure.schema.json` e os caminhos de `src/utils/path.ts` (código morto, sem consumidor).
+
+**Experimentais** (continuam aceitos; a montagem imprime `Aviso:` dizendo o que o gerador não entrega, sem falhar):
+
+- `IFrontend.framework: "reactnative"` e `frontendComplementaryCode.framework: "reactnative"`.
+- `skeleton: "marketplace" | "service" | "landingPage"` e `IBackend.service`.
+- `IStorage.provider: "s3"` (o upload gerado usa o armazenamento local).
+- `aiAgentConfig.infrastructure.messengers: ["telegram"]`.
+- `IForm.sendMessage` (o gerador não lê o campo).
+
+**Em andamento, sem aviso:** `skeleton: "courier"` e `IPaymentGateway.provider: "asaas"`.
+
+**Novo:** `src/utils/support-matrix.ts` exporta `supportMatrix` (`supported`, `experimental` com o motivo e `inProgress` por campo), `acceptedValues` e `checkSupportMatrix`. Fica fora de `src/constants` para ir no pacote npm. É a fonte dos avisos da montagem e o que o gerador e o formulário de cadastro de projetos podem consumir. O teste `support-matrix.test.ts` garante que cada união do TypeScript e cada `enum` do schema são iguais à matriz (fecha o N2 de `docs/architecture-review-2026-11-16.md` para estes campos).
+
+**Migração:**
+
+| Valor removido | Troque por |
+|---|---|
+| `framework` do frontend `flutter`, `react`, `svelte`, `vue` | `angular` (ou `reactnative` para app móvel, experimental) |
+| `uiKit` `antdesign`, `bootstrap`, `material` | `flowbite` |
+| `framework` do backend `functions`, `lambda`, `laravel`, `dotnet` | `nest` |
+| `database.provider` `mariadb`, `oracle`, `postgresql`, `mysql`, `sqlite`, `sqlserver` | `mongodb` |
+| `storage.provider` `azure` | `gcs` (ou `s3`, experimental) |
+| `paymentGateways[].provider` `pagSeguro`, `unionPay` | `mercadoPago` (ou `asaas`) |
+| `e2e.framework` `cypress`, `webdriverio` | `playwright` |
+| `skeleton` `socialNetwork` | sem equivalente: use `landingPage` (experimental) ou remova |
+| `service` das integrações de IA que saíram | sem equivalente: remover o bloco |
+| `frontendComplementaryCode.framework` / `backendComplementaryCode.framework` removidos | `angular` / `nest`, ou remover o código complementar |
+| `IFrontendFrameworkStructure`, `IBackendFrameworkStructure` | sem equivalente: remover o import |
+
+No acervo `rapida-projects`, só 4 arquivos legados (que já não carregam na `main`) usam valores removidos. A atualização do acervo está em kunlatek/rapida-projects#328 e a falha antecipada no gerador em kunlatek/rapida-code-generator#384.
+
 ## 9.14.1
 
 ### 🐛 Mercado Pago recusado junto do Asaas em multiStore, mesmo sem paymentSplit
