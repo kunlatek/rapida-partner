@@ -1,6 +1,6 @@
 # Changelog
 
-## 10.5.0
+## 10.6.0
 
 ### ✨ Ciclo de vida do registro: `IForm.statusFlow`
 
@@ -10,6 +10,17 @@ Mudança aditiva (rapida-partner#133; gerador em rapida-code-generator#393 e gat
 - `when` de `requires` reaproveita `IConditionElement[]`, a mesma forma de `calculated.when` (rapida-partner#128), em vez de um texto novo. `message` é `TTranslatable`.
 - `status-flow.ref.json` novo, ligado a `form.ref.json`; recusa `moves` vazio ou com origem sem destino, `requires` sem `enteringAny` ou `fields`, `lockedIn` e `systemOnly` vazios e chaves desconhecidas.
 - O comentário da interface documenta o que o gerador deve fazer: a API recusa transição fora de `moves` e entrada sem os campos de `requires` com 400 e a `message`; `update`/`delete` em `lockedIn` respondem 409; campos `systemOnly` vindos do cliente são descartados; a tela e o kanban só oferecem as transições válidas e desabilitam o form em `lockedIn`. A conferência de que as situações existem nas opções do campo e de que os campos citados existem no form fica no gerador.
+
+## 10.4.0
+
+### ✨ Campo calculado por fórmula em `numeric` e `datepicker`
+
+Mudança aditiva (rapida-partner#128; gerador em rapida-code-generator#386 e gate em rapida-projects#345). Sem o campo novo, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`).
+
+- `IFormNumericInput.calculated` e `IFormDatePicker.calculated` (`ICalculatedField`, em `src/interfaces/calculated-field.interface.ts`): `formula` (texto numa gramática fechada: nomes de campos do form, números, `+ - * /`, parênteses, `soma(<campo array>, <expressão>)` e, no datepicker, `<campo de data> + N dias`), `when` opcional e `onlyWhenEmpty` opcional.
+- `when` reaproveita `IConditionElement[]` (o mesmo formato de `conditions`), em vez de um texto novo: o schema valida a forma e o gerador não precisa de uma segunda gramática. Decisão técnica desta entrega, registrada na issue.
+- `calculated-field.ref.json` novo, ligado a `form-numeric.ref.json` e `form-datepicker.ref.json`. `form-one-of.ref.json` recusa `calculated` em qualquer elemento que não seja `numeric` ou `datepicker`.
+- O comentário da interface documenta o que o gerador deve fazer: campo desabilitado e recalculado ao vivo na tela; backend recalcula ao criar e ao editar, ignorando o valor do cliente. A conferência de que os nomes da fórmula existem no form fica no gerador.
 - A versão entrega só a tipagem e a validação de forma.
 
 ## 10.2.1
