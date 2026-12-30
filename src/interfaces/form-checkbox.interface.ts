@@ -17,6 +17,7 @@ export interface IFormCheckbox {
   conditions?: IFormCondition;
   todo?: string;
   businessRules?: IBusinessRule[];
+  /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
   space?: 1 | 2 | 3 | 4;
   display?: TChoiceDisplay; // ver choice-display.interface.ts

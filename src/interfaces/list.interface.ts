@@ -12,7 +12,9 @@ export interface IList {
   componentType: "list";
   id: string; // named according to component file name (<id>.<componentType>.ts)
   title: TTranslatable;
-  description?: TTranslatable; // frase abaixo do título da lista, dizendo para que ela serve
+  /** Frase abaixo do título da lista, dizendo para que ela serve. É exibida na tela e entra no documento funcional; sem ela, o documento usa o `userStory` e, se ele também faltar, deduz o propósito a partir do form relacionado. */
+  description?: TTranslatable;
+  /** Propósito da lista, em linguagem de negócio, para quem decide o que ela mostra. */
   userStory?: string;
   guards?: string[];
   dataSource: IApiRequest;
