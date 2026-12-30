@@ -213,6 +213,7 @@ export interface IStoreSettings extends Partial<Record<Exclude<TStoreFeatureTogg
   // ao cliente; vazio usa address.
   pickupAddress?: string;
   // Só tem efeito com a funcionalidade "courierDelivery": o ponto da loja no mapa e a busca de entregador.
+  // No form de configuração da loja, o ponto é marcado por um elemento `mapPoint` com `name: "location"`.
   location?: IStoreLocation;
   courierSearch?: IStoreCourierSearch;
   // Só tem efeito com a funcionalidade "districtDelivery": cidades atendidas,
