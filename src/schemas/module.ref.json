@@ -24,6 +24,10 @@
       "recordScope": {
         "$ref": "record-scope.ref.json"
       },
+      "permissions": {
+        "type": "array",
+        "items": { "$ref": "module-permission.ref.json" }
+      },
       "storeOrdersBoard": {
         "type": "object",
         "properties": {

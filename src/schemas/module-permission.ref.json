@@ -1,0 +1,23 @@
+{
+  "$id": "module-permission.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "role": { "type": "string", "minLength": 1 },
+    "access": { "$ref": "role-access.ref.json" },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entity": { "type": "string", "minLength": 1 },
+          "access": { "$ref": "role-access.ref.json" }
+        },
+        "required": ["entity", "access"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["role", "access"],
+  "additionalProperties": false
+}

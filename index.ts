@@ -8,6 +8,7 @@ import { checkStoreReferences } from "./src/utils/store-references";
 import { assertStoreDirectory } from "./src/utils/store-directory-references";
 import { assertStorePaymentSplit } from "./src/utils/store-payment-split-references";
 import { assertCourierProject } from "./src/utils/courier-references";
+import { assertProjectRoles } from "./src/utils/project-roles-references";
 import { assertTableOrdering } from "./src/utils/table-ordering-references";
 import { assertWorkspaceAdministrator } from "./src/utils/workspace-signup-references";
 import type { IProject } from "./src/interfaces/project.interface";
@@ -81,6 +82,7 @@ async function main() {
     assertStoreDirectory(project);
     assertStorePaymentSplit(project);
     assertCourierProject(project);
+    assertProjectRoles(project);
 
     // Generate JSON from project
     const jsonString = tsProjectToJsonProject(project, outputPath);
