@@ -1,5 +1,17 @@
 # Changelog
 
+## 9.15.0
+
+### ✨ Código sequencial por agrupador: `IFormInput.sequence`
+
+Mudança aditiva (rapida-partner#135; gerador em rapida-code-generator#395 e gate em rapida-projects#344). Sem o campo novo, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`).
+
+- `IFormInput.sequence` (`IFieldSequence`, em `src/interfaces/field-sequence.interface.ts`): `format` (obrigatório; precisa trazer `{nº}` ou `{nº:N}`, e aceita `{campo}`, `{campo.relacionado}` e `{ano}`), `countsWithin` (campo que define o grupo; sem ele, o grupo é o workspace), `restartsEvery: "year"` e `startsAt` (inteiro a partir de 0; padrão 1).
+- Só vale em input de texto (`text`, `char`, `nchar`, `varchar`, `varchar2` e `nvarchar`): `form-input.ref.json` recusa `sequence` nos demais `dataType`. Em elementos que não são `input`, o campo continua sendo ignorado, como qualquer chave desconhecida.
+- `field-sequence.ref.json` novo, ligado a `form-input.ref.json`.
+- O comentário da interface documenta o que o gerador deve fazer: campo desabilitado na tela, com o código aparecendo depois de salvar; o backend atribui o número no `create` com contador atômico, sem repetir mesmo com exclusão ou criação simultânea; o valor enviado pelo cliente é ignorado; o código não muda no `update`. A conferência de que os campos citados em `format` e `countsWithin` existem no form fica no gerador.
+- A versão entrega só a tipagem e a validação de forma.
+
 ## 9.14.1
 
 ### 🐛 Mercado Pago recusado junto do Asaas em multiStore, mesmo sem paymentSplit
