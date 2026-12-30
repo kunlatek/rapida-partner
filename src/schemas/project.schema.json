@@ -20,7 +20,6 @@
         "marketplace",
         "referralCommerce",
         "landingPage",
-        "socialNetwork",
         "service",
         "aiAgent",
         "courier"
@@ -295,7 +294,7 @@
           },
           "service": {
             "type": "string",
-            "enum": ["embedding", "chat", "custom", "cost"]
+            "enum": ["chat", "cost"]
           }
         },
         "required": ["apiKey", "service"]
@@ -328,7 +327,7 @@
           },
           "service": {
             "type": "string",
-            "enum": ["embedding", "chat", "custom", "cost", "transcription"]
+            "enum": ["chat", "transcription"]
           }
         },
         "required": ["apiKey", "service"]
@@ -356,7 +355,7 @@
           },
           "service": {
             "type": "string",
-            "enum": ["embedding", "chat", "custom", "cost"]
+            "enum": ["cost"]
           }
         },
         "required": ["service"]
