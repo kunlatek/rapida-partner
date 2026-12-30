@@ -1,6 +1,7 @@
 import type { TTranslatable } from "./translatable.interface";
 import type { IFormCondition } from "./condition.interface";
 import type { IBusinessRule } from "./project.interface";
+import type { ICalculatedField } from "./calculated-field.interface";
 
 export interface IFormNumericInput {
   type: "numeric";
@@ -25,4 +26,6 @@ export interface IFormNumericInput {
   conditions?: IFormCondition;
   todo?: string;
   businessRules?: IBusinessRule[];
+  /** Valor calculado por fórmula; o campo aparece desabilitado e o backend recalcula. */
+  calculated?: ICalculatedField;
 }

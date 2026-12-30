@@ -1,6 +1,6 @@
 # Changelog
 
-## 10.7.0
+## 10.8.0
 
 ### ✨ Código sequencial por agrupador: `IFormInput.sequence`
 
@@ -10,6 +10,17 @@ Mudança aditiva (rapida-partner#135; gerador em rapida-code-generator#395 e gat
 - Só vale em input de texto (`text`, `char`, `nchar`, `varchar`, `varchar2` e `nvarchar`): `form-input.ref.json` recusa `sequence` nos demais `dataType`. Em elementos que não são `input`, o campo continua sendo ignorado, como qualquer chave desconhecida.
 - `field-sequence.ref.json` novo, ligado a `form-input.ref.json`.
 - O comentário da interface documenta o que o gerador deve fazer: campo desabilitado na tela, com o código aparecendo depois de salvar; o backend atribui o número no `create` com contador atômico, sem repetir mesmo com exclusão ou criação simultânea; o valor enviado pelo cliente é ignorado; o código não muda no `update`. A conferência de que os campos citados em `format` e `countsWithin` existem no form fica no gerador.
+
+## 10.4.0
+
+### ✨ Campo calculado por fórmula em `numeric` e `datepicker`
+
+Mudança aditiva (rapida-partner#128; gerador em rapida-code-generator#386 e gate em rapida-projects#345). Sem o campo novo, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`).
+
+- `IFormNumericInput.calculated` e `IFormDatePicker.calculated` (`ICalculatedField`, em `src/interfaces/calculated-field.interface.ts`): `formula` (texto numa gramática fechada: nomes de campos do form, números, `+ - * /`, parênteses, `soma(<campo array>, <expressão>)` e, no datepicker, `<campo de data> + N dias`), `when` opcional e `onlyWhenEmpty` opcional.
+- `when` reaproveita `IConditionElement[]` (o mesmo formato de `conditions`), em vez de um texto novo: o schema valida a forma e o gerador não precisa de uma segunda gramática. Decisão técnica desta entrega, registrada na issue.
+- `calculated-field.ref.json` novo, ligado a `form-numeric.ref.json` e `form-datepicker.ref.json`. `form-one-of.ref.json` recusa `calculated` em qualquer elemento que não seja `numeric` ou `datepicker`.
+- O comentário da interface documenta o que o gerador deve fazer: campo desabilitado e recalculado ao vivo na tela; backend recalcula ao criar e ao editar, ignorando o valor do cliente. A conferência de que os nomes da fórmula existem no form fica no gerador.
 - A versão entrega só a tipagem e a validação de forma.
 
 ## 10.2.1
