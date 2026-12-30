@@ -1,6 +1,6 @@
 # Changelog
 
-## 9.15.0
+## 10.7.0
 
 ### ✨ Código sequencial por agrupador: `IFormInput.sequence`
 
@@ -11,6 +11,89 @@ Mudança aditiva (rapida-partner#135; gerador em rapida-code-generator#395 e gat
 - `field-sequence.ref.json` novo, ligado a `form-input.ref.json`.
 - O comentário da interface documenta o que o gerador deve fazer: campo desabilitado na tela, com o código aparecendo depois de salvar; o backend atribui o número no `create` com contador atômico, sem repetir mesmo com exclusão ou criação simultânea; o valor enviado pelo cliente é ignorado; o código não muda no `update`. A conferência de que os campos citados em `format` e `countsWithin` existem no form fica no gerador.
 - A versão entrega só a tipagem e a validação de forma.
+
+## 10.2.1
+
+### 📝 Guia da DSL para IA escrever `IProject`
+
+Mudança só de documentação e teste (kunlatek/rapida-partner#131, Fase P3 de kunlatek/rapida-code-generator#388). Nenhuma interface, schema ou `index.ts` muda: `rapidaObject.json` de `movieBackoffice` idêntico byte a byte antes e depois.
+
+- Novo `docs/llm-guide.md`: modelo mental (`IProject` → `modules` → `components` → `elements` → `contracts`), tabela do que o gerador suporta (da matriz `src/utils/support-matrix.ts`, com experimentais marcados), receita mínima de backoffice (autenticação, permissão, form, lista e autocomplete por `optionsApi`), convenções e como ler o diagnóstico da montagem.
+- O guia entra no pacote npm (`files` ganha `docs/llm-guide.md`) e o README aponta para ele.
+- `prompt.md` removido: era um pedido antigo para gerar cards de kanban em outro projeto (`rapida-v`), com caminho absoluto de outra máquina, e não descrevia a DSL.
+- Teste novo `src/utils/llm-guide.test.ts`: extrai os blocos `json schema=<arquivo>` do guia e valida cada um contra o schema do pacote (a receita inteira contra `project.schema.json`), prova que um valor removido do contrato (`uiKit: "material"`, `provider: "postgresql"`, `skeleton: "socialNetwork"`) faz a receita falhar e confere que o guia cita todos os valores da matriz de suporte.
+- A receita declara o que o gerador exige mesmo sem uso: `flows.profiles` (`personProfile` e `companyProfile`), `/api/v1` em `apiBaseUrl` e `baseUrl` e `backend.storage` (`gcs`); o teste confere os três. A seção da receita avisa que o exemplo `movieBackoffice.ts` precisa dos arquivos de `src/constants/secrets`, que não estão no git nem no npm.
+
+## 10.2.0
+
+### ✨ `IE2e.moduleId` opcional: sem ele, o e2e cobre todos os módulos
+
+Mudança aditiva (kunlatek/rapida-partner#132, Fase P4 de kunlatek/rapida-code-generator#388). Nenhum projeto existente muda: nenhum projeto do acervo liga o `e2e` (está comentado em `movieBackoffice`), e `rapidaObject.json` de `movieBackoffice` fica idêntico byte a byte antes e depois.
+
+- `IE2e.moduleId` passa a `moduleId?: string` (`src/interfaces/e2e.interface.ts`) e sai de `required` em `src/schemas/e2e.ref.json`. `e2e: { framework: "playwright" }` monta e valida. Com `moduleId`, o comportamento é o de hoje.
+- O comentário do tipo diz o que a ausência significa: o gerador cobre todos os módulos do projeto. Quem passa a gerar specs de todos os módulos é a kunlatek/rapida-code-generator#389; até lá, um projeto sem `moduleId` monta e valida, mas o gerador ainda não cobre mais de um módulo.
+- Teste novo `src/schemas/e2e-module-id.test.ts` (tipo, schema do e2e e `IProject`). A igualdade entre a união `framework` e o `enum` do schema já está em `src/utils/support-matrix.test.ts` (#125).
+
+## 10.1.0
+
+### ✨ Elemento de ponto no mapa (`mapPoint`)
+
+Mudança aditiva (kunlatek/rapida-partner#124, Fase 3 de kunlatek/rapida-code-generator#320, decisão humana de 29/12/2026 na #373). Nenhum projeto existente muda: `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte antes e depois.
+
+- Novo elemento de form `IFormMapPoint` (`type: "mapPoint"`, `src/interfaces/form-map-point.interface.ts`), com `src/schemas/form-map-point.ref.json` ligado a `form-one-of.ref.json` (vale no nível de cima do form e dentro de `fieldset`, `tab` e `array`) e à união `IFormElement`. Campos: `name`, `label`, `tooltip`, `isDisabled`, `isDisabledOnUpdate`, `isHidden`, `isRequired`, `conditions`, `businessRules`, `todo`, `elementDescription` e `space`. O schema recusa chave desconhecida.
+- O valor que o elemento guarda no campo `name` é `{ latitude, longitude }` (`IMapPointValue`, o mesmo formato de `IStoreSettings.location`). Na configuração da loja, o elemento com `name: "location"` preenche `IStoreSettings.location` (documentado em `IStoreSettings`).
+- O gerador ainda não desenha o elemento: a entrega dele (mapa com Leaflet/OpenStreetMap, sem chave) é a kunlatek/rapida-code-generator#380. Até lá, um form que use `mapPoint` monta e valida, mas o gerador não o renderiza.
+- Teste novo `src/schemas/form-map-point.test.ts`.
+
+## 10.0.0
+
+### ⚠️ Contrato restrito ao que o gerador entrega
+
+Breaking change (kunlatek/rapida-partner#125, ponto 4 da avaliação de produto de 29/12/2026; decisão humana: valores inexistentes saem, parciais ficam como experimentais com aviso, em andamento ficam sem aviso). O contrato prometia tecnologias que o `rapida-code-generator` não implementa: umas falhavam depois de o frontend já estar escrito, outras eram ignoradas em silêncio (`uiKit: "material"` saía Flowbite, `storage.provider: "azure"` virava armazenamento local). `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte antes e depois.
+
+**Saíram do tipo e do JSON Schema** (um `IProject` que os use falha no `tsc` e na validação):
+
+- `IFrontend.framework`: `flutter`, `react`, `svelte`, `vue`.
+- `IFrontend.uiKit`: `antdesign`, `bootstrap`, `material` (continua obrigatório, só `"flowbite"`).
+- `IBackend.framework` e `backendComplementaryCode.framework`: `functions`, `lambda`, `laravel`, `dotnet`.
+- `frontendComplementaryCode.framework`: `flutter`, `react`, `svelte`, `vue`.
+- `IDatabase.provider`: `mariadb`, `oracle`, `postgresql`, `mysql`, `sqlite`, `sqlserver` (continua obrigatório, só `"mongodb"`).
+- `IStorage.provider`: `azure`.
+- `IPaymentGateway.provider`: `pagSeguro`, `unionPay` (o schema agora também restringe a `mercadoPago` e `asaas`).
+- `IE2e.framework`: `cypress`, `webdriverio`.
+- `IProject.skeleton`: `socialNetwork`.
+- `deepseekIntegration.service`: `embedding`, `custom`; `openaiIntegration.service`: `embedding`, `custom`, `cost`; `mongodbIntegration.service`: `embedding`, `custom`, `chat`.
+- `IFrontendFrameworkStructure`, `IBackendFrameworkStructure`, os dois `*-framework-structure.schema.json` e os caminhos de `src/utils/path.ts` (código morto, sem consumidor).
+
+**Experimentais** (continuam aceitos; a montagem imprime `Aviso:` dizendo o que o gerador não entrega, sem falhar):
+
+- `IFrontend.framework: "reactnative"` e `frontendComplementaryCode.framework: "reactnative"`.
+- `skeleton: "marketplace" | "service" | "landingPage"` e `IBackend.service`.
+- `IStorage.provider: "s3"` (o upload gerado usa o armazenamento local).
+- `aiAgentConfig.infrastructure.messengers: ["telegram"]`.
+- `IForm.sendMessage` (o gerador não lê o campo).
+
+**Em andamento, sem aviso:** `skeleton: "courier"` e `IPaymentGateway.provider: "asaas"`.
+
+**Novo:** `src/utils/support-matrix.ts` exporta `supportMatrix` (`supported`, `experimental` com o motivo e `inProgress` por campo), `acceptedValues` e `checkSupportMatrix`. Fica fora de `src/constants` para ir no pacote npm. É a fonte dos avisos da montagem e o que o gerador e o formulário de cadastro de projetos podem consumir. O teste `support-matrix.test.ts` garante que cada união do TypeScript e cada `enum` do schema são iguais à matriz (fecha o N2 de `docs/architecture-review-2026-11-16.md` para estes campos).
+
+**Migração:**
+
+| Valor removido | Troque por |
+|---|---|
+| `framework` do frontend `flutter`, `react`, `svelte`, `vue` | `angular` (ou `reactnative` para app móvel, experimental) |
+| `uiKit` `antdesign`, `bootstrap`, `material` | `flowbite` |
+| `framework` do backend `functions`, `lambda`, `laravel`, `dotnet` | `nest` |
+| `database.provider` `mariadb`, `oracle`, `postgresql`, `mysql`, `sqlite`, `sqlserver` | `mongodb` |
+| `storage.provider` `azure` | `gcs` (ou `s3`, experimental) |
+| `paymentGateways[].provider` `pagSeguro`, `unionPay` | `mercadoPago` (ou `asaas`) |
+| `e2e.framework` `cypress`, `webdriverio` | `playwright` |
+| `skeleton` `socialNetwork` | sem equivalente: use `landingPage` (experimental) ou remova |
+| `service` das integrações de IA que saíram | sem equivalente: remover o bloco |
+| `frontendComplementaryCode.framework` / `backendComplementaryCode.framework` removidos | `angular` / `nest`, ou remover o código complementar |
+| `IFrontendFrameworkStructure`, `IBackendFrameworkStructure` | sem equivalente: remover o import |
+
+No acervo `rapida-projects`, só 4 arquivos legados (que já não carregam na `main`) usam valores removidos. A atualização do acervo está em kunlatek/rapida-projects#328 e a falha antecipada no gerador em kunlatek/rapida-code-generator#384.
 
 ## 9.14.1
 
