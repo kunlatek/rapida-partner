@@ -431,7 +431,8 @@
           },
           "required": ["subject", "publicKey", "privateKey"],
           "additionalProperties": false
-        }
+        },
+        "signing": { "$ref": "seller-service-auth.ref.json" }
       },
       "required": ["storeBaseUrl", "webPush"],
       "additionalProperties": false

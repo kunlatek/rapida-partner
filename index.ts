@@ -9,7 +9,7 @@ import { checkStoreReferences } from "./src/utils/store-references";
 import { assertStoreDirectory } from "./src/utils/store-directory-references";
 import { assertStorePaymentSplit } from "./src/utils/store-payment-split-references";
 import { checkSupportMatrix } from "./src/utils/support-matrix";
-import { assertCourierProject } from "./src/utils/courier-references";
+import { assertCourierApp, assertCourierProject } from "./src/utils/courier-references";
 import { assertTableOrdering } from "./src/utils/table-ordering-references";
 import { assertWorkspaceAdministrator } from "./src/utils/workspace-signup-references";
 import type { IProject } from "./src/interfaces/project.interface";
@@ -98,6 +98,7 @@ async function main() {
     assertStoreDirectory(project);
     assertStorePaymentSplit(project);
     assertCourierProject(project);
+    assertCourierApp(project);
 
     // Generate JSON from project
     const jsonString = tsProjectToJsonProject(project, outputPath);
