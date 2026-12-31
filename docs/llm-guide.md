@@ -306,6 +306,51 @@ Data de retorno dois dias depois do envio, só se o pedido foi enviado e só qua
 }
 ```
 
+### Ciclo de vida do registro (`statusFlow`)
+
+Use `statusFlow` num form para descrever o ciclo de vida do registro: em que situação ele nasce, para onde pode ir, o que precisa estar preenchido para entrar numa situação, quando fica travado e quais campos só o sistema escreve. `field` (o campo do form que guarda a situação) é obrigatório, e ao menos uma das cinco partes abaixo também:
+
+- `startsAt`: situação em que todo registro novo começa.
+- `moves`: para cada situação de origem, as situações de destino permitidas. Sem `moves`, qualquer transição vale.
+- `requires`: lista de exigências. Cada uma tem `enteringAny` (as situações que disparam a exigência), `fields` (campos do mesmo form que precisam estar preenchidos), `message` (opcional, texto da recusa, aceita tradução por idioma) e `when` (opcional, condições; sem `when`, vale sempre).
+- `lockedIn`: situações em que o registro não muda nem é excluído.
+- `systemOnly`: campos que só o sistema escreve; o que vier do cliente é descartado.
+
+Os nomes de situação devem existir nas opções do campo `field`, e os campos citados devem existir no form.
+
+Atenção: o gerador ainda não aplica o `statusFlow` (acompanhe em kunlatek/rapida-code-generator#393). Até lá, declarar o campo passa na montagem, mas não muda o sistema gerado. Quando o gerador passar a ler o campo, a API recusará com 400 a transição não listada e a mudança sem os campos exigidos, e responderá 409 a alteração ou exclusão de um registro travado.
+
+Orçamento que nasce em rascunho, só vai ao cliente com o laudo assinado e trava depois de enviado:
+
+```json schema=form.ref.json
+{
+  "componentType": "form",
+  "id": "quoteForm",
+  "title": "Orçamento",
+  "elements": [
+    { "type": "input", "dataType": "text", "name": "status", "label": "Situação" },
+    { "type": "input", "dataType": "text", "name": "technicalReportSignedAt", "label": "Laudo assinado em" }
+  ],
+  "contracts": [
+    { "id": "quotes", "endpoint": "/quotes", "actions": ["create", "get"], "request": { "entity": "quotes", "fields": [] } }
+  ],
+  "statusFlow": {
+    "field": "status",
+    "startsAt": "draft",
+    "moves": { "draft": ["sent"], "sent": ["approved", "rejected"] },
+    "requires": [
+      {
+        "enteringAny": ["sent"],
+        "fields": ["technicalReportSignedAt"],
+        "message": { "pt-BR": "O orçamento só vai ao cliente com o laudo assinado", "en-US": "The quote can only go to the customer with the signed report" }
+      }
+    ],
+    "lockedIn": ["sent", "approved", "rejected"],
+    "systemOnly": ["status"]
+  }
+}
+```
+
 ## 4. Convenções
 
 - **Idioma:** ids, nomes de campo, entidades e endpoints em inglês; textos que o usuário lê (`title`, `label`, `placeholder`, `tooltip`, `userStory`, `description` de regra) em português. Para os textos legíveis em regras, propósito de tela e ajuda, vale a convenção da kunlatek/rapida-partner#126 (texto legível por quem não programa); este guia não a repete.
