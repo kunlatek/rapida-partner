@@ -1,10 +1,12 @@
 import type { IConditionElement } from "./condition.interface";
 
 /**
- * Campo calculado: o valor vem de uma fórmula, ninguém digita.
+ * Campo calculado por fórmula, com preenchimento automático ou valor inicial editável.
  *
- * Comportamento esperado do gerador: o campo aparece desabilitado e é recalculado ao vivo na
- * tela; o backend recalcula ao criar e ao editar, ignorando o valor enviado pelo cliente.
+ * Por padrão, a tela desabilita o campo e recalcula ao vivo. Ao criar ou editar, o backend
+ * ignora o valor enviado pelo cliente. Com `onlyWhenEmpty: true`, o campo continua editável
+ * e o backend preserva valores preenchidos, inclusive zero. Nos dois modos, `when` controla
+ * quando a fórmula se aplica.
  * A conferência de que os nomes citados na fórmula existem no form fica no gerador.
  */
 export interface ICalculatedField {
@@ -16,8 +18,15 @@ export interface ICalculatedField {
    * - no `datepicker`, `<campo de data> + N dias`.
    */
   formula: string;
-  /** A fórmula só vale quando todas as condições são verdadeiras. Sem `when`, vale sempre. */
+  /**
+   * Quando a fórmula vale. Sem `when`, vale sempre. As condições são lidas da primeira à última e
+   * ligadas pelo `logicalOperator` da condição **anterior**: `"||"` liga com "ou"; ausente, `"&&"`,
+   * `"!"` e `"nor"` ligam com "e" (o gerador não trata `"!"` nem `"nor"` como negação aqui). Não há
+   * parênteses: vale a precedência de uma expressão comum, em que "e" é resolvido antes de "ou".
+   * `key` é um campo do próprio form (não aceita `array`, nem campo de item de lista). Com uma só
+   * condição, o operador dela não muda nada.
+   */
   when?: IConditionElement[];
-  /** Preenche só quando o campo está vazio (valor padrão calculado). Sem ele, sempre recalcula. */
+  /** Se verdadeiro, aplica a fórmula apenas se o campo estiver vazio. */
   onlyWhenEmpty?: boolean;
 }
