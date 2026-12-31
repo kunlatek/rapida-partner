@@ -1,5 +1,15 @@
 # Changelog
 
+## 10.15.0
+
+### ✨ Totem de autoatendimento no contrato
+
+Mudança aditiva (issue #158): sem `selfCheckout`, o JSON e o código gerado não mudam.
+
+- `IModule.selfCheckout?: ISelfCheckout` (novo `src/interfaces/self-checkout.interface.ts`): declara o totem; `addOn?` é a `key` do adicional em `plan.addOns` que limita os aparelhos.
+- `TStoreSalesChannel` ganha `"totem"`.
+- A montagem exige login, permissões, quadro de pedidos e `/products`, `/stock-outs` e `/product-selling-settings`, um só módulo com `selfCheckout` e um `addOn` que exista no plano.
+
 ## 10.14.0
 
 ### ✨ Ciclo de vida do registro: `IForm.statusFlow`

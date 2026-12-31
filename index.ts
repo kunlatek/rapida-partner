@@ -12,6 +12,7 @@ import { checkSupportMatrix } from "./src/utils/support-matrix";
 import { assertCourierApp, assertCourierProject } from "./src/utils/courier-references";
 import { assertProjectRoles } from "./src/utils/project-roles-references";
 import { assertTableOrdering } from "./src/utils/table-ordering-references";
+import { assertSelfCheckout } from "./src/utils/self-checkout-references";
 import { assertPlanAddOns, assertWorkspaceAdministrator } from "./src/utils/workspace-signup-references";
 import type { IProject } from "./src/interfaces/project.interface";
 import * as fs from "fs";
@@ -97,6 +98,7 @@ async function main() {
     assertWorkspaceAdministrator(project.saasAdministration?.portfolio?.callerId, project.backend, "saasAdministration.portfolio.callerId");
     assertPlanAddOns(project.flows?.workspaceSignup?.plan.addOns);
     assertTableOrdering(project);
+    assertSelfCheckout(project);
     assertStoreDirectory(project);
     assertStorePaymentSplit(project);
     assertCourierProject(project);

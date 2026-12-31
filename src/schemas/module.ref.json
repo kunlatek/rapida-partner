@@ -72,6 +72,13 @@
         },
         "additionalProperties": false
       },
+      "selfCheckout": {
+        "type": "object",
+        "properties": {
+          "addOn": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" }
+        },
+        "additionalProperties": false
+      },
       "storeReceivables": {
         "type": "object",
         "properties": {
