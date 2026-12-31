@@ -11,7 +11,7 @@ import { assertStorePaymentSplit } from "./src/utils/store-payment-split-referen
 import { checkSupportMatrix } from "./src/utils/support-matrix";
 import { assertCourierApp, assertCourierProject } from "./src/utils/courier-references";
 import { assertTableOrdering } from "./src/utils/table-ordering-references";
-import { assertWorkspaceAdministrator } from "./src/utils/workspace-signup-references";
+import { assertPlanAddOns, assertWorkspaceAdministrator } from "./src/utils/workspace-signup-references";
 import type { IProject } from "./src/interfaces/project.interface";
 import * as fs from "fs";
 import * as path from "path";
@@ -94,6 +94,7 @@ async function main() {
     assertWorkspaceAdministrator(project.flows?.workspaceSignup?.administration?.callerId, project.backend);
     assertWorkspaceAdministrator(project.monetization?.administration?.callerId, project.backend, "monetization.administration.callerId");
     assertWorkspaceAdministrator(project.saasAdministration?.portfolio?.callerId, project.backend, "saasAdministration.portfolio.callerId");
+    assertPlanAddOns(project.flows?.workspaceSignup?.plan.addOns);
     assertTableOrdering(project);
     assertStoreDirectory(project);
     assertStorePaymentSplit(project);
