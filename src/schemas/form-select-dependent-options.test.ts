@@ -69,3 +69,17 @@ describe("IFormSelect.optionsDependentOn", () => {
     expect(validate({ ...base, optionsDependentOn: { dependsOn: "c", optionsByValue: { a: [{ label: "x" }] } } })).toBe(false);
   });
 });
+
+describe("IFormSelect.defaultValue", () => {
+  const withOptions = { ...base, options: [{ label: "Semanal", value: "weekly" }, { label: "Dia 15", value: 15 }] };
+  test("aceita texto, número, booleano e lista (isMultiple)", () => {
+    expect(validate({ ...withOptions, defaultValue: "weekly" })).toBe(true);
+    expect(validate({ ...withOptions, defaultValue: 15 })).toBe(true);
+    expect(validate({ ...withOptions, defaultValue: false })).toBe(true);
+    expect(validate({ ...withOptions, isMultiple: true, defaultValue: ["weekly", 15] })).toBe(true);
+  });
+  test("recusa objeto e lista com objeto", () => {
+    expect(validate({ ...withOptions, defaultValue: { a: 1 } })).toBe(false);
+    expect(validate({ ...withOptions, defaultValue: [{ a: 1 }] })).toBe(false);
+  });
+});

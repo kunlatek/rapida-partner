@@ -54,6 +54,7 @@ export interface IFormButton {
   /** Com `actionType: "apiRequest"`: ação sobre o registro aberto (emitir, cancelar, baixar arquivo). */
   recordAction?: IFormButtonRecordAction;
   businessRules?: IBusinessRule[];
+  /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
 }
 

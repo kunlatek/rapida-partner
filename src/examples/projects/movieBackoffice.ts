@@ -56,14 +56,14 @@ export const movieBackoffice: IProject = {
   frontend: [{
     environment: "dev",
     baseUrl: "http://localhost:4200",
-    apiBaseUrl: "http://localhost:3000",
+    apiBaseUrl: "http://localhost:3000/api/v1",
     isActiveEnvironment: true,
     framework: "angular",
     uiKit: "flowbite",
   }],
   backend: [{
     environment: "dev",
-    baseUrl: "http://localhost:3000",
+    baseUrl: "http://localhost:3000/api/v1",
     isActiveEnvironment: true,
     framework: "nest",
     jwtSecret: JWT_SECRET,

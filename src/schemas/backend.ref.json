@@ -199,6 +199,23 @@
           },
           "required": ["issuer", "audience", "privateKey"]
         },
+        "courierApp": {
+          "type": "object",
+          "properties": {
+            "baseUrl": { "type": "string", "minLength": 1 },
+            "issuer": { "type": "string", "minLength": 1 },
+            "jwksUri": { "type": "string", "format": "uri" },
+            "audience": { "type": "string", "minLength": 1 },
+            "algorithms": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["RS256", "ES256"] },
+              "minItems": 1
+            },
+            "serviceAuth": { "$ref": "seller-service-auth.ref.json" }
+          },
+          "required": ["baseUrl", "issuer", "jwksUri", "audience"],
+          "additionalProperties": false
+        },
         "stockOutDefaults": {
           "type": "object",
           "additionalProperties": { "type": ["string", "number", "boolean"] }

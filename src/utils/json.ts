@@ -2,8 +2,15 @@ import * as fs from "fs";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import { schemasPath } from "./path";
+import {
+  diagnoseValidationErrors,
+  formatDiagnostic,
+  type IValidationDiagnostic,
+} from "./validation-diagnostics";
 
-const ajv = new Ajv({ strict: false });
+// `allErrors` reporta todos os erros numa rodada; `verbose` traz o dado e o schema de cada erro,
+// que o diagnóstico usa para separar o ramo certo de um `oneOf`.
+const ajv = new Ajv({ strict: false, allErrors: true, verbose: true });
 addFormats(ajv); // Add formats like "date", "email", etc.
 
 const addedSchemas = new Set<string>();
@@ -17,27 +24,59 @@ const getJsonFile = (filePath: string): any => {
   }
 };
 
+const compileBranch = (branch: any) => {
+  try {
+    if (isRefOnly(branch)) return ajv.getSchema(branch.$ref) ?? ajv.compile(branch);
+    return ajv.compile(branch);
+  } catch {
+    return undefined;
+  }
+};
+
+const isRefOnly = (branch: any): boolean =>
+  typeof branch === "object" && branch !== null && typeof branch.$ref === "string" && Object.keys(branch).length === 1;
+
+/**
+ * Valida o projeto e devolve um diagnóstico por erro real (todos numa rodada, com `path`,
+ * `readablePath` com os ids, `expected`, `received` e `suggestion`).
+ */
+const validateProjectJsonDiagnostics = (
+  jsonProjectInstance: any,
+  jsonSchemaName: string,
+): { valid: boolean; errors: IValidationDiagnostic[] } => {
+  const jsonSchemaInstance = getJsonFile(`${schemasPath}/${jsonSchemaName}.schema.json`);
+  if (!jsonSchemaInstance) {
+    throw new Error(`Schema ${jsonSchemaName} not found`);
+  }
+
+  const refs: string[] = [];
+  groupJsonSchemaRefs(jsonSchemaInstance, refs);
+  if (refs.length > 0) {
+    addRefsToSchema(refs);
+  }
+
+  // Repetir a validação no mesmo processo não pode recompilar (o ajv recusa `$id` repetido).
+  const schemaId: string | undefined = jsonSchemaInstance.$id;
+  const validate = (schemaId && ajv.getSchema(schemaId)) || ajv.compile(jsonSchemaInstance);
+  if (validate(jsonProjectInstance)) {
+    return { valid: true, errors: [] };
+  }
+  return {
+    valid: false,
+    errors: diagnoseValidationErrors(validate.errors, jsonProjectInstance, compileBranch),
+  };
+};
+
 const validateProjectJson = (
   jsonProjectInstance: any,   // agora espera-se um objeto JS
   jsonSchemaName: string
 ): boolean => {
   try {
-    const jsonSchemaInstance = getJsonFile(`${schemasPath}/${jsonSchemaName}.schema.json`);
-    if (!jsonSchemaInstance) {
-      throw new Error(`Schema ${jsonSchemaName} not found`);
-    }
-
-    const refs: string[] = [];
-    groupJsonSchemaRefs(jsonSchemaInstance, refs);
-    if (refs.length > 0) {
-      addRefsToSchema(refs);
-    }
-
-    const validate = ajv.compile(jsonSchemaInstance);
-    const valid = validate(jsonProjectInstance);   // valida o objeto recebido
-
+    const { valid, errors } = validateProjectJsonDiagnostics(jsonProjectInstance, jsonSchemaName);
     if (!valid) {
-      console.info(validate.errors);
+      for (const diagnostic of errors) {
+        console.error(formatDiagnostic(diagnostic));
+      }
       return false;
     }
     console.info("Project JSON is valid");
@@ -89,4 +128,5 @@ const addRefsToSchema = (refs: string[]) => {
   }
 };
 
-export { getJsonFile, validateProjectJson };
+export { getJsonFile, validateProjectJson, validateProjectJsonDiagnostics };
+export type { IValidationDiagnostic };

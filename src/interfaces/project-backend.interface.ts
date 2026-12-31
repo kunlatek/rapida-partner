@@ -1,6 +1,7 @@
 import type { IFormAutocomplete } from "./form-autocomplete.interface";
 import type { IList } from "./list.interface";
 import type { ITrustedCaller } from "./trusted-caller.interface";
+import type { ICourierApp } from "./courier-app.interface";
 import type { IReferralSourceIntegration } from "./referral-source.interface";
 import type { IScheduledJob } from "./scheduled-job.interface";
 import type { IFood99Credentials, IIfoodCredentials } from "./sales-channel.interface";
@@ -103,6 +104,9 @@ interface IMarketplace {
   // Identidade da loja como chamador confiável do vendedor (RFC 7523). O
   // vendedor declara a mesma loja em IBackend.trustedCallers.
   sellerServiceAuth?: ISellerServiceAuth;
+  // App do entregador (skeleton "courier") que a loja avisa ao despachar um pedido e cujo JWT ela aceita nas rotas
+  // do entregador. Só tem efeito com a funcionalidade "courierDelivery". Sem ele, a loja não muda.
+  courierApp?: ICourierApp;
   // Campos fixos da saída de estoque gravada no vendedor a cada venda aprovada
   // (ex.: stockOutType, hasSerialNumber, responsibleId da pessoa padrão).
   stockOutDefaults?: Record<string, string | number | boolean>;

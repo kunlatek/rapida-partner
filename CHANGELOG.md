@@ -1,6 +1,6 @@
 # Changelog
 
-## 10.6.0
+## 10.14.0
 
 ### ✨ Ciclo de vida do registro: `IForm.statusFlow`
 
@@ -10,6 +10,60 @@ Mudança aditiva (rapida-partner#133; gerador em rapida-code-generator#393 e gat
 - `when` de `requires` reaproveita `IConditionElement[]`, a mesma forma de `calculated.when` (rapida-partner#128), em vez de um texto novo. `message` é `TTranslatable`.
 - `status-flow.ref.json` novo, ligado a `form.ref.json`; recusa `moves` vazio ou com origem sem destino, `requires` sem `enteringAny` ou `fields`, `lockedIn` e `systemOnly` vazios e chaves desconhecidas.
 - O comentário da interface documenta o que o gerador deve fazer: a API recusa transição fora de `moves` e entrada sem os campos de `requires` com 400 e a `message`; `update`/`delete` em `lockedIn` respondem 409; campos `systemOnly` vindos do cliente são descartados; a tela e o kanban só oferecem as transições válidas e desabilitam o form em `lockedIn`. A conferência de que as situações existem nas opções do campo e de que os campos citados existem no form fica no gerador.
+
+## 10.12.0
+
+### ✨ Adicionais da assinatura cobrados por unidade
+
+Mudança aditiva (issue #157): sem `plan.addOns`, o valor do plano e o código gerado não mudam.
+
+- `IWorkspacePlan.addOns?: IPlanAddOn[]`: adicional com `key` única, `name`, `pluralName`, `price` (mensal e anual, por unidade) e `trialQuantity?` (unidades sem cobrança no teste, padrão 0).
+- `calculatePlan` aceita um 5º argumento opcional com a quantidade por `key` e devolve `addOns` e `addOnsAmount`.
+- A montagem recusa chave de adicional repetida.
+
+## 10.11.0
+
+### ✨ `defaultValue` em `IFormSelect`
+
+Mudança aditiva (issue #153). O tipo estava atrás do uso real: o gerador já lê `defaultValue` de qualquer element e quatro selects do `rapida-projects` o declaram (o `tsc` os recusava com TS2353). `rapidaObject.json` de `movieBackoffice` fica idêntico byte a byte; `movieStore` e `movieReferral` continuam válidos no schema.
+
+- `IFormSelect.defaultValue?: string | number | boolean | (string | number | boolean)[]`: valor inicial ao criar o registro (uma lista com `isMultiple`).
+- `form-select.ref.json` aceita a propriedade; teste em `form-select-dependent-options.test.ts`.
+
+## 10.10.0
+
+### ✨ Identidade do app do entregador e webhook de despacho da loja
+
+Mudança aditiva (issue #154, pré-requisito de rapida-code-generator#374). Os campos novos são opcionais: projetos sem o app do entregador não mudam, e `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` fica idêntico byte a byte.
+
+- `IProjectCourier.signing` (`ICourierSigningIdentity`, mesmo formato de `ISellerServiceAuth`): issuer, audience, chave privada RSA de `constants/secrets` e `keyId`. Com ela, o backend do entregador emite o JWT RS256 dos usuários do app (cadastro próprio, com o código do convite), publica o JWKS e assina o que manda à loja.
+- `IMarketplace.courierApp` (`ICourierApp`, novo `src/interfaces/courier-app.interface.ts`), na loja com a funcionalidade `courierDelivery`: `baseUrl` do backend do entregador (webhook de despacho), emissor aceito nas rotas do entregador da loja (`issuer`, `jwksUri`, `audience`, `algorithms?`, formato de `ITrustedCaller`) e `serviceAuth?`, a identidade com que a loja assina o webhook. Sem `serviceAuth`, vale `sellerServiceAuth`.
+- Validação nova (`assertCourierApp`): `courierApp` exige `serviceAuth` ou `sellerServiceAuth` no mesmo ambiente ativo.
+- O backend do entregador aceita o webhook da loja por `IBackend.trustedCallers`, que já existia.
+- Schemas: `backend.ref.json` (`marketplace.courierApp`) e `project.schema.json` (`courier.signing`). Cobertura em `courier-delivery.test.ts` e `courier-references.test.ts`.
+
+## 10.9.1
+
+### 📝 Convenção dos textos legíveis em JSDoc
+
+Só comentários (JSDoc); nenhum tipo nem schema muda. Sem projeto afetado em `rapida-projects` e `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte. Issue #126.
+
+- `IBusinessRule`: `rule.description` e `subrules[].description` são uma frase de negócio, sem nome de campo técnico, endpoint, fórmula com identificadores nem tag de XML; o detalhe técnico vai em `implementation.details`.
+- `IForm.userStory`, `IList.userStory` e `IKanban.userStory`: propósito da tela, mostrado no documento funcional. `IList.description` é exibida na tela e também entra no documento (sem ela, o documento usa o `userStory` e, só se ele faltar, deduz o propósito do form relacionado).
+- `elementDescription` (todos os `form-*.interface.ts`): ajuda do campo, mostrada ao usuário e no documento.
+
+## 10.9.0
+
+### ✨ Diagnóstico da validação legível por máquina, com todos os erros, sugestão e saída JSON
+
+Mudança aditiva (Fase P1 de rapida-code-generator#388, issue #129). Sem mudança nos tipos da DSL; `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte.
+
+- `validateProjectJson` passa a validar com `allErrors` e a imprimir um diagnóstico legível por erro real, em vez da lista crua do ajv. Antes, em `oneOf` sem `allErrors`, um erro escondia os outros (o `label` ausente de `elements[1]` não aparecia quando `elements[0].type` era inválido).
+- Em `oneOf`/`anyOf` com discriminador (`type` do element, `componentType`), só o ramo do valor declarado é reportado. Valor fora de todos os ramos vira um diagnóstico único com os valores aceitos (`expected`) e o mais próximo (`suggestion`).
+- Novos exports em `src/utils/json.ts`: `validateProjectJsonDiagnostics` e o tipo `IValidationDiagnostic` (`severity`, `code`, `path`, `readablePath` com os ids de módulo e componente, `message`, `expected`, `received`, `suggestion`). Detalhes em `src/utils/validation-diagnostics.ts`.
+- `bun index.ts <projeto> <saída> --report <arquivo.json>` grava `{ valid, errors[], warnings[] }`, com os avisos de `check*References` no mesmo formato. O código de saída e o resumo no console continuam.
+- Custo: o ajv com `allErrors` e `verbose` leva cerca de 15% a mais para compilar e validar o maior projeto montável (`movieBackoffice`, 2,6 MB de JSON: ~770 ms → ~900 ms).
+- Os testes de `specialDates` (`store-settings.test.ts`) passam a conferir o caminho legível do diagnóstico no lugar do texto cru do ajv.
 
 ## 10.4.0
 

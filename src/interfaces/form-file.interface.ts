@@ -32,6 +32,7 @@ export interface IFormFile {
   validators?: ("onlyImages" | "png" | "jpg" | "pdf")[];
   storageConfig: IStorageConfig;
   businessRules?: IBusinessRule[];
+  /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
   space?: 1 | 2 | 3 | 4;
 }
