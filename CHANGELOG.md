@@ -1,5 +1,15 @@
 # Changelog
 
+## 10.12.0
+
+### ✨ Adicionais da assinatura cobrados por unidade
+
+Mudança aditiva (issue #157): sem `plan.addOns`, o valor do plano e o código gerado não mudam.
+
+- `IWorkspacePlan.addOns?: IPlanAddOn[]`: adicional com `key` única, `name`, `pluralName`, `price` (mensal e anual, por unidade) e `trialQuantity?` (unidades sem cobrança no teste, padrão 0).
+- `calculatePlan` aceita um 5º argumento opcional com a quantidade por `key` e devolve `addOns` e `addOnsAmount`.
+- A montagem recusa chave de adicional repetida.
+
 ## 10.11.0
 
 ### ✨ `defaultValue` em `IFormSelect`
