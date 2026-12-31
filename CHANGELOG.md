@@ -1,5 +1,17 @@
 # Changelog
 
+## 10.10.0
+
+### ✨ Identidade do app do entregador e webhook de despacho da loja
+
+Mudança aditiva (issue #154, pré-requisito de rapida-code-generator#374). Os campos novos são opcionais: projetos sem o app do entregador não mudam, e `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` fica idêntico byte a byte.
+
+- `IProjectCourier.signing` (`ICourierSigningIdentity`, mesmo formato de `ISellerServiceAuth`): issuer, audience, chave privada RSA de `constants/secrets` e `keyId`. Com ela, o backend do entregador emite o JWT RS256 dos usuários do app (cadastro próprio, com o código do convite), publica o JWKS e assina o que manda à loja.
+- `IMarketplace.courierApp` (`ICourierApp`, novo `src/interfaces/courier-app.interface.ts`), na loja com a funcionalidade `courierDelivery`: `baseUrl` do backend do entregador (webhook de despacho), emissor aceito nas rotas do entregador da loja (`issuer`, `jwksUri`, `audience`, `algorithms?`, formato de `ITrustedCaller`) e `serviceAuth?`, a identidade com que a loja assina o webhook. Sem `serviceAuth`, vale `sellerServiceAuth`.
+- Validação nova (`assertCourierApp`): `courierApp` exige `serviceAuth` ou `sellerServiceAuth` no mesmo ambiente ativo.
+- O backend do entregador aceita o webhook da loja por `IBackend.trustedCallers`, que já existia.
+- Schemas: `backend.ref.json` (`marketplace.courierApp`) e `project.schema.json` (`courier.signing`). Cobertura em `courier-delivery.test.ts` e `courier-references.test.ts`.
+
 ## 10.9.1
 
 ### 📝 Convenção dos textos legíveis em JSDoc
