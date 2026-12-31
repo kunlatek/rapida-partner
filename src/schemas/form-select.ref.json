@@ -73,6 +73,12 @@
     "isMultiple": {
       "type": "boolean"
     },
+    "defaultValue": {
+      "anyOf": [
+        { "type": ["string", "number", "boolean"] },
+        { "type": "array", "items": { "type": ["string", "number", "boolean"] } }
+      ]
+    },
     "options": {
       "type": "array",
       "items": {

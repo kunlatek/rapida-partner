@@ -1,5 +1,14 @@
 # Changelog
 
+## 10.11.0
+
+### ✨ `defaultValue` em `IFormSelect`
+
+Mudança aditiva (issue #153). O tipo estava atrás do uso real: o gerador já lê `defaultValue` de qualquer element e quatro selects do `rapida-projects` o declaram (o `tsc` os recusava com TS2353). `rapidaObject.json` de `movieBackoffice` fica idêntico byte a byte; `movieStore` e `movieReferral` continuam válidos no schema.
+
+- `IFormSelect.defaultValue?: string | number | boolean | (string | number | boolean)[]`: valor inicial ao criar o registro (uma lista com `isMultiple`).
+- `form-select.ref.json` aceita a propriedade; teste em `form-select-dependent-options.test.ts`.
+
 ## 10.10.0
 
 ### ✨ Identidade do app do entregador e webhook de despacho da loja
