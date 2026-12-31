@@ -13,6 +13,17 @@ Mudança aditiva (rapida-partner#134; gerador em rapida-code-generator#394 e gat
 - `record-validation.ref.json` novo, ligado a `form-contract.ref.json`.
 - O comentário da interface documenta o que o gerador deve fazer: o grupo é sempre dentro do workspace; registros excluídos não contam; `sumAtMost` soma sem o próprio registro; a API recusa com 400 e a `message`, avaliando no `create` e no `update` o corpo somado ao registro salvo; a tela mostra o mesmo aviso. A conferência de que os campos citados existem no form fica no gerador.
 
+## 10.14.0
+
+### ✨ Ciclo de vida do registro: `IForm.statusFlow`
+
+Mudança aditiva (rapida-partner#133; gerador em rapida-code-generator#393 e gate em rapida-projects#342). Sem o campo novo, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`).
+
+- `IForm.statusFlow` (`IStatusFlow`, em `src/interfaces/status-flow.interface.ts`): `field` (campo da situação) e, ao menos, uma entre `startsAt` (situação inicial), `moves` (situação de origem → destinos permitidos), `requires` (`enteringAny`, `fields`, `message` e `when` opcionais), `lockedIn` (situações em que o registro não muda nem é excluído) e `systemOnly` (campos que só o sistema escreve). As cinco partes são independentes; sem `moves`, qualquer transição vale.
+- `when` de `requires` reaproveita `IConditionElement[]`, a mesma forma de `calculated.when` (rapida-partner#128), em vez de um texto novo. `message` é `TTranslatable`.
+- `status-flow.ref.json` novo, ligado a `form.ref.json`; recusa `moves` vazio ou com origem sem destino, `requires` sem `enteringAny` ou `fields`, `lockedIn` e `systemOnly` vazios e chaves desconhecidas.
+- O comentário da interface documenta o que o gerador deve fazer: a API recusa transição fora de `moves` e entrada sem os campos de `requires` com 400 e a `message`; `update`/`delete` em `lockedIn` respondem 409; campos `systemOnly` vindos do cliente são descartados; a tela e o kanban só oferecem as transições válidas e desabilitam o form em `lockedIn`. A conferência de que as situações existem nas opções do campo e de que os campos citados existem no form fica no gerador.
+
 ## 10.13.0
 
 ### ✨ Papéis e permissões por módulo declarados no IProject

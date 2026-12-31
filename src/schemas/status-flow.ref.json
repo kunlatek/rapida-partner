@@ -1,0 +1,73 @@
+{
+  "$id": "status-flow.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "field": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "startsAt": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "moves": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "minLength": 1, "pattern": "\\S" }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "enteringAny": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1, "pattern": "\\S" }
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1, "pattern": "\\S" }
+          },
+          "message": { "$ref": "translatable.ref.json" },
+          "when": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": { "type": "string" },
+                "value": {},
+                "comparisonOperator": { "enum": ["===", ">", ">=", "in", "<", "<=", "!==", "nin"] },
+                "logicalOperator": { "enum": ["&&", "!", "nor", "||"] }
+              },
+              "required": ["key", "comparisonOperator"]
+            }
+          }
+        },
+        "required": ["enteringAny", "fields"],
+        "additionalProperties": false
+      }
+    },
+    "lockedIn": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1, "pattern": "\\S" }
+    },
+    "systemOnly": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1, "pattern": "\\S" }
+    }
+  },
+  "required": ["field"],
+  "anyOf": [
+    { "required": ["startsAt"] },
+    { "required": ["moves"] },
+    { "required": ["requires"] },
+    { "required": ["lockedIn"] },
+    { "required": ["systemOnly"] }
+  ],
+  "additionalProperties": false
+}
