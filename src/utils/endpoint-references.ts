@@ -75,8 +75,10 @@ const startsWithSegments = (full: string[], prefix: string[]): boolean => prefix
 
 interface IContractSource {
   endpoint: string[];
-  /** Elementos do form dono do contrato (undefined quando o dono não é um form, como o kanban). */
+  /** O form dono do contrato, o próprio nó (um form com vários contratos continua sendo um só). Undefined quando o dono não é um form, como o kanban. */
   form?: { elements: unknown[] | undefined };
+  /** Só form e kanban geram backend (o kanban vira um form artificial no gerador); o contrato de uma lista só consome o endpoint. */
+  producer: boolean;
 }
 
 // Todo contrato do projeto, inclusive os de flows (perfis) e os públicos; o form dono guarda os elementos.
@@ -93,7 +95,13 @@ const collectContracts = (project: IProject): IContractSource[] => {
       if (!Array.isArray(contracts)) continue;
       for (const contract of contracts) {
         const segments = endpointSegments(isObject(contract) ? contract.endpoint : undefined);
-        if (segments) sources.push({ endpoint: segments, form: node.componentType === "form" ? { elements: node.elements } : undefined });
+        if (segments) {
+          sources.push({
+            endpoint: segments,
+            form: node.componentType === "form" ? (node as { elements: unknown[] | undefined }) : undefined,
+            producer: node.componentType === "form" || node.componentType === "kanban",
+          });
+        }
       }
     }
     Object.values(node).forEach(visit);
@@ -166,7 +174,7 @@ const suggestEndpoint = (used: string, names: string[]): string | undefined =>
   names.find((name) => name.endsWith(used.slice(1)) || used.endsWith(name.slice(1))) ?? closestName(used, names);
 
 const endpointDiagnostics = (project: IProject, severity: IValidationDiagnostic["severity"], contracts: IContractSource[]): IValidationDiagnostic[] => {
-  const produced = contracts.map((contract) => contract.endpoint);
+  const produced = contracts.filter((contract) => contract.producer).map((contract) => contract.endpoint);
   const names = produced.map((segments) => "/" + segments.join("/"));
   const results: IValidationDiagnostic[] = [];
   for (const usage of collectUsages(project)) {

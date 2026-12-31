@@ -73,6 +73,14 @@ describe("endpoint-sem-produtor", () => {
     expect(checkEndpointReferences(project)).toEqual([]);
   });
 
+  test("o contrato da própria lista não conta como produtor; o do kanban conta", () => {
+    const ownList = { ...list("l", "/typo-genres", ["name"]), contracts: [{ id: "l", endpoint: "/typo-genres", actions: ["read"] }] };
+    const [diagnostic] = checkEndpointReferences(projectWith([ownList]), true);
+    expect(diagnostic).toMatchObject({ code: "endpoint-sem-produtor", severity: "error" });
+    const board = { componentType: "kanban", id: "board", contracts: [{ id: "board", endpoint: "/boards", actions: ["create"] }] };
+    expect(checkEndpointReferences(projectWith([board, list("l2", "/boards", [])]), true)).toEqual([]);
+  });
+
   test("contrato de flows (perfil) também conta como produtor", () => {
     const project = projectWith([form("f", "/movies", [autocomplete("personId", "/person-profiles")])], {
       flows: { profiles: { personProfile: form("personProfile", "/person-profiles", [input("name")]) } },
@@ -113,6 +121,19 @@ describe("coluna-sem-campo", () => {
     const [diagnostic] = checkEndpointReferences(projectWith([genreForm, other, list("l", "/movie-genres", ["naoExiste"])]), true);
     expect(diagnostic).toMatchObject({ code: "coluna-sem-campo", severity: "warning" });
     expect(diagnostic?.message).toContain("vários forms");
+  });
+
+  test("um form com dois contratos (ou contracts + publicContracts) é um só form: a coluna inexistente é erro com strict", () => {
+    const twoContracts = form("movieGenreForm", "/movie-genres", [input("name")], {
+      contracts: [
+        { id: "a", endpoint: "/movie-genres", actions: ["create"] },
+        { id: "b", endpoint: "/movie-genres", actions: ["update"] },
+      ],
+      publicContracts: [{ id: "c", endpoint: "/movie-genres", actions: ["read"] }],
+    });
+    const [diagnostic] = checkEndpointReferences(projectWith([twoContracts, list("l", "/movie-genres", ["naoExiste"])]), true);
+    expect(diagnostic).toMatchObject({ code: "coluna-sem-campo", severity: "error" });
+    expect(diagnostic?.message).not.toContain("vários forms");
   });
 
   test("coluna citada no código complementar do backend é calculada: só avisa, mesmo com strict", () => {
