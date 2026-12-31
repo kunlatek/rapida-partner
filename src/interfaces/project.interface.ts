@@ -222,8 +222,14 @@ export type IComplementaryTranslations = Partial<
 
 export interface IBusinessRule {
   rule: {
+    /**
+     * Uma frase em linguagem de negócio, que um não técnico (PO, cliente) entende e aprova. Não leva nome de
+     * campo técnico, endpoint, fórmula com identificadores nem tag de XML: esse detalhe vai em
+     * `implementation.details`. O documento funcional (comando `doc` do gerador) mostra este texto.
+     */
     description: string;
     subrules?: {
+      /** Mesma convenção de `rule.description`: uma frase de negócio; o detalhe técnico vai em `implementation.details`. */
       description: string;
       implementation?: {
         type: "frontend" | "backend" | "both";

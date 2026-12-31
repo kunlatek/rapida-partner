@@ -12,13 +12,28 @@ export interface IPlanPrice {
   yearly: number;
 }
 
-/** Plano único: a base inclui 1 empresa e `includedUsers` usuários; filiais e usuários extras somam. */
+/** Adicional da assinatura, contratado por quantidade e somado ao plano (ex.: totem de autoatendimento). */
+export interface IPlanAddOn {
+  // Identifica o adicional na assinatura, único no plano (ex.: "totem"). Não troque depois de vendido.
+  key: string;
+  // Nomes mostrados ao cliente (ex.: "Totem" e "Totens").
+  name: string;
+  pluralName: string;
+  // Valor de cada unidade.
+  price: IPlanPrice;
+  // Unidades liberadas sem cobrança durante o teste (padrão 0).
+  trialQuantity?: number;
+}
+
+/** Plano único: a base inclui 1 empresa e `includedUsers` usuários; filiais, usuários extras e adicionais somam. */
 export interface IWorkspacePlan {
   base: IPlanPrice;
   branch: IPlanPrice;
   extraUser: IPlanPrice;
   // Usuários inclusos na base, somando a matriz e todas as filiais (padrão 5).
   includedUsers?: number;
+  // Sem adicionais, a assinatura e o código gerado não mudam.
+  addOns?: IPlanAddOn[];
 }
 
 export type TBillingProvider = "asaas";
