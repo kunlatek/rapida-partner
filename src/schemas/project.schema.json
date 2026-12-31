@@ -117,7 +117,30 @@
                   "required": ["monthly", "yearly"],
                   "additionalProperties": false
                 },
-                "includedUsers": { "type": "integer", "minimum": 1 }
+                "includedUsers": { "type": "integer", "minimum": 1 },
+                "addOns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" },
+                      "name": { "type": "string", "pattern": "\\S" },
+                      "pluralName": { "type": "string", "pattern": "\\S" },
+                      "price": {
+                        "type": "object",
+                        "properties": {
+                          "monthly": { "type": "number", "minimum": 0 },
+                          "yearly": { "type": "number", "minimum": 0 }
+                        },
+                        "required": ["monthly", "yearly"],
+                        "additionalProperties": false
+                      },
+                      "trialQuantity": { "type": "integer", "minimum": 0 }
+                    },
+                    "required": ["key", "name", "pluralName", "price"],
+                    "additionalProperties": false
+                  }
+                }
               },
               "required": ["base", "branch", "extraUser"],
               "additionalProperties": false
@@ -431,7 +454,8 @@
           },
           "required": ["subject", "publicKey", "privateKey"],
           "additionalProperties": false
-        }
+        },
+        "signing": { "$ref": "seller-service-auth.ref.json" }
       },
       "required": ["storeBaseUrl", "webPush"],
       "additionalProperties": false

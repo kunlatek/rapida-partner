@@ -42,6 +42,7 @@ interface IFormInputBase {
   // Código sequencial atribuído pelo sistema ao criar o registro. Só em input de texto. Ver
   // IFieldSequence.
   sequence?: IFieldSequence;
+  /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
   space?: 1 | 2 | 3 | 4;
 }

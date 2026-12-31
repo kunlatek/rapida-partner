@@ -57,6 +57,16 @@ describe("flows.workspaceSignup no schema", () => {
     }
   });
 
+  test("aceita adicionais e recusa os inválidos", () => {
+    const addOn = { key: "totem", name: "Totem", pluralName: "Totens", price: { monthly: 89, yearly: 79 } };
+    const withAddOns = (addOns: unknown[]) => ({ ...VALID, plan: { ...VALID.plan, addOns } });
+    expect(validate(withAddOns([]))).toBe(true);
+    expect(validate(withAddOns([addOn, { ...addOn, key: "outro", trialQuantity: 1 }]))).toBe(true);
+    for (const invalid of [{ ...addOn, key: "Totem 1" }, { ...addOn, name: " " }, { ...addOn, pluralName: undefined }, { ...addOn, price: { monthly: 89 } }, { ...addOn, price: { monthly: -1, yearly: 1 } }, { ...addOn, trialQuantity: -1 }, { ...addOn, extra: true }]) {
+      expect([invalid, validate(withAddOns([invalid]))]).toEqual([invalid, false]);
+    }
+  });
+
   test("recusa o que falta e o que é inválido", () => {
     const { billing, ...withoutBilling } = VALID;
     expect(validate(withoutBilling)).toBe(false);
