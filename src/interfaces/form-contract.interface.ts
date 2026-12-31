@@ -2,6 +2,7 @@ import type { EDataType } from "../enums/form.enum";
 import type { IFormCondition } from "./condition.interface";
 import type { IForm } from "./form.interface";
 import type { IBusinessRule } from "./project.interface";
+import type { IRecordValidation } from "./record-validation.interface";
 
 export interface IContract {
   id: string;
@@ -74,6 +75,9 @@ export interface IContractRequest {
     identificator: string;
     fields: string[];
   }[];
+  // Validações que olham além do próprio campo: vigências que não se cruzam e soma limitada
+  // dentro de um grupo. Ver IRecordValidation.
+  validations?: IRecordValidation[];
 }
 
 export interface IContractRequestField {

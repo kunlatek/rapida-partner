@@ -214,6 +214,9 @@
               }
             }
           }
+        },
+        "validations": {
+          "$ref": "record-validation.ref.json"
         }
       },
       "required": [

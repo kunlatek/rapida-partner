@@ -26,6 +26,12 @@
       { "$ref": "form-inheritance.ref.json" },
       { "$ref": "form-checkbox.ref.json" },
       { "$ref": "form-radio.ref.json" }
+    ],
+    "allOf": [
+      {
+        "if": { "required": ["notBefore"] },
+        "then": { "required": ["type"], "properties": { "type": { "const": "datepicker" } } }
+      }
     ]
   }
 }

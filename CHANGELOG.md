@@ -1,5 +1,18 @@
 # Changelog
 
+## 10.15.0
+
+### ✨ Validações entre campos e entre registros: `notBefore`, `noOverlap` e `sumAtMost`
+
+Mudança aditiva (rapida-partner#134; gerador em rapida-code-generator#394 e gate em rapida-projects#343). Sem os campos novos, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`).
+
+- `IFormDatePicker.notBefore`: nome de outro campo de data do mesmo form; esta data não pode ser anterior a ele. `form-one-of.ref.json` recusa `notBefore` em qualquer elemento que não seja `datepicker`. `notAfter` não entra: nenhum caso do acervo pede, e o `minDate`/`maxDate` já cobrem datas fixas.
+- `IContractRequest.validations` (`IRecordValidation[]`, em `src/interfaces/record-validation.interface.ts`), ao lado de `uniqueConstraints`. Cada item traz exatamente uma validação, com `message` opcional (`TTranslatable`):
+  - `noOverlap`: `start`, `end` e `sameValueIn` opcional; vigências do mesmo grupo não se cruzam, e fim vazio = em aberto;
+  - `sumAtMost`: `field`, `max`, `sameValueIn` e `when` opcionais; a soma do campo no grupo, mais o valor novo, não passa de `max`. `when` reaproveita `IConditionElement[]`, a mesma forma de `calculated.when` (rapida-partner#128).
+- `record-validation.ref.json` novo, ligado a `form-contract.ref.json`.
+- O comentário da interface documenta o que o gerador deve fazer: o grupo é sempre dentro do workspace; registros excluídos não contam; `sumAtMost` soma sem o próprio registro; a API recusa com 400 e a `message`, avaliando no `create` e no `update` o corpo somado ao registro salvo; a tela mostra o mesmo aviso. A conferência de que os campos citados existem no form fica no gerador.
+
 ## 10.14.0
 
 ### ✨ Ciclo de vida do registro: `IForm.statusFlow`
