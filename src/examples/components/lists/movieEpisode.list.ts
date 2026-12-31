@@ -7,7 +7,7 @@ export const movieEpisodeList: IList = {
   title: "Lista de episódios de filmes",
   guards: ["isAuthorized"],
   dataSource: {
-    endpoint: "/movies-episodes",
+    endpoint: "/movie-episodes",
     paramType: "query",
     hasAuthentication: true,
   },
@@ -25,7 +25,7 @@ export const movieEpisodeList: IList = {
       icon: "pencil",
       action: {
         link: {
-          endpoint: "/movies-episodes",
+          endpoint: "/movie-episodes",
           propertiesAsPathParam: ["_id"],
         },
       },
@@ -35,10 +35,10 @@ export const movieEpisodeList: IList = {
       icon: "delete",
       action: {
         linkAfterAction: {
-          endpoint: "/movies-episodes",
+          endpoint: "/movie-episodes",
         },
         request: {
-          endpoint: "/movies-episodes",
+          endpoint: "/movie-episodes",
           verb: "softDelete",
           propertiesAsPathParam: ["_id"],
           dialog: {
@@ -58,7 +58,7 @@ export const movieEpisodeList: IList = {
 contracts: [
     {
       id: "movieEpisodes",
-      endpoint: "/movies-episodes",
+      endpoint: "/movie-episodes",
       actions: ["create", "get", "getById", "update", "softDelete"],
       request: {
         entity: "movieEpisodes",

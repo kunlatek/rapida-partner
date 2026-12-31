@@ -23,6 +23,7 @@ export interface IFormDatePicker {
   businessRules?: IBusinessRule[];
   /** Valor calculado por fórmula; o campo aparece desabilitado e o backend recalcula. */
   calculated?: ICalculatedField;
+  /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
   space?: 1 | 2 | 3 | 4;
   // Só em listFilters: vira um filtro de período, com "De" e "Até" e atalhos (hoje, esta
