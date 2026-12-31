@@ -16,7 +16,14 @@ export interface ICalculatedField {
    * - no `datepicker`, `<campo de data> + N dias`.
    */
   formula: string;
-  /** A fórmula só vale quando todas as condições são verdadeiras. Sem `when`, vale sempre. */
+  /**
+   * Quando a fórmula vale. Sem `when`, vale sempre. As condições são lidas da primeira à última e
+   * ligadas pelo `logicalOperator` da condição **anterior**: `"||"` liga com "ou"; ausente, `"&&"`,
+   * `"!"` e `"nor"` ligam com "e" (o gerador não trata `"!"` nem `"nor"` como negação aqui). Não há
+   * parênteses: vale a precedência de uma expressão comum, em que "e" é resolvido antes de "ou".
+   * `key` é um campo do próprio form (não aceita `array`, nem campo de item de lista). Com uma só
+   * condição, o operador dela não muda nada.
+   */
   when?: IConditionElement[];
   /** Preenche só quando o campo está vazio (valor padrão calculado). Sem ele, sempre recalcula. */
   onlyWhenEmpty?: boolean;

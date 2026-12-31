@@ -266,6 +266,42 @@ Um campo isolado também é conferido pelo schema dele. Um autocomplete que lê 
 }
 ```
 
+### Campo calculado (`calculated`)
+
+Um `numeric` ou um `datepicker` pode ter o valor vindo de uma fórmula, em vez de digitado. O campo aparece desabilitado e é recalculado ao vivo na tela; a API recalcula ao criar e ao editar e ignora o valor que o cliente enviar. `calculated` não vale em `input` nem em `select`.
+
+- `formula`: nomes de campos do mesmo form (só do nível principal) e números, com `+ - * /` e parênteses; `soma(<campo array>, <expressão sobre os campos do item>)`; no `datepicker`, `<campo de data> + N dias`. Um nome que não existe no form faz a geração falhar.
+- `when` (opcional): a fórmula só vale quando as condições dão verdadeiro. As condições são lidas em ordem e ligadas pelo `logicalOperator` da condição anterior: `"||"` é "ou"; ausente, `"&&"`, `"!"` e `"nor"` são "e". Não há parênteses, e o "e" é resolvido antes do "ou". `key` é um campo do form; `array` não é aceito. Sem `when`, a fórmula vale sempre.
+- `onlyWhenEmpty` (opcional): preenche só quando o campo está vazio (valor padrão calculado). Sem ele, o campo sempre recalcula.
+
+Valor de um pedido, somando os itens menos o desconto:
+
+```json schema=form-numeric.ref.json
+{
+  "type": "numeric",
+  "name": "totalValue",
+  "label": "Valor total",
+  "prefix": "R$ ",
+  "decimalScale": 2,
+  "calculated": { "formula": "soma(items, quantity * unitPrice) - discount" }
+}
+```
+
+Data de retorno dois dias depois do envio, só se o pedido foi enviado e só quando ainda está vazia:
+
+```json schema=form-datepicker.ref.json
+{
+  "type": "datepicker",
+  "name": "nextFollowUpDate",
+  "label": "Retorno",
+  "calculated": {
+    "formula": "sentDate + 2 dias",
+    "when": [{ "key": "status", "value": "sent", "comparisonOperator": "===" }],
+    "onlyWhenEmpty": true
+  }
+}
+```
+
 ## 4. Convenções
 
 - **Idioma:** ids, nomes de campo, entidades e endpoints em inglês; textos que o usuário lê (`title`, `label`, `placeholder`, `tooltip`, `userStory`, `description` de regra) em português. Para os textos legíveis em regras, propósito de tela e ajuda, vale a convenção da kunlatek/rapida-partner#126 (texto legível por quem não programa); este guia não a repete.
