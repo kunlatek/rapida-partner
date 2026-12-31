@@ -35,6 +35,7 @@ import type { IReferralCuration } from "./referral-curation.interface";
 import type { IProjectCourier } from "./project-courier.interface";
 import type { ISalesChannels } from "./sales-channel.interface";
 import type { IRecordScope } from "./record-scope.interface";
+import type { IModulePermission, IProjectRole } from "./project-role.interface";
 
 export interface IProject {
   id: string;
@@ -146,6 +147,11 @@ export interface IProject {
   // frontend e do backend.
   aiAgentConfig?: IAiAgentConfig;
   notifications?: INotification[];
+  // Papéis do projeto. Exige flows.permission, com "owner" e "user" declarados. O IProject manda: na
+  // subida, os papéis declarados sobrescrevem os de mesmo nome em todos os workspaces, inclusive nos já
+  // existentes; papéis criados na tela e não declarados continuam, e as atribuições aos usuários não
+  // mudam. Sem roles, o backend cria os papéis padrão (DEFAULT_PROJECT_ROLES).
+  roles?: IProjectRole[];
   repositories?: IProjectRepositories;
   // Só para skeleton "ecommerce"/"marketplace": funcionalidades opcionais
   // geradas e valores iniciais da configuração da loja.
@@ -299,6 +305,9 @@ export interface IModule {
   // cada membro só vê o que criou; 'owner' e bypassRoles veem tudo. Exige
   // flows.authentication e flows.permission.
   recordScope?: IRecordScope;
+  // Ajusta o acesso dos papéis declarados em IProject.roles às entidades deste módulo, com exceção opcional
+  // por entidade. Exige IProject.roles.
+  permissions?: IModulePermission[];
   // Quadro de pedidos do vendedor (Fase 8): no módulo de pedidos da loja
   // (getStoreOrdersModule), o gerador cria as rotas e a tela do quadro.
   storeOrdersBoard?: IStoreOrdersBoard;
