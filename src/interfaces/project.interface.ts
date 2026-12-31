@@ -34,6 +34,7 @@ import type { IProjectStore, TStoreSegment } from "./store-settings.interface";
 import type { IReferralCuration } from "./referral-curation.interface";
 import type { IProjectCourier } from "./project-courier.interface";
 import type { ISalesChannels } from "./sales-channel.interface";
+import type { ISelfCheckout } from "./self-checkout.interface";
 import type { IRecordScope } from "./record-scope.interface";
 
 export interface IProject {
@@ -318,6 +319,8 @@ export interface IModule {
   // canal entram no quadro de pedidos da loja. Exige flows.authentication, flows.permission e as credenciais do
   // canal no backend (ex.: backend.food99).
   salesChannels?: ISalesChannels;
+  // Totem de autoatendimento: grupo de menu, pontos, totens e rotas do aparelho.
+  selfCheckout?: ISelfCheckout;
   components: IComponent[];
   businessRules?: IBusinessRule[];
   todo?: ITodo[];
