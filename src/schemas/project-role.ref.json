@@ -1,0 +1,18 @@
+{
+  "$id": "project-role.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "label": { "$ref": "translatable.ref.json" },
+    "description": { "$ref": "translatable.ref.json" },
+    "assignToCreator": { "type": "boolean" },
+    "access": { "$ref": "role-access.ref.json" },
+    "systemAccess": {
+      "type": "object",
+      "additionalProperties": { "$ref": "role-access.ref.json" }
+    }
+  },
+  "required": ["name", "access"],
+  "additionalProperties": false
+}

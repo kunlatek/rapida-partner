@@ -1,0 +1,12 @@
+{
+  "$id": "role-access.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "oneOf": [
+    { "type": "string", "enum": ["all", "write", "read", "none"] },
+    {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["findAll", "findOne", "create", "update", "delete"] }
+    }
+  ]
+}
