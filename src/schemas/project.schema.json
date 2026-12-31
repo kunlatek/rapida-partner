@@ -414,6 +414,10 @@
     "aiAgentConfig": {
       "$ref": "ai-agent-config.ref.json"
     },
+    "roles": {
+      "type": "array",
+      "items": { "$ref": "project-role.ref.json" }
+    },
     "notifications": {
       "type": "array",
       "items": {

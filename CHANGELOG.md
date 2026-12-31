@@ -11,6 +11,19 @@ Mudança aditiva (rapida-partner#135; gerador em rapida-code-generator#395 e gat
 - `field-sequence.ref.json` novo, ligado a `form-input.ref.json`.
 - O comentário da interface documenta o que o gerador deve fazer: campo desabilitado na tela, com o código aparecendo depois de salvar; o backend atribui o número no `create` com contador atômico, sem repetir mesmo com exclusão ou criação simultânea; o valor enviado pelo cliente é ignorado; o código não muda no `update`. A conferência de que os campos citados em `format` e `countsWithin` existem no form fica no gerador.
 
+## 10.13.0
+
+### ✨ Papéis e permissões por módulo declarados no IProject
+
+Mudança aditiva (issue #127, frente "camada para não técnicos" de rapida-code-generator#385). Sem `roles` e sem `permissions`, o `rapidaObject.json` não muda (conferido byte a byte sobre `movieBackoffice`, `movieStore` e `movieReferral`). Decisões de produto de 29/12/2026: o IProject manda (na subida, os papéis declarados sobrescrevem os de mesmo nome em todos os workspaces, inclusive nos existentes; papéis criados na tela e não declarados continuam, e as atribuições aos usuários não mudam), os papéis ficam no projeto e o acesso no módulo, e todo projeto com `flows.permission` passa a declarar `DEFAULT_PROJECT_ROLES`.
+
+- `IProject.roles` (`IProjectRole`): `name`, `label`, `description`, `assignToCreator`, `access` (`"all"`, `"write"`, `"read"`, `"none"` ou lista de ações) e `systemAccess` (acesso aos módulos de sistema e de operação, pela chave; ausente vale `access`).
+- `IModule.permissions` (`IModulePermission`): ajusta o acesso de um papel nas entidades do módulo, com exceção opcional por entidade (`entities`, chave em kebab-case).
+- `DEFAULT_PROJECT_ROLES` (`src/utils/project-roles.ts`): reproduz exatamente os quatro papéis de hoje (`owner`, `user`, `editor`, `manager`), inclusive quem é dado ao criador.
+- `project.schema.json`, `module.ref.json` e os novos `project-role.ref.json`, `module-permission.ref.json` e `role-access.ref.json` aceitam as formas novas.
+- `index.ts` (`assertProjectRoles`) recusa: `roles` sem `flows.permission`; nomes repetidos ou vazios; `owner` ou `user` ausentes (o runtime os protege); `IModule.permissions` sem `roles`; papel inexistente em `IModule.permissions[].role`, `recordScope.bypassRoles` e `recipients.role` (notificações e lembretes); entidade que não existe nos contratos do módulo.
+- A versão entrega a tipagem e a validação. A semente e a sincronização na subida vêm no gerador (rapida-code-generator#399) e a declaração nos projetos em rapida-projects#356.
+
 ## 10.12.0
 
 ### ✨ Adicionais da assinatura cobrados por unidade
