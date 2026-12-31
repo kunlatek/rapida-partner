@@ -22,6 +22,8 @@ export interface IFormSelect {
   todo?: string;
   isMultiple?: boolean;
   options?: ISelectOption[];
+  /** Valor inicial do campo ao criar um registro: o `value` de uma opção (texto, número ou booleano) ou, com `isMultiple`, uma lista deles. */
+  defaultValue?: string | number | boolean | (string | number | boolean)[];
   optionsApi?: IOptionsApi;
   /** Opções que mudam conforme o valor de outro campo do mesmo formulário. Exclui `options` e `optionsApi`. */
   optionsDependentOn?: ISelectDependentOptions;
