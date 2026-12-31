@@ -5,6 +5,7 @@ import { validateProjectJsonDiagnostics } from "./src/utils/json";
 import { buildValidationReport, formatDiagnostic } from "./src/utils/validation-diagnostics";
 import { checkListReferences } from "./src/utils/list-references";
 import { checkFormReferences } from "./src/utils/form-references";
+import { checkEndpointReferences } from "./src/utils/endpoint-references";
 import { checkStoreReferences } from "./src/utils/store-references";
 import { assertStoreDirectory } from "./src/utils/store-directory-references";
 import { assertStorePaymentSplit } from "./src/utils/store-payment-split-references";
@@ -24,6 +25,7 @@ async function main() {
   const rawArgs = process.argv.slice(2);
   const args: string[] = [];
   let reportPath: string | undefined;
+  let strict = false;
   for (let i = 0; i < rawArgs.length; i++) {
     if (rawArgs[i] === "--report") {
       reportPath = rawArgs[++i];
@@ -31,6 +33,8 @@ async function main() {
         console.error("--report precisa do caminho do arquivo JSON de saída.");
         process.exit(1);
       }
+    } else if (rawArgs[i] === "--strict") {
+      strict = true;
     } else if (rawArgs[i].startsWith("--report=")) {
       reportPath = rawArgs[i].slice("--report=".length);
     } else {
@@ -40,7 +44,7 @@ async function main() {
 
   if (args.length === 0) {
     console.error(
-      "Usage: bun index.ts <path-to-project-file> [output-json-path] [--report <report.json>]",
+      "Usage: bun index.ts <path-to-project-file> [output-json-path] [--report <report.json>] [--strict]",
     );
     console.error(
       "Example: bun index.ts ./src/examples/projects/movieBackoffice.ts ./rapidaObject.json",
@@ -105,15 +109,17 @@ async function main() {
 
     // Validate generated JSON against schema
     const { valid: isValid, errors } = validateProjectJsonDiagnostics(jsonObject, "project");
+    // Referências a endpoint, coluna e módulo: avisam por padrão e viram erro com --strict.
+    const semantic = isValid ? checkEndpointReferences(project, strict) : [];
     const warnings = isValid
-      ? [...checkListReferences(project), ...checkFormReferences(project), ...checkStoreReferences(project), ...checkSupportMatrix(project)]
+      ? [...checkListReferences(project), ...checkFormReferences(project), ...checkStoreReferences(project), ...checkSupportMatrix(project), ...semantic.filter((item) => item.severity === "warning")]
       : [];
-    const report = buildValidationReport(errors, warnings);
+    const report = buildValidationReport([...errors, ...semantic.filter((item) => item.severity === "error")], warnings);
     if (reportPath) {
       fs.writeFileSync(path.resolve(reportPath), JSON.stringify(report, null, 2) + "\n");
       console.info(`Relatório de validação gravado em ${reportPath}.`);
     }
-    if (!isValid) {
+    if (!report.valid) {
       for (const diagnostic of report.errors) console.error(formatDiagnostic(diagnostic));
       console.error(`Generated JSON validation failed: ${report.errors.length} erro(s).`);
       process.exit(1);
@@ -121,7 +127,7 @@ async function main() {
     console.info("Project JSON is valid");
 
     for (const warning of report.warnings) {
-      console.warn("Aviso: " + warning.message);
+      console.warn("Aviso: " + (warning.code === "reference" ? warning.message : formatDiagnostic(warning)));
     }
 
     console.info("Project JSON successfully generated and validated.");

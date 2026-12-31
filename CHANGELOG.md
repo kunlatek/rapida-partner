@@ -1,5 +1,15 @@
 # Changelog
 
+## 10.10.0
+
+### ✨ Validação semântica de endpoints e colunas antes da geração (`--strict`)
+
+Mudança aditiva (Fase P2 de rapida-code-generator#388, issue #130). Sem mudança nos tipos da DSL; `rapidaObject.json` de `movieBackoffice`, `movieStore` e `movieReferral` idêntico byte a byte.
+
+- Três regras novas, cada uma com `code` próprio no formato de diagnóstico da 10.9.0: `endpoint-sem-produtor` (`IList.dataSource.endpoint` e `optionsApi.endpoint` sem `contracts[].endpoint` de um form ou kanban do projeto (o contrato de uma lista só consome o endpoint, não o produz) e fora dos controllers de sistema do gerador; prefixo `/api`, barras, query e `:param` são normalizados), `coluna-sem-campo` (`listItems[].property` que nenhum form do mesmo endpoint declara; caminho com ponto confere só o primeiro segmento, e `musicGenre.name` vale para `musicGenreId`) e `e2e-modulo-inexistente` (`e2e.moduleId` fora de `modules[]`).
+- Por padrão as regras só **avisam**, para não quebrar o acervo. Com `bun index.ts <projeto> <saída> --strict` viram erro e a montagem sai com código 1. Os casos ambíguos de `coluna-sem-campo` (vários forms no mesmo endpoint, coluna citada no código complementar do backend, que pode ser calculada) continuam aviso mesmo com `--strict`.
+- Novo export `checkEndpointReferences` em `src/utils/endpoint-references.ts`; a lista `SYSTEM_ENDPOINT_ROOTS` vem dos `@Controller(...)` do gerador (`bdeacade`) e precisa acompanhá-lo.
+
 ## 10.9.1
 
 ### 📝 Convenção dos textos legíveis em JSDoc
