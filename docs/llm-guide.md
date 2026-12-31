@@ -268,11 +268,15 @@ Um campo isolado também é conferido pelo schema dele. Um autocomplete que lê 
 
 ### Campo calculado (`calculated`)
 
-Um `numeric` ou um `datepicker` pode ter o valor vindo de uma fórmula, em vez de digitado. O campo aparece desabilitado e é recalculado ao vivo na tela; a API recalcula ao criar e ao editar e ignora o valor que o cliente enviar. `calculated` não vale em `input` nem em `select`.
+Use `calculated` em `numeric` ou `datepicker` para calcular um valor por fórmula. A opção não se aplica a `input` nem a `select`. Escolha como tratar o valor informado pelo usuário:
+
+- **Cálculo automático** (padrão): a tela desabilita o campo e recalcula o valor ao vivo. Ao criar ou editar, a API ignora o valor enviado para esse campo e aplica a fórmula quando `when` permite.
+- **Valor inicial editável** (`onlyWhenEmpty: true`): o campo continua editável. A fórmula só preenche o campo vazio quando `when` permite. A API preserva o valor informado, inclusive `0`. Se a edição omitir o campo, a API considera o valor já salvo.
+
+Para definir a fórmula e as condições:
 
 - `formula`: nomes de campos do mesmo form (só do nível principal) e números, com `+ - * /` e parênteses; `soma(<campo array>, <expressão sobre os campos do item>)`; no `datepicker`, `<campo de data> + N dias`. Um nome que não existe no form faz a geração falhar.
 - `when` (opcional): a fórmula só vale quando as condições dão verdadeiro. As condições são lidas em ordem e ligadas pelo `logicalOperator` da condição anterior: `"||"` é "ou"; ausente, `"&&"`, `"!"` e `"nor"` são "e". Não há parênteses, e o "e" é resolvido antes do "ou". `key` é um campo do form; `array` não é aceito. Sem `when`, a fórmula vale sempre.
-- `onlyWhenEmpty` (opcional): preenche só quando o campo está vazio (valor padrão calculado). Sem ele, o campo sempre recalcula.
 
 Valor de um pedido, somando os itens menos o desconto:
 
