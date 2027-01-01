@@ -328,7 +328,18 @@ Orçamento que nasce em rascunho, só vai ao cliente com o laudo assinado e trav
   "id": "quoteForm",
   "title": "Orçamento",
   "elements": [
-    { "type": "input", "dataType": "text", "name": "status", "label": "Situação" },
+    {
+      "type": "select",
+      "dataType": "text",
+      "name": "status",
+      "label": "Situação",
+      "options": [
+        { "label": "Rascunho", "value": "draft" },
+        { "label": "Enviado", "value": "sent" },
+        { "label": "Aprovado", "value": "approved" },
+        { "label": "Recusado", "value": "rejected" }
+      ]
+    },
     { "type": "input", "dataType": "text", "name": "technicalReportSignedAt", "label": "Laudo assinado em" }
   ],
   "contracts": [
