@@ -48,6 +48,10 @@ export interface IForm {
   // Ciclo de vida do registro: transições permitidas, exigências de entrada, situações que
   // travam o registro e campos que só o sistema escreve. Ver IStatusFlow.
   statusFlow?: IStatusFlow;
+  /**
+   * @experimental o gerador não lê IForm.sendMessage, então nenhuma mensagem é enviada
+   * (ver `src/utils/support-matrix.ts`); a montagem avisa e segue.
+   */
   sendMessage?: {
     type: "email" | "whatsapp" | "sms" | "discord" | "teams" | "push";
     actions: "create" | "update" | "delete";

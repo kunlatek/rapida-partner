@@ -251,6 +251,10 @@ export interface IBackend {
   // ASAAS_WEBHOOK_TOKEN e ASAAS_BASE_URL do .env do backend. Importe de constants/secrets.
   asaas?: IAsaasCredentials;
   marketplace?: IMarketplace;
+  /**
+   * @experimental o gerador trata o skeleton "service" como backoffice e não lê IBackend.service
+   * (ver `src/utils/support-matrix.ts`); a montagem avisa e segue.
+   */
   service?: IService;
   // Só para skeleton "referralCommerce": uma entrada por fonte de afiliado.
   referralSources?: IReferralSourceIntegration[];
