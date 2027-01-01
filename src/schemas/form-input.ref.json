@@ -100,6 +100,9 @@
         "null"
       ]
     },
+    "sequence": {
+      "$ref": "field-sequence.ref.json"
+    },
     "elementDescription": {
       "type": "string"
     },
@@ -114,6 +117,14 @@
     },
     "storageConfig": {
       "$ref": "storage-config.ref.json"
+    }
+  },
+  "if": {
+    "required": ["sequence"]
+  },
+  "then": {
+    "properties": {
+      "dataType": { "enum": ["text", "char", "nchar", "varchar", "varchar2", "nvarchar"] }
     }
   },
   "required": [

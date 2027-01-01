@@ -7,6 +7,7 @@ import type {
 } from "./form-autocomplete.interface";
 import type { IBusinessRule } from "./project.interface";
 import type { IStorageConfig } from "./form-file.interface";
+import type { IFieldSequence } from "./field-sequence.interface";
 
 interface IFormInputBase {
   type: "input";
@@ -38,6 +39,9 @@ interface IFormInputBase {
   // o valor (onde o navegador não lê, o campo continua para digitar). Fase 5.5.
   scanQrCode?: boolean;
   defaultValue?: string | number | boolean;
+  // Código sequencial atribuído pelo sistema ao criar o registro. Só em input de texto. Ver
+  // IFieldSequence.
+  sequence?: IFieldSequence;
   /** Ajuda do campo: uma frase em linguagem de negócio. Aparece para o usuário na tela e no documento funcional. */
   elementDescription?: string;
   space?: 1 | 2 | 3 | 4;

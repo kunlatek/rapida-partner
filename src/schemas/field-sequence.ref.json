@@ -1,0 +1,13 @@
+{
+  "$id": "field-sequence.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "format": { "type": "string", "pattern": "\\{nº(:[1-9][0-9]*)?\\}" },
+    "countsWithin": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "restartsEvery": { "const": "year" },
+    "startsAt": { "type": "integer", "minimum": 0 }
+  },
+  "required": ["format"],
+  "additionalProperties": false
+}
