@@ -11,6 +11,9 @@ export interface IFormDatePicker {
   tooltip?: TTranslatable;
   minDate?: string;
   maxDate?: string;
+  // Nome de outro campo de data do mesmo form: esta data não pode ser anterior a ele. A API
+  // recusa com 400 e a tela avisa. O gerador confere que o campo existe e é um datepicker.
+  notBefore?: string;
   isDisabled?: boolean;
   isDisabledOnUpdate?: boolean;
   isHidden?: boolean;

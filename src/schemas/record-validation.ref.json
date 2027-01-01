@@ -1,0 +1,56 @@
+{
+  "$id": "record-validation.ref.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "properties": {
+      "noOverlap": {
+        "type": "object",
+        "properties": {
+          "start": { "type": "string", "minLength": 1, "pattern": "\\S" },
+          "end": { "type": "string", "minLength": 1, "pattern": "\\S" },
+          "sameValueIn": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1, "pattern": "\\S" }
+          }
+        },
+        "required": ["start", "end"],
+        "additionalProperties": false
+      },
+      "sumAtMost": {
+        "type": "object",
+        "properties": {
+          "field": { "type": "string", "minLength": 1, "pattern": "\\S" },
+          "max": { "type": "number" },
+          "sameValueIn": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1, "pattern": "\\S" }
+          },
+          "when": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": { "type": "string" },
+                "value": {},
+                "comparisonOperator": { "enum": ["===", ">", ">=", "in", "<", "<=", "!==", "nin"] },
+                "logicalOperator": { "enum": ["&&", "!", "nor", "||"] }
+              },
+              "required": ["key", "comparisonOperator"]
+            }
+          }
+        },
+        "required": ["field", "max"],
+        "additionalProperties": false
+      },
+      "message": { "$ref": "translatable.ref.json" }
+    },
+    "oneOf": [{ "required": ["noOverlap"] }, { "required": ["sumAtMost"] }],
+    "additionalProperties": false
+  }
+}
